@@ -4506,17 +4506,17 @@ body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{dis
   url('./posters/deck.webp') 28% 45%/cover}
 #bond .deck{position:relative;flex:none;width:var(--art);aspect-ratio:1;isolation:isolate;pointer-events:none}
 #bond .deck>*{position:absolute}
-#bond #captain{width:74%;left:-8%;top:10%;mask-image:linear-gradient(black 36%,transparent 57%);filter:drop-shadow(0 0 10px #bbeaff88)}
+#bond #captain{width:76%;left:26%;top:9%;z-index:1;mask-image:linear-gradient(black 36%,transparent 57%);filter:drop-shadow(0 0 10px #bbeaff88)}
 #captain img{display:block;width:100%;height:auto}
-#bond #captain[data-role=girl]{left:-5%}
+#bond #captain[data-role=girl]{width:49%;left:40%;top:9%;mask-image:linear-gradient(black 59%,transparent 87%)}
 #bond .guardian{
-  left:68%;width:100%;height:auto;top:-4%;transform:translateX(-50%);
+  left:42%;width:110%;height:auto;top:-7%;transform:translateX(-50%);
   mask-image:linear-gradient(black 43%,transparent 68%);
   opacity:.54;filter:brightness(1.38) saturate(.6) drop-shadow(0 0 12px #a9ffff);
   transition:opacity .4s,filter .4s
 }
 #bond.claimed .guardian{opacity:1;filter:drop-shadow(0 0 8px #bbfaff)}
-#bond .radiant{inset:-10% 2% 19% 17%;background:radial-gradient(ellipse closest-side,#dcffffcd,transparent)}
+#bond .radiant{inset:-10% 19% 17% 2%;background:radial-gradient(ellipse closest-side,#dcffffcd,transparent)}
 #bond .deck:after{
   content:"";position:absolute;z-index:1;inset:0 -5%;
   background:linear-gradient(transparent 45%,#06245529 50%,#031636cf 67%,transparent 97%);
