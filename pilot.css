@@ -4434,26 +4434,133 @@ body[data-awaken] #battle #message {
     font-size: clamp(14px, 4vw, 20px);
   }
 }
-#transfer{width:min(92vw,440px);max-height:90dvh;overflow:auto;color:#f5f9ff;background:linear-gradient(145deg,#132e50,#071426 85%);border:1px solid #44668a;border-top:4px solid #65eadf;padding:clamp(14px,4vw,24px);text-align:left;font-size:16px}
-#transfer::backdrop{background:#030d20b8}
-#transfer form{float:right}
-#transfer h2{margin:3px 0 14px;font-size:26px}
-#transfer small,#transfer strong{color:#7ef0e7;font-size:14px}
-#transfer p{font-size:15px;line-height:1.55;color:#d0e3f9;white-space:pre-line}
-#transfer div,#transfer footer{display:flex;gap:8px}
-#transfer button{background:#1a3d62;color:white;flex:1;min-height:44px;padding:6px 8px;font-weight:900;font-size:15px}
-#transfer form button{width:44px;font-size:24px}
-#transfer #saveOut,#transfer #confirmFile{background:#ffd02f;color:#0d2039}
-#transfer #confirmFile{width:100%;margin-bottom:12px}
-#transfer footer button{background:transparent;color:#a2d5ff;border-top:1px solid #365879}
-#transfer [hidden]{display:none}
+:is(#transfer,#diagnostics){width:min(92vw,440px);max-height:90dvh;overflow:auto;color:#f5f9ff;background:linear-gradient(145deg,#132e50,#071426 85%);border:1px solid #44668a;border-top:4px solid #65eadf;padding:clamp(14px,4vw,24px);text-align:left;font-size:16px}
+:is(#transfer,#diagnostics)::backdrop{background:#030d20b8}
+:is(#transfer,#diagnostics) form{float:right}
+:is(#transfer,#diagnostics) h2{margin:3px 0 14px;font-size:26px}
+:is(#transfer,#diagnostics) small,:is(#transfer,#diagnostics) strong{color:#7ef0e7;font-size:14px}
+:is(#transfer,#diagnostics) p{font-size:15px;line-height:1.55;color:#d0e3f9;white-space:pre-line}
+:is(#transfer,#diagnostics) div,:is(#transfer,#diagnostics) footer{display:flex;gap:8px}
+:is(#transfer,#diagnostics) button{background:#1a3d62;color:white;flex:1;min-height:44px;padding:6px 8px;font-weight:900;font-size:15px}
+:is(#transfer,#diagnostics) form button{width:44px;font-size:24px}
+:is(#transfer,#diagnostics) #saveOut,:is(#transfer,#diagnostics) #confirmFile{background:#ffd02f;color:#0d2039}
+:is(#transfer,#diagnostics) #confirmFile{width:100%;margin-bottom:12px}
+:is(#transfer,#diagnostics) footer button{background:transparent;color:#a2d5ff;border-top:1px solid #365879}
+:is(#transfer,#diagnostics) [hidden]{display:none}
 @media (orientation:landscape) and (max-height:450px) {
-  #transfer{width:min(96vw,660px);max-height:96dvh;padding:10px 14px}
-  #transfer h2{font-size:20px;margin:1px 0 6px}
-  #transfer p{margin:6px 0;font-size:14px;line-height:1.4}
+  :is(#transfer,#diagnostics){width:min(96vw,660px);max-height:96dvh;padding:10px 14px}
+  :is(#transfer,#diagnostics) h2{font-size:20px;margin:1px 0 6px}
+  :is(#transfer,#diagnostics) p{margin:6px 0;font-size:14px;line-height:1.4}
   #transfer p:first-of-type{display:none}
-  #transfer div{margin-top:8px}
-  #transfer #confirmFile{margin-bottom:5px}
-  #transfer #fileStatus{line-height:1.25}
-  #transfer button{min-height:40px}
+  :is(#transfer,#diagnostics) div{margin-top:8px}
+  :is(#transfer,#diagnostics) #confirmFile{margin-bottom:5px}
+  :is(#transfer,#diagnostics) #fileStatus{line-height:1.25}
+  :is(#transfer,#diagnostics) button{min-height:40px}
+}
+
+#diagnostics #enableLog{color:#081e36;background:#ffcf31}
+#diagnostics #exportLog:disabled{opacity:.5}
+#transfer footer{flex-wrap:wrap}
+#transfer footer button{flex:1 1 75px;padding-inline:2px;font-size:14px}
+/* 未取得的核心仍能鑑賞，鎖頭只放在圖示的右下角。 */
+#cores .unowned{position:relative}
+#cores .unowned:not([aria-pressed=true]) svg{opacity:.54}
+#cores .unowned::after{
+  content:"";position:absolute;bottom:3px;right:2px;width:11px;height:14px;
+  background:#ffe170;filter:drop-shadow(0 1px 2px #07152a);
+  clip-path:polygon(0 40%,13% 40%,13% 18%,32% 2%,68% 2%,87% 18%,87% 40%,69% 40%,69% 23%,58% 16%,42% 16%,31% 23%,31% 40%,100% 40%,100% 100%,0 100%)
+}
+#exchange:disabled{opacity:.85;cursor:default}
+#rig #rigSave:disabled{background:#344760;color:#bdcbe0}
+
+/* 首航。主角選擇沿用獨立樣板，白鋼以遊戲內的格納庫鏡頭展示。 */
+body[data-boarding] :is(#intro,#arena,#tools,#shade){visibility:hidden}
+body[data-boarding]:has(#fail[hidden])::before{content:"PokéSpin X";position:absolute;inset:0;display:grid;place-items:center;font:italic 1000 9vmin/1 Arial,sans-serif;background:linear-gradient(#06143255,#021329bf),url('./posters/deck.webp') center/cover;color:#fff;text-shadow:0 .05em #082654}
+body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{display:none!important}
+#intro #pilotBadge{
+  position:absolute;left:max(12px,env(safe-area-inset-left));top:var(--top);z-index:6;
+  width:clamp(40px,6.8vmin,58px);aspect-ratio:1;pointer-events:auto;overflow:hidden;
+  background:#183a59 center 3%/230% auto no-repeat;clip-path:polygon(0 0,100% 0,100% 76%,76% 100%,0 100%);
+  border-top:2px solid #96daff;border-bottom:3px solid var(--yellow);
+}
+#arrival{margin:0;position:fixed;inset:0;max-height:none;max-width:none;width:100%;height:100%;padding:0;border:none;overflow:hidden;background:#071933;color:white}
+#arrival::backdrop{background:#061427}
+#casting{position:absolute;inset:0;display:block}
+#arrival #returnPilot{
+  position:absolute;z-index:6;top:var(--top);left:max(10px,env(safe-area-inset-left));background:#071b38da;
+  height:clamp(44px,7vmin,60px);aspect-ratio:1;line-height:1;font:bold 35px/1 Arial;padding:0;color:white;clip-path:var(--cut);
+}
+#bond{position:absolute;inset:0;isolation:isolate;overflow:hidden;text-align:center;background:#041631;--foot:max(5%,env(safe-area-inset-bottom))}
+#bond .horizon{position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(#041830fa, #07234c50 22%,transparent 42%,#09275630 53%,#051731f2 75%,#020c20 98%),
+  url('./posters/deck.webp') center 52%/cover}
+#bond .bondTitle{position:absolute;top:max(2.8%,env(safe-area-inset-top));left:0;right:0;z-index:2;pointer-events:none}
+#bond .bondTitle small{display:flex;gap:.9em;align-items:center;justify-content:center;font-size:clamp(14px,2.7vh,26px);letter-spacing:.2em;color:var(--yellow);font-weight:1000}
+#bond .bondTitle small:before,#bond .bondTitle small:after{content:"";width:2em;height:.12em;background:currentColor;transform:skew(-22deg)}
+#bond h2{position:static;width:max-content;font-weight:1000;font-size:clamp(25px,min(7.2vh,10vw),76px);letter-spacing:.05em;color:#fffef3;line-height:1.2;transform:skew(-8deg);margin:.12em auto 0;text-shadow:0 .09em #0a2141,0 0 .36em #061327}
+#bond h2 span{color:var(--yellow);margin:0 -.12em}
+#bond .deck{position:absolute;left:50%;transform:translateX(-50%);width:min(100%,135vh);top:13%;bottom:32%;isolation:isolate}
+#bond .deck>*{position:absolute;pointer-events:none}
+#bond #captain{height:98%;aspect-ratio:2/3;left:22%;bottom:1%;transform:translateX(-50%)}
+#captain img{display:block;width:100%;height:100%;position:relative;z-index:1}
+#captain:before,#captain:after{content:"";position:absolute;bottom:-1.6%;height:4.5%;width:36%;left:12%;background:radial-gradient(ellipse,#010a1ced 12%,#051630a6 37%,transparent 72%);transform:rotate(-6deg)}
+#captain:after{left:55%;transform:rotate(6deg)}
+#captain[data-role=boy]:before{left:7%;bottom:-1.2%}
+#captain[data-role=boy]:after{left:47%;width:43%;bottom:-.9%;transform:rotate(-3deg)}
+#bond .guardian{width:52%;height:auto;left:52%;top:46%;transform:translateY(-50%);opacity:.27;filter:brightness(1.6) saturate(.35) drop-shadow(0 0 10px #88ffff);transition:opacity .38s,filter .45s}
+#bond.claimed .guardian{opacity:.96;filter:drop-shadow(0 0 9px #b4fcff)}
+#bond .radiant{inset:0 -5% -4% 48%;background:radial-gradient(closest-side,#bcfcff9e,transparent)}
+#bond .plinth{bottom:8%;left:50%;transform:translate(-50%,50%);width:min(38%,54vh);height:22%;border-radius:50%;
+  background:radial-gradient(ellipse,#06203a 25%,#6cdeff 26%,#0f2a44 29% 47%,#9fdaf7 48%,#193956 49% 57%,#67faff 59%,#113154 61% 68%,transparent 70%);box-shadow:0 6px 0 #02152b,0 7px 12px #061424}
+#bond .plinth:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#bdedff 0 2deg,transparent 2deg 5deg);mask:radial-gradient(ellipse,transparent 62%,#000 63% 66%,transparent 67%)}
+#bond #steelTop{width:min(43%,58vh);height:auto;left:50%;bottom:8%;transform:translate(-50%,21%);filter:drop-shadow(0 10px 7px #00122c93)}
+#bond .spark{inset:5% 10%;opacity:0;background:radial-gradient(ellipse,#fff 2%,#c8ffffad 13%,#b4efff00 56%)}
+#bond footer{position:absolute;bottom:var(--foot);left:0;right:0;text-shadow:0 2px 5px #03132a}
+#bond footer strong{display:flex;align-items:center;justify-content:center;gap:.3em;color:var(--yellow);font-size:clamp(16px,min(3.3vh,5vw),31px);font-weight:1000}
+#bond footer svg{width:1.18em;height:1.18em;fill:currentColor;color:#fff}
+#bond footer i{color:#85eaff;font-weight:900;font-style:normal;font-size:1.23em;letter-spacing:-.09em;margin:0 .26em 0 .12em}
+#bond p{font-size:clamp(13px,min(2.6vh,4.1vw),22px);line-height:1.55;margin:.46em auto 0;color:#fff}
+#bond p b{color:#ffdb3e;padding:0 .18em}
+#bond footer button{
+  display:block;width:min(70vw,13em);margin:clamp(10px,2.8vh,30px) auto 0;padding:0 1em;
+  height:clamp(44px,8.6vh,75px);background:linear-gradient(110deg,#ffed7e,#ffdc2f 49%,#ffbc16);border-top:2px solid #fff49d;border-bottom:4px solid #de8b16;
+  color:#081832;font-size:clamp(17px,min(3.5vh,5.5vw),30px);letter-spacing:.14em;font-weight:1000;clip-path:var(--cut);transform:skew(-7deg)
+}
+#bond footer button:active{filter:brightness(.9)}
+@media(max-aspect-ratio:1/1){
+  #bond{--foot:max(6%,env(safe-area-inset-bottom))}
+  #bond .bondTitle{top:max(6%,env(safe-area-inset-top))}
+  #bond .deck{top:17%;bottom:33%;width:min(100%,78vh)}
+  #bond #captain{left:25%;height:auto;width:min(50%,30vh);top:4%;bottom:auto}
+  #bond .guardian{left:74%;width:min(82%,44vh);top:37%;transform:translate(-50%,-50%)}
+  #bond .radiant{inset:0 -18% 24% 39%}
+  #bond .plinth{bottom:4%;width:min(75%,42vh);height:18%}
+  #bond #steelTop{width:min(78%,43vh);bottom:4%}
+}
+@media(max-height:620px) and (max-aspect-ratio:1/1){
+  #bond{--foot:max(3%,env(safe-area-inset-bottom))}
+  #bond .bondTitle{top:max(2.5%,env(safe-area-inset-top))}
+  #bond .deck{top:15%;bottom:34%}
+  #bond footer button{margin-top:9px}
+}
+@media(max-height:480px) and (orientation:landscape){
+  #bond{--foot:max(2%,env(safe-area-inset-bottom))}
+  #bond .bondTitle{top:max(1.8%,env(safe-area-inset-top))}
+  #bond .bondTitle small{font-size:12px}
+  #bond h2{font-size:6.3vh;margin-top:0}
+  #bond .deck{top:13%;bottom:37%}
+  #bond #steelTop{width:47vh}
+  #bond .plinth{width:45vh}
+  #bond p{margin-top:.2em;line-height:1.28}
+  #bond footer strong{font-size:14px}
+  #bond footer button{margin-top:6px}
+  #bond .guardian{width:46%;top:44%;left:56%}
+}
+@media(prefers-reduced-motion:no-preference){
+  #bond:not([hidden]) #steelTop{animation:steel-arrive .6s cubic-bezier(.22,.75,.22,1) both}
+  #bond.claimed .spark{animation:steel-light .54s ease-out}
+  #bond.claimed #lesson{animation:steel-tip .32s ease-out}
+  @keyframes steel-arrive{from{transform:translate(-50%,-8%) scale(.58);opacity:0}68%{transform:translate(-50%,23%) scale(1.04);opacity:1}}
+  @keyframes steel-light{0%{opacity:0;transform:scale(.04)}28%{opacity:.93}100%{opacity:0;transform:scale(1.42)}}
+  @keyframes steel-tip{from{opacity:.05;transform:translateY(12px)}}
 }

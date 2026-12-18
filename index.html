@@ -9,9 +9,9 @@
     <meta name="theme-color" content="#060e20" />
     <title>PokéSpin X｜雙拇指試玩</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./pilot.css?v=8b1d8325a356" />
+    <link rel="stylesheet" href="./pilot.css?v=a8bb73f596de" />
   </head>
-  <body data-state="ready" data-rack="solo">
+  <body data-boarding data-state="ready" data-rack="solo">
     <canvas id="arena" aria-label="口袋旋鬥競技場"></canvas>
     <div id="shade"></div>
     <svg class="symbols" aria-hidden="true">
@@ -107,7 +107,7 @@
         <svg viewBox="0 0 24 24"><path d="M5 4H10V20H5ZM14 4H19V20H14Z" /></svg>
       </button>
     </div>
-    <div id="intro">
+    <div id="intro"><button id="pilotBadge" aria-label="主角與白鋼" aria-haspopup="dialog" hidden></button>
       <small class="league">旋鬥群島　／　巡迴聯賽</small>
       <header>
         <h1>PokéSpin <strong>X</strong></h1>
@@ -353,7 +353,7 @@
       </div>
     </section>
     <p id="fail" hidden>此裝置無法啟動 WebGL 2。<br />請用 Chrome 或 Safari 開啟本頁，並確認已開啟硬體加速。<br /><a href="./">重新載入</a></p>
-    <script defer src="./pilot.js?v=b71c8ecc1d96"></script>
+    <script defer src="./pilot.js?v=5e9d375f27e0"></script>
   <dialog id="gripHelp">
   <h2>雙拇指操作</h2>
   <p><strong>左手閃避</strong>點一下自動找空檔，往想去的方向推就朝那裡閃。每次起步後固定等 4 秒，外圈亮滿就能再用。</p>
@@ -374,7 +374,144 @@
   <input id="saveFile" type="file" accept=".json,application/json" hidden>
   <p role="status" id="fileStatus"></p>
   <button id="confirmFile" hidden>確認取代並重新載入</button>
-  <footer><button id="saveUndo" hidden>還原上次進度</button><button id="gripGuide">操作說明</button></footer>
+  <footer><button id="saveUndo" hidden>還原上次進度</button><button id="gripGuide">操作說明</button><button id="openLog">對戰診斷</button></footer>
 </dialog>
-</body>
+<dialog id="diagnostics" aria-labelledby="logTitle">
+  <form method="dialog"><button aria-label="關閉診斷">×</button></form>
+  <small>本機限定</small>
+  <h2 id="logTitle">對戰診斷</h2>
+  <strong id="logState" role="status"></strong>
+  <p>開啟後打一場，再回這裡匯出。只保留最近 10 場的幀間隔、操作等待、連線、玩法與獎勵統計。</p>
+  <p>不含玩家身分及房號，不會上傳。停止或重整即清除。</p>
+  <div><button id="enableLog">開始記錄</button><button id="exportLog" disabled>匯出報告</button></div>
+</dialog>
+<dialog id="arrival" aria-label="主角與白鋼">
+  <div id="casting" hidden></div>
+  <section id="bond" hidden aria-labelledby="steelName">
+    <div class="horizon"></div>
+    <div class="bondTitle">
+      <small id="steelLead">第一位夥伴</small>
+      <h2 id="steelName">零式<span>・</span>白鋼</h2>
+    </div>
+    <div class="deck">
+      <div id="captain"><img alt="" draggable="false"></div>
+      <div class="radiant"></div>
+      <canvas class="guardian" aria-hidden="true"></canvas>
+      <div class="plinth"></div>
+      <canvas id="steelTop" aria-label="旋轉中的一階零式白鋼"></canvas>
+      <div class="spark"></div>
+    </div>
+    <footer>
+      <div id="hello">
+        <strong>移動格納庫　／　初次相遇</strong>
+        <p id="firstWords"></p>
+      </div>
+      <div id="lesson" hidden>
+        <strong><svg viewBox="0 0 40 40"><use href="#wheel"/></svg>迴旋飛輪 <i>››</i> <svg viewBox="0 0 40 40"><use href="#rush"/></svg>合軸追擊</strong>
+        <p>飛輪穿過對手，撞牆後自動飛回。<br>命中後接回飛輪，立刻按<b>攻擊</b>追上去！</p>
+      </div>
+      <button id="takeSteel">接下白鋼</button>
+      <button id="enterDeck" hidden>進入主選單</button>
+    </footer>
+  </section>
+  <button id="returnPilot" aria-label="返回選擇主角" hidden>‹</button>
+</dialog>
+<template id="pilotLayout"><style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:host{margin:0;overflow:hidden;background:#051326;color:white;font-family:system-ui,'Noto Sans CJK TC',sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
+main{isolation:isolate;position:relative;overflow:hidden;width:100%;height:100vh;height:100dvh;touch-action:manipulation;--gold:#ffda35}
+#hangar,#ground,section{position:absolute;inset:0;width:100%;height:100%}
+#hangar{background:url('./posters/deck.webp') no-repeat;z-index:-2}
+#hangar:after{content:"";position:absolute;inset:0;background:linear-gradient(#041632db,#0b2b532e 18%,transparent 37% 64%,#04153530 81%,#010d20ed),linear-gradient(90deg,#001a3922,transparent 30% 70%,#001a3922)}
+#ground{z-index:-1;pointer-events:none}
+header,button,.brand{display:flex;align-items:center;justify-content:center}
+header{position:absolute;inset:max(1.7%,env(safe-area-inset-top)) 0 auto;z-index:2;pointer-events:none;flex-direction:column;gap:.65vh}
+h1{font-size:min(5.4vh,8vw);font-weight:1000;line-height:1.3;letter-spacing:.14em;margin:0 0 0 .14em;transform:skew(-8deg);text-shadow:0 .08em #0c2650,0 0 .45em #082853}
+.brand{gap:12px;font-size:min(3.1vh,5vw);font-weight:1000;letter-spacing:-.05em;text-shadow:0 .1em #061e42;transform:skewX(-11deg)}
+.brand em{font-style:normal;color:var(--gold)}
+.brand:before,.brand:after{content:'';height:.13em;width:2em;background:var(--gold)}
+button{border:0;cursor:pointer;font:inherit;color:inherit;background:transparent;touch-action:manipulation;padding:0}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pick{position:absolute;top:0;bottom:0;width:50%;touch-action:pan-y}
+.girl{left:0}
+.boy{left:50%}
+.pick img{position:absolute;pointer-events:none;max-width:none;height:auto;transition:filter .2s ease-out}
+.girl img{z-index:1}
+.chosen .pick[aria-pressed="false"] img{filter:brightness(.52) saturate(.6)}
+.pick[aria-pressed="true"] img{filter:brightness(1) saturate(1)}
+.solo .pick{pointer-events:none}
+.solo .pick img{filter:none}
+.pick:focus-visible{outline:0}
+nav,#back{position:absolute;z-index:3;bottom:max(4%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);height:clamp(48px,9vh,78px);font-size:clamp(17px,min(3.7vh,5.6vw),30px);--core:min(48vw,9em,245px);filter:drop-shadow(0 4px 3px #00102690)}
+/* 兩邊斜切的按鍵貼合中間梯形。裁切也作用於點擊範圍，兩條縫不會按到別鍵。 */
+nav{--cut:clamp(9px,1.7vmin,15px);--wing:clamp(54px,10vmin,88px);display:grid;grid-template-rows:100%;grid-template-columns:var(--wing) var(--core) var(--wing);column-gap:clamp(3px,.6vmin,5px)}
+nav button{position:relative;min-height:0;height:100%;grid-row:1}
+.arrow{width:calc(100% + var(--cut));clip-path:polygon(0 50%,23% 0,calc(100% - var(--cut)) 0,100% 100%,23% 100%);background:linear-gradient(#d1f2ff,#3a77ac);color:#f8fbff}
+.arrow:before{content:"";position:absolute;inset:2px 3px 4px;clip-path:inherit;background:linear-gradient(#174775,#051e40)}
+.arrow svg{position:relative;width:70%;height:82%;margin-left:6%}
+.arrow .accent{stroke:#7ccbf0}
+.left{grid-column:1;justify-self:start}
+.right{grid-column:3;justify-self:end;transform:scaleX(-1)}
+main:not(.chosen) .arrow,.arrow[aria-pressed="true"]{background:linear-gradient(#fff6aa,#ffa700);color:var(--gold)}
+main:not(.chosen) .arrow .accent,.arrow[aria-pressed="true"] .accent{stroke:var(--gold)}
+.arrow:focus-visible,main:has(.girl:focus-visible) .left,main:has(.boy:focus-visible) .right{outline:none;background:white}
+.arrow:focus-visible:before{inset:4px 6px 6px}
+.arrow:active svg{transform:translateX(-8%)}
+.action{font-weight:1000;font-style:italic;color:#061935;white-space:nowrap;letter-spacing:.075em;background:linear-gradient(105deg,#ffed79,#ffdc32 48%,#ffbf16);border-top:2px solid #fff492;border-bottom:.16em solid #db8410;line-height:1}
+#confirm{grid-column:2;width:100%;clip-path:polygon(0 0,100% 0,calc(100% - var(--cut)) 100%,var(--cut) 100%)}
+#confirm:before,#confirm:after{content:"";position:absolute;inset:0 auto 0 calc(var(--cut)*.72);width:5px;border-inline:2px solid #7e4b003c;transform:skew(11deg)}
+#confirm:after{left:auto;right:calc(var(--cut)*.72);transform:skew(-11deg)}
+#confirm:disabled{cursor:default;color:#fff;background:linear-gradient(#173e65,#061831);border-color:#81b4d8 transparent #224e77;letter-spacing:.14em}
+#confirm:disabled:before,#confirm:disabled:after{border-color:#84bddd5c}
+#back{width:var(--core);clip-path:polygon(6% 0,100% 0,100% 71%,94% 100%,0 100%,0 29%)}
+.action:focus-visible{box-shadow:inset 0 0 0 4px #fff}
+.action:enabled:active{filter:brightness(.93)}
+#speech{position:absolute;z-index:2;color:#081d39;text-align:center;pointer-events:none;font-weight:900;width:10em;height:4.7em;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.34;filter:drop-shadow(-1px 3px #ffcb23) drop-shadow(0 3px 3px #00163852);transform-origin:97% 77%}
+#speech svg{position:absolute;inset:0;width:100%;height:100%;fill:#fffef6;stroke:#071b37;stroke-width:3.5;stroke-linejoin:round}
+#speech span{position:relative;right:3%;top:-2%;transform:skewX(-5deg)}
+#speech span+span{font-size:1.09em;background:linear-gradient(transparent 68%,#ffdd47 68% 89%,transparent 89%)}
+#speech.male{transform-origin:3% 77%}
+#speech.male svg{transform:scaleX(-1)}
+#speech.male span{right:-3%}
+#speech.above{transform-origin:72% 96%}
+#speech.above.male{transform-origin:28% 96%}
+#speech.above span{right:0;top:-7%}
+#speech.above .side-tail,#speech:not(.above) .down-tail{display:none}
+@media(hover:hover){.arrow:hover:before{background:#185389}.arrow:hover svg{transform:translateX(-4%)}.action:enabled:hover{background:#ffeb78}}
+@media(max-aspect-ratio:9/10){
+ header{top:max(7%,env(safe-area-inset-top));gap:1.25vh}
+ h1{font-size:min(8vw,5.8vh)}
+ nav,#back{bottom:max(9%,env(safe-area-inset-bottom));height:clamp(48px,7.6vh,78px)}
+}
+@media(max-aspect-ratio:9/10) and (max-height:620px){header{top:max(3%,env(safe-area-inset-top));gap:.4vh}}
+@media(max-height:430px) and (orientation:landscape){
+ nav,#back{height:44px;bottom:max(2.4%,env(safe-area-inset-bottom))}
+ .brand{font-size:3.75vh}
+ header{gap:0}
+}
+@media(prefers-reduced-motion:reduce){.pick img{transition:none}}
+</style>
+<main>
+<div id="hangar"></div><canvas id="ground" aria-hidden="true"></canvas>
+<header><div class="brand"><span>PokéSpin <em>X</em></span></div><h1>選擇你的主角</h1></header>
+<section aria-label="選擇主角">
+<button class="pick girl" aria-label="女主角" aria-pressed="false"><img alt="" draggable="false" src="./posters/girl-pair.png"></button>
+<button class="pick boy" aria-label="男主角" aria-pressed="false"><img alt="" draggable="false" src="./posters/boy-pair.png"></button>
+</section>
+<nav aria-label="切換主角">
+<button class="arrow left" aria-pressed="false" aria-label="向左選擇女主角"><svg viewBox="0 0 48 64" fill="none" stroke="currentColor" stroke-width="7" aria-hidden="true"><path d="M32 10 14 32l18 22"/><path class="accent" stroke-width="4" d="M41 17 29 32l12 15"/></svg></button>
+<button class="arrow right" aria-pressed="false" aria-label="向右選擇男主角"><svg viewBox="0 0 48 64" fill="none" stroke="currentColor" stroke-width="7" aria-hidden="true"><path d="M32 10 14 32l18 22"/><path class="accent" stroke-width="4" d="M41 17 29 32l12 15"/></svg></button>
+<button class="action" id="confirm" aria-live="polite" disabled>左右切換</button>
+</nav>
+<div id="speech" role="status" aria-atomic="true" hidden>
+  <svg viewBox="0 0 240 112" preserveAspectRatio="none" aria-hidden="true">
+    <path class="side-tail" d="M5 24 32 7 193 3 220 16 225 49 220 64 237 88 198 83 180 99 28 104 4 84Z"/>
+    <path class="down-tail" d="M5 21 32 6 205 3 236 16 232 71 205 88 152 88 176 109 120 90 32 94 5 76Z"/>
+  </svg>
+  <span></span><span></span>
+</div>
+<button id="back" class="action" hidden>重新選擇</button>
+</main>
+</template></body>
 </html>
