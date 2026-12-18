@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#060e20" />
     <title>PokéSpin X｜雙拇指試玩</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./pilot.css?v=a8bb73f596de" />
+    <link rel="stylesheet" href="./pilot.css?v=bc39f58768e4" />
   </head>
   <body data-boarding data-state="ready" data-rack="solo">
     <canvas id="arena" aria-label="口袋旋鬥競技場"></canvas>
@@ -353,7 +353,7 @@
       </div>
     </section>
     <p id="fail" hidden>此裝置無法啟動 WebGL 2。<br />請用 Chrome 或 Safari 開啟本頁，並確認已開啟硬體加速。<br /><a href="./">重新載入</a></p>
-    <script defer src="./pilot.js?v=5e9d375f27e0"></script>
+    <script defer src="./pilot.js?v=1a67f1b0b9b5"></script>
   <dialog id="gripHelp">
   <h2>雙拇指操作</h2>
   <p><strong>左手閃避</strong>點一下自動找空檔，往想去的方向推就朝那裡閃。每次起步後固定等 4 秒，外圈亮滿就能再用。</p>
@@ -389,26 +389,25 @@
   <div id="casting" hidden></div>
   <section id="bond" hidden aria-labelledby="steelName">
     <div class="horizon"></div>
-    <div class="bondTitle">
-      <small id="steelLead">第一位夥伴</small>
-      <h2 id="steelName">零式<span>・</span>白鋼</h2>
-    </div>
     <div class="deck">
-      <div id="captain"><img alt="" draggable="false"></div>
       <div class="radiant"></div>
+      <div id="captain"><img alt="" draggable="false"></div>
       <canvas class="guardian" aria-hidden="true"></canvas>
       <div class="plinth"></div>
       <canvas id="steelTop" aria-label="旋轉中的一階零式白鋼"></canvas>
       <div class="spark"></div>
     </div>
     <footer>
+      <div class="bondTitle">
+        <small id="steelLead">第一位夥伴</small>
+        <h2 id="steelName">零式<span>・</span>白鋼</h2>
+      </div>
       <div id="hello">
-        <strong>移動格納庫　／　初次相遇</strong>
         <p id="firstWords"></p>
       </div>
       <div id="lesson" hidden>
         <strong><svg viewBox="0 0 40 40"><use href="#wheel"/></svg>迴旋飛輪 <i>››</i> <svg viewBox="0 0 40 40"><use href="#rush"/></svg>合軸追擊</strong>
-        <p>飛輪穿過對手，撞牆後自動飛回。<br>命中後接回飛輪，立刻按<b>攻擊</b>追上去！</p>
+        <p>飛輪穿過對手，碰壁折返。<br>命中回收後，按<b>攻擊</b>追擊！</p>
       </div>
       <button id="takeSteel">接下白鋼</button>
       <button id="enterDeck" hidden>進入主選單</button>
