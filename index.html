@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <meta name="theme-color" content="#060e20" />
+    <title>PokéSpin X｜雙拇指試玩</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./pilot.css?v=8b1d8325a356" />
+  </head>
+  <body data-state="ready" data-rack="solo">
+    <canvas id="arena" aria-label="口袋旋鬥競技場"></canvas>
+    <div id="shade"></div>
+    <svg class="symbols" aria-hidden="true">
+      <defs>
+        <symbol id="flame" viewBox="0 0 40 40">
+          <path
+            d="M22 1Q24 10 13 18L10 12C-5 32 18 44 20 37Q12 30 23 22Q22 28 27 29L25 38C43 30 34 12 22 1Z"
+          />
+        </symbol>
+        <symbol id="wave" viewBox="0 0 40 40">
+          <path
+            d="M1 30C15 29 19 0 36 11Q22 10 26 21Q29 28 40 23C32 42 20 26 1 30M2 34Q13 31 23 35T38 32Q35 41 22 38T2 34"
+          />
+        </symbol>
+        <symbol id="shell" viewBox="0 0 40 40">
+          <path
+            fill-rule="evenodd"
+            d="M20 1L37 9L36 21Q35 31 20 39Q5 31 4 21L3 9ZM20 9L11 14V24L20 29L29 24V14Z"
+          />
+        </symbol>
+        <symbol id="lock" viewBox="0 0 40 40">
+          <path d="M10 18V13A10 10 0 1 1 30 13V18H25V13A5 5 0 1 0 15 13V18ZM6 17H34V37H6Z" />
+        </symbol>
+        <symbol id="vine" viewBox="0 0 40 40">
+          <path
+            d="M2 32Q39 37 27 10Q23 3 18 10Q14 18 23 17L18 21Q7 17 16 6Q28 -1 34 12Q45 38 2 36ZM14 26Q15 13 1 14Q2 27 14 26Z"
+          />
+        </symbol>
+        <symbol id="echo" viewBox="0 0 40 40">
+          <path fill-rule="evenodd" d="M24 7a13 13 0 1 0 0 26 13 13 0 1 0 0-26Zm0 3a10 10 0 1 0 0 20 10 10 0 1 0 0-20ZM16 7a15 15 0 0 0 0 26A13 13 0 0 1 16 7ZM26 12l-8 10h5l-2 6 9-10h-6Z"/>
+        </symbol>
+        <symbol id="echoRush" viewBox="0 0 40 40">
+          <path d="M3 6L18 12 14 15 27 19 8 17 12 13 2 11ZM3 34 18 28 14 25 27 21 8 23 12 27 2 29ZM20 8 39 20 20 32 30 20Z"/>
+        </symbol>
+        <symbol id="bolt" viewBox="0 0 40 40"><path d="M21 2H34L22 16H34L9 39L16 23H6Z" /></symbol>
+        <symbol id="leaf" viewBox="0 0 40 40">
+          <path
+            d="M20 38L16 29L5 24L1 13L11 17L5 3L16 14L17 24L20 27L23 24L24 14L35 3L29 17L39 13L35 24L24 29ZM20 19L16 9L20 2L24 9Z"
+          />
+        </symbol>
+        <symbol id="satellite" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="6"/><path d="M2 19Q5 0 28 3L15 9 20 11Q9 13 2 19M31 6Q46 25 27 36L31 24 26 27Q33 15 31 6M3 22Q6 39 23 37L13 29 19 29Q8 25 3 22"/>
+        </symbol>
+        <symbol id="airstrike" viewBox="0 0 40 40">
+          <path d="M18 3h4l2 12 14 9v5l-15-4-1 7 5 3v3l-7-2-7 2v-3l5-3-1-7-15 4v-5l14-9Z"/>
+        </symbol>
+        <symbol id="coil" viewBox="0 0 40 40">
+          <path d="M20 2l9 12-6 2-4 6 11-2-16 18 4-13-9 2 6-13-4-1Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="3" d="M9 9Q-3 23 9 32M31 8Q43 19 31 31"/>
+        </symbol>
+        <symbol id="turbine" viewBox="0 0 40 40">
+          <path d="M2 12h8l8 8-8 8H2l8-8zm12-5h8l13 13-13 13h-8l13-13zM2 4h8l4 4H6zm0 32h8l4-4H6z"/>
+        </symbol>
+        <symbol id="plus" viewBox="0 0 40 40"><path d="M14 3h12v11h11v12H26v11H14V26H3V14h11Z"/></symbol>
+        <symbol id="wheel" viewBox="0 0 40 40">
+          <path fill-rule="evenodd" d="M20 2a18 18 0 1 0 0 36 18 18 0 1 0 0-36M20 7a13 13 0 1 0 0 26 13 13 0 1 0 0-26"/>
+          <path d="M8 17l11-9-1 7 13-1-9 7 8 9-12-4-6 7 2-12z"/>
+        </symbol>
+        <symbol id="drop" viewBox="0 0 40 40">
+          <path d="M15 2h10v13h7L20 29 8 15h7zM2 23l18 10 18-10-5 11-13 4-13-4z"/>
+        </symbol>
+        <symbol id="rush" viewBox="0 0 40 40">
+          <path d="M1 13L22 12L16 4L39 19L16 36L22 26L1 25L27 19ZM1 18H15L1 21Z" />
+        </symbol>
+        <symbol id="ultra" viewBox="0 0 40 40">
+          <path
+            d="M20 1L23 14L37 6L26 19L39 26L24 24L20 39L16 24L1 26L14 19L3 6L17 14ZM7 34L14 27L12 32ZM33 34L26 27L28 32Z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="tools">
+      <button id="music" aria-label="背景音樂" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 5 21 2v14.5a3.5 3 0 1 1-2-2.7V7l-8 2v10a3.5 3 0 1 1-2-2.7Z" />
+          <path d="M2 2 22 22" class="mute" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </button>
+      <button id="audio" aria-label="音效" aria-pressed="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9H7L13 4V20L7 15H3Z" />
+          <path
+            d="M16 8Q20 12 16 16M19 5Q26 12 19 19"
+            class="waves"
+            stroke="currentColor"
+            stroke-width="2"
+            fill="none"
+          />
+          <path d="M2 2L22 22" class="mute" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </button>
+      <button id="pause" aria-label="暫停">
+        <svg viewBox="0 0 24 24"><path d="M5 4H10V20H5ZM14 4H19V20H14Z" /></svg>
+      </button>
+    </div>
+    <div id="intro">
+      <small class="league">旋鬥群島　／　巡迴聯賽</small>
+      <header>
+        <h1>PokéSpin <strong>X</strong></h1>
+        <div>口袋旋鬥</div>
+      </header>
+      <button id="returnRack">‹ 返回展示</button>
+      <div id="rack">
+        <section class="lane" role="button" tabindex="0" aria-label="左右滑動切換陀螺，點擊查看角色介紹">
+          <div class="selector">
+            <div aria-live="polite"><b></b><small></small></div>
+          </div>
+        </section>
+        <section class="lane" role="button" tabindex="0" aria-label="對手選角，滑動或點選切換陀螺">
+          <div class="selector">
+            <div aria-live="polite"><b></b><small></small></div>
+          </div>
+        </section>
+        <button class="inspect" aria-haspopup="dialog"><strong>玩家</strong>角色介紹</button>
+        <button class="inspect" aria-haspopup="dialog"><strong>電腦</strong>角色介紹</button>
+        <button id="previous" class="browse" aria-label="上一顆">‹</button>
+        <button id="next" class="browse" aria-label="下一顆">›</button>
+        <button id="exchange" aria-label="交換雙方陀螺">VS</button>
+      </div>
+      <div id="pre">
+        <nav id="cores" aria-label="切換機體"></nav>
+        <button id="mission" class="primary" aria-haspopup="dialog">單人冒險</button>
+        <nav id="modes" aria-label="主選單">
+          <button id="practice"><svg viewBox="0 0 24 24"><path d="m1 19 7-12 3 5 4-8 8 15zm9-2h9l-4-8-1.9 4 2 2-3.5-.7z"/></svg>對戰練習</button>
+          <button id="pvp" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 3h4l5 6-2.4 2.5L3 5zm18 0v3L8 19H5v-3L17 3zm-6 10 5 5-2 2-5-5zM3 13l8 8-1 1-8-8zm10 8 8-8 1 1-8 8z"/></svg>線上對戰</button>
+          <button id="garage" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2 21V7l10-5 10 5v14h-3V9l-7-3.5L5 9v12zm5-10h10v3H7zm0 5h10v5H7z"/></svg>格納庫</button>
+        </nav>
+        <div class="routes" role="group" aria-label="發射路線">
+          <button aria-pressed="true">直射突擊</button>
+          <button aria-pressed="false">斜射迴旋</button>
+          <button aria-pressed="false">低射守心</button>
+        </div>
+        <p id="hint">1.5 秒內首撞加重</p>
+        <div class="launch-row">
+          <button id="tipOpen" aria-haspopup="dialog">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 3h24v4H4zm2 6h20v6H6zm2 8h16l-5 8-3 4-3-4z"/></svg>
+            <span>軸心試裝<small id="tipName">原裝</small></span>
+          </button>
+          <button class="primary" id="start" disabled>載入競技場</button>
+        </div>
+        <div class="guide">光圈重合時點一下</div>
+      </div>
+    </div>
+    <dialog id="hangarMenu" aria-labelledby="bayTitle">
+      <div class="hub-head"><h2 id="bayTitle">格納庫</h2><button id="workshop"><svg><use href="#turbine"/></svg>冒險工坊</button><button id="bayClose" aria-label="關閉">×</button></div>
+      <div class="showcase">
+        <canvas id="bayModel" aria-hidden="true"></canvas>
+        <div aria-live="polite"><small id="bayLabel">出戰夥伴</small><strong id="bayName"></strong><span id="bayTip"></span><p id="bayStatus"></p></div>
+      </div>
+      <div id="bayList" class="core-grid" role="group" aria-label="選用已取得的冒險夥伴" hidden></div>
+      <div class="bay-choices">
+      <button id="equip"><svg viewBox="0 0 40 40"><use href="#shell"/></svg>軸心試裝</button>
+      <button id="details"><svg id="bayMark"></svg>角色與零件</button>
+      <button id="cloudSave"><svg viewBox="0 0 28 28"><path d="M5 23V4h16l3 3v16zm3-2h13v-8H8zm2-15h8v4h-8z" fill-rule="evenodd"/></svg>本機存檔</button>
+      <button id="assemble"><svg viewBox="0 0 28 28"><path d="M2 3h10v10H2zm14 0h10v10H16zM2 17h10v9H2zm14 0h10v9H16z"/></svg>自由組裝</button>
+      </div>
+    </dialog>
+    <dialog id="rig" aria-labelledby="rigTitle">
+      <header><button id="rigBack" aria-label="取消組裝">‹</button><span>自由組裝</span><strong id="rigTitle"></strong><button id="rigStage"></button></header>
+      <main>
+        <div class="turntable"><canvas id="rigModel"></canvas></div>
+        <div><div id="rigSlots"></div><p id="rigSkill"></p><div id="rigOptions"></div>
+          <p id="rigTrait"></p><button id="rigLink" aria-live="polite"></button></div>
+      </main>
+      <small id="rigAccess"></small>
+      <footer><button id="rigRestore">還原原裝</button><button id="rigSave">裝備出戰</button></footer>
+    </dialog>
+    <dialog id="hub" aria-labelledby="hubTitle">
+      <div class="hub-head">
+        <div><small id="sector"></small><h2 id="hubTitle"></h2></div>
+        <button id="dismiss" aria-label="關閉">×</button>
+      </div>
+      <div id="hubBody"></div>
+    </dialog>
+    <dialog id="bench" aria-labelledby="tipTitle">
+      <div class="bench-top">
+        <div><small id="tipMatch"></small><h2 id="tipTitle">軸心試裝</h2></div>
+        <button id="tipClose" aria-label="取消試裝">×</button>
+      </div>
+      <div class="bench-layout">
+        <div class="tip-preview">
+          <canvas width="600" height="600" aria-label="無招式試跑軌跡"></canvas>
+          <span>無招式試跑</span><b id="tipClock"></b>
+          <small>● 我方　<em>● 對手</em></small><b id="tipHits"></b>
+          <b id="tipPower"></b>
+        </div>
+        <div class="tip-options">
+          <div role="group" aria-label="選軸心試跑">
+            <button data-tip="stock"><svg viewBox="0 0 48 48"><path d="M8 6H40V12H8ZM11 15H37V21H11ZM13 24H35L28 36H20Z M21 38H27V42H21Z"/></svg>原裝</button>
+            <button data-tip="chase"><svg viewBox="0 0 48 48"><path d="M8 6H40V12H8ZM12 15H36L31 25H17ZM10 27H38V35H10ZM12 37H18V41H12ZM21 37H27V41H21ZM30 37H36V41H30Z"/></svg>追擊</button>
+            <button data-tip="orbit"><svg viewBox="0 0 48 48"><path d="M8 6H40V12H8ZM11 15H37V20L11 26ZM11 29L37 23V28L11 34ZM17 36L32 32Q30 43 24 43Z"/></svg>迴旋</button>
+            <button data-tip="hold"><svg viewBox="0 0 48 48"><path d="M8 6H40V12H8ZM10 15H38V22H10ZM13 25H35L28 31H20ZM21 33H27L24 44Z"/></svg>守心</button>
+          </div>
+          <p id="tipNote" aria-live="polite"></p>
+          <button class="primary" id="fitTip"></button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="profile" aria-labelledby="formName">
+      <div id="orbit" tabindex="0" aria-label="觸碰或拖曳立繪讓角色回應，拖曳陀螺旋轉，雙指或滾輪縮放。鍵盤方向鍵旋轉，Enter 觸發回應"></div>
+      <div class="profile-grid">
+        <div class="profile-top">
+          <button id="returnPick" autofocus aria-label="返回選角">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 2 5 12l11 10 2-3-8-7 8-7Z"/></svg>
+          </button>
+          <svg id="formCrest" role="img"></svg>
+          <div><small id="formType"></small><h2 id="formName"></h2></div>
+          <button id="fullView" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h8v3H5v5H2zm20 0v8h-3V5h-5V2zM2 22v-8h3v5h5v3zm20 0h-8v-3h5v-5h3z"/></svg>
+            <span>鑑賞</span>
+          </button>
+        </div>
+        <div id="heroSpace" aria-hidden="true"></div>
+        <div class="orbit-controls">
+          <button id="spinTop" aria-pressed="true" aria-label="暫停自轉">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/><path d="M6 3v18l15-9Z"/></svg>
+          </button>
+          <div id="forms" role="group" aria-label="進化階段"><button>一階</button><button>二階</button><button>三階</button></div>
+          <button id="smaller" aria-label="縮小">−</button>
+          <button id="centerTop" aria-label="重設視角">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6a9.5 9.5 0 1 1-2.5 9h3.3A6.4 6.4 0 1 0 7.2 8.2L11 12H2V3Z"/></svg>
+          </button>
+          <button id="bigger" aria-label="放大">＋</button>
+        </div>
+        <div class="profile-info">
+          <div id="moveList" role="group" aria-label="查看招式"></div>
+          <div id="guideText" aria-live="polite" aria-atomic="true">
+            <div class="tech-heading"><h3 id="moveName"></h3><span id="moveCost"></span></div>
+            <p id="moveEffect"></p>
+            <p id="moveTip"><strong></strong><span></span></p>
+          </div>
+          <div id="partsGuide" hidden>
+            <div id="pieces" role="group" aria-label="零件收藏">
+              <button>組裝</button><button>軸尖</button><button>配重盤</button><button>攻擊環</button>
+            </div>
+            <p id="pieceStatus" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <div id="battle"><button id="helm" type="button" aria-label="閃避，點按自動選路，按住拖曳短暫操控。固定冷卻四秒" aria-keyshortcuts="Space Shift">
+  <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <circle cx="60" cy="60" r="56" stroke="#47617d" stroke-width="5"/>
+    <circle class="clock" cx="60" cy="60" r="56" stroke="currentColor" stroke-width="4" pathLength="100" stroke-dasharray="100" transform="rotate(-90 60 60)"/>
+    <circle cx="60" cy="60" r="50" stroke="#afe7ff" stroke-opacity=".54" stroke-width="2.5" pathLength="80" stroke-dasharray="0.6 1.4"/>
+    <path d="M54 24 60 18 66 24M96 54 102 60 96 66M54 96 60 102 66 96M24 54 18 60 24 66" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+  </svg>
+  <span><i><b>閃避</b></i></span>
+</button>
+
+      <i id="pilot" aria-hidden="true" hidden></i>
+      <div id="scores">
+        <div class="stat yours">
+          <svg role="img"></svg>
+          <div><b>雷翼幼鼠</b><strong>400</strong><i><em></em></i><small></small></div>
+        </div>
+        <div id="clockBox">
+          <div id="clock">5:00</div><small id="bout" hidden></small>
+          <button id="speed" type="button" aria-label="切換對戰速度">
+            <svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 1 11 8 1 15ZM11 1 21 8 11 15Z" /></svg>
+            <span>72%</span>
+          </button>
+        </div>
+        <div class="stat rival">
+          <svg role="img"></svg>
+          <div><b>芽棘幼蛙</b><strong>400</strong><i><em></em></i><small></small></div>
+        </div>
+      </div>
+      <div id="energy" hidden aria-label="生存等級與晶體"><strong id="level"></strong><span id="experience"></span><i></i></div>
+      <button id="breach" type="button" hidden disabled aria-keyshortcuts="F"
+        aria-label="破陣，穿透敵陣並回復旋力" title="群戰專用・穿透敵陣並回血">
+        <svg aria-hidden="true"><use href="#rush"/></svg><span>破陣</span><b>×1</b><kbd>F</kbd><small>回復 10%</small>
+      </button>
+      <div id="drift" aria-hidden="true"><i></i><span>滑動改線</span></div>
+      <div id="sentries" aria-hidden="true" hidden></div>
+      <div id="numbers" aria-hidden="true"></div>
+      <button id="evolve" aria-keyshortcuts="R" type="button" disabled>
+        <svg viewBox="0 0 32 32">
+          <path d="M2 14 16 2 30 14 30 21 16 10 2 21ZM4 24 16 14 28 24 28 30 16 21 4 30Z" /><path class="bolt" d="M17 1H29L18 13H28L6 32L13 18H4Z"/></svg><span></span><small></small>
+      </button>
+      <div id="message" role="status"></div>
+      <div id="controls">
+        <div id="cue"></div>
+        <button class="move" id="attack" aria-keyshortcuts="Q 1">
+          <svg><use href="#rush" /></svg><span>攻擊</span><kbd>Q</kbd><b></b>
+        </button>
+        <button class="move" id="skillTwo" aria-keyshortcuts="W 2">
+          <svg><use href="#echo" /></svg><span>疾行殘影</span><kbd>W</kbd><small id="echoCount"></small><b></b>
+        </button>
+        <button class="move" id="ultimate" aria-keyshortcuts="E 3">
+          <svg><use href="#lock" /></svg><span>交鋒解鎖</span><kbd>E</kbd><b></b>
+        </button>
+        <button id="dodge" type="button" aria-keyshortcuts="Space Shift">
+          <svg viewBox="0 0 44 40" aria-hidden="true">
+            <path d="M2 32 17 7h9L11 32zm13 0L30 7h10L25 32zM1 20l7-12h5L6 20z"/>
+          </svg>
+          <span>閃避</span><kbd>SPACE</kbd><b></b>
+        </button>
+      </div>
+    </div>
+    <button id="launchPad" type="button" hidden aria-label="光圈重合時點一下，不點也會自動發射">
+      <span id="approach" hidden></span>
+      <span class="launchDial" aria-hidden="true">
+        <span class="converge"></span>
+        <span class="dialMarks"></span>
+        <b></b>
+      </span>
+      <span class="launchPrompt"><small></small><strong></strong><em></em></span>
+    </button>
+    <div id="launchBadge" role="status" hidden></div>
+    <div id="reveal" aria-hidden="true">
+      <svg id="revealMark"></svg>
+      <div><small id="revealRank"></small><b id="revealName"></b></div>
+    </div>
+    <dialog id="record" aria-labelledby="recordTitle">
+      <header><strong id="recordTitle">本場戰報</strong><button id="closeRecord" aria-label="關閉戰報">×</button></header>
+      <div id="figures"></div><p id="flow"></p><p id="advice"></p>
+      <button id="guide"></button>
+    </dialog>
+    <section id="modal" hidden>
+      <button id="stats">戰報 ›</button>
+      <div>
+        <h2></h2>
+        <strong id="victor"></strong>
+        <div id="drops" role="group" aria-label="本次戰利品" hidden></div>
+        <p></p>
+        <div id="journey" hidden></div>
+        <div id="pace" role="group" aria-label="對戰節奏">
+          <button data-pace="practice">練習<small>55%</small></button>
+          <button data-pace="standard">標準<small>72%</small></button>
+          <button data-pace="fast">原速<small>100%</small></button>
+        </div>
+        <button class="primary" id="again"></button><div class="secondary"><button id="retryTip" aria-haspopup="dialog">換軸重試</button><button id="back">回到主畫面</button></div>
+        <small id="musicCredit">
+          PeriTune · <a href="https://peritune.com/blog/2020/05/22/cyberpunk_city/" target="_blank" rel="noopener">Cyberpunk_City</a>
+          / <a href="https://peritune.com/blog/2016/01/06/battlefield/" target="_blank" rel="noopener">BattleField</a>
+          · 遊戲混音 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+        </small>
+      </div>
+    </section>
+    <p id="fail" hidden>此裝置無法啟動 WebGL 2。<br />請用 Chrome 或 Safari 開啟本頁，並確認已開啟硬體加速。<br /><a href="./">重新載入</a></p>
+    <script defer src="./pilot.js?v=f985b15f47fd"></script>
+  <dialog id="gripHelp">
+  <h2>雙拇指操作</h2>
+  <p><strong>左手閃避</strong>點一下自動找空檔，往想去的方向推就朝那裡閃。每次起步後固定等 4 秒，外圈亮滿就能再用。</p>
+  <p><strong>按住轉向</strong>閃避起步後可接管到第 1.2 秒。快被打中時閃開，操控延長到第 1.8 秒。轉向時仍會受傷，放手就順勢滑行。</p>
+  <p><strong>右手出招</strong>按大黃鍵攻擊，搭配二技、三技追擊。電腦用方向鍵閃避並轉向，空白鍵自動閃避。</p>
+  <p><strong>看儀表</strong>外圈是轉速，內圈是移速。二階起，蓄能條的白刻度代表第三招門檻，亮金時就能出招。</p>
+  <p><strong>進化與 MEGA</strong>在圓盤上方進化。三階蓄滿再按一次施放 MEGA。讓兩波追擊命中，強化最後一擊。</p>
+  <p><strong>機體介紹</strong>點首頁陀螺切換階段。輕觸立繪看它回應，拖動陀螺轉向，雙指縮放。</p>
+  <form method="dialog"><button autofocus>知道了</button></form>
+</dialog>
+<dialog id="transfer" aria-labelledby="fileTitle">
+  <form method="dialog"><button aria-label="關閉存檔">×</button></form>
+  <small>雙拇指試玩　／　V11</small>
+  <h2 id="fileTitle">本機存檔</h2>
+  <strong id="saveSummary"></strong>
+  <p>包含收藏、零件等級、工坊、配裝與偏好。對局中途無法接續。</p>
+  <div><button id="saveOut">匯出存檔</button><button id="saveIn">匯入存檔</button></div>
+  <input id="saveFile" type="file" accept=".json,application/json" hidden>
+  <p role="status" id="fileStatus"></p>
+  <button id="confirmFile" hidden>確認取代並重新載入</button>
+  <footer><button id="saveUndo" hidden>還原上次進度</button><button id="gripGuide">操作說明</button></footer>
+</dialog>
+</body>
+</html>
