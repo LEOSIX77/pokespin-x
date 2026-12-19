@@ -4757,7 +4757,7 @@ body[data-lesson=launch] #launchPad .drawTime {color:#d5edff}
 
 /* 旋鬥群島主視覺。首頁不承接選角，練習的雙人選角仍由 #rack 控制。 */
 [data-rack=solo] #intro #rack,
-[data-rack=pair] #coverArt,
+[data-rack=pair] #titleArt,
 [data-rack=solo] #intro #pre .guide { display:none }
 [data-rack=solo] #intro {
   --pad:max(4vw,env(safe-area-inset-left),env(safe-area-inset-right));
@@ -4782,13 +4782,13 @@ body[data-lesson=launch] #launchPad .drawTime {color:#d5edff}
 [data-state=ready][data-rack=solo] #tools button,
 [data-rack=solo] #intro #pilotBadge { width:clamp(44px,6.5vmin,58px);height:auto;aspect-ratio:1 }
 [data-rack=solo] #intro #pilotBadge { left:max(3%,env(safe-area-inset-left)) }
-#coverArt {
+#titleArt {
   position:absolute;inset:0;isolation:isolate;overflow:hidden;pointer-events:none;
   background:
     linear-gradient(#02091eed,#052148ad 15%,transparent 38%,transparent 55%,#09245c55 65%,#06142e 83%,#030c1e),
     url('./posters/deck.webp') 46% 30% / auto max(100%,94vw) no-repeat, #0e4279;
 }
-#coverArt::before {
+#titleArt::before {
   content:"";position:absolute;inset:0;
   background:radial-gradient(ellipse 65% 38% at 50% 47%,#ebfeffdf,#9aefff40 63%,transparent 100%);
 }
@@ -4806,18 +4806,18 @@ body[data-lesson=launch] #launchPad .drawTime {color:#d5edff}
 .coverPair .human {width:54%;left:42%;top:1%}
 [data-pilot=girl] .coverPair .steel {left:2%;width:52%;top:10%}
 [data-pilot=girl] .coverPair .human {width:55%;left:41.5%;top:6%}
-#coverArt .wake {
+#titleArt .wake {
   position:absolute;inset:auto -10% 0;height:calc(var(--rail) + 18dvh);
   background:linear-gradient(transparent,#061635aa 28%,#071932 55%,#030d20);
 }
-#coverArt .wake::before,#coverArt .wake::after {
+#titleArt .wake::before,#titleArt .wake::after {
   content:"";position:absolute;left:-6%;width:115%;height:40%;top:2%;
   border-radius:50%;transform:rotate(-9deg);
   border-bottom:2px solid #82e8ff99;
   box-shadow:0 7px 0 -5px #a6f2ff55,0 16px 28px -18px #50cbff;
   mask-image:linear-gradient(90deg,#000 22%,transparent 45%,transparent 61%,#000 77%);
 }
-#coverArt .wake::after { transform:rotate(12deg);top:9%;opacity:.62 }
+#titleArt .wake::after { transform:rotate(12deg);top:9%;opacity:.62 }
 [data-rack=solo] #intro header {
   position:absolute;top:max(6dvh,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
 }
@@ -4891,16 +4891,16 @@ body[data-lesson=launch] #launchPad .drawTime {color:#d5edff}
     align-items:flex-end;justify-content:center;
     padding:max(6dvh,env(safe-area-inset-top)) max(var(--pad),calc(24vw - var(--railW) / 2)) 0 0;
   }
-  #coverArt {
+  #titleArt {
     background:
       linear-gradient(103deg,transparent 28%,#07193430 42%,#06152be8 59%,#030d20 88%),
       linear-gradient(#06132782,transparent 27%,#07152b00 60%,#061328b5),
       url('./posters/deck.webp') left center/cover no-repeat;
   }
-  #coverArt::before {background:radial-gradient(ellipse 30% 54% at 26% 47%,#d3faffaa,transparent)}
+  #titleArt::before {background:radial-gradient(ellipse 30% 54% at 26% 47%,#d3faffaa,transparent)}
   .coverPair {width:min(60vw,111dvh);top:54%;left:27%}
-  #coverArt .wake {height:28dvh}
-  #coverArt .wake::before,#coverArt .wake::after {left:-4%;width:76%}
+  #titleArt .wake {height:28dvh}
+  #titleArt .wake::before,#titleArt .wake::after {left:-4%;width:76%}
   [data-rack=solo] #intro header {position:relative;inset:auto;transform:none;width:var(--railW);margin-bottom:2dvh}
   [data-rack=solo] #intro #watchFilm {width:100%}
   [data-rack=solo] #intro .league,[data-rack=solo] #intro #pre {width:var(--railW)}
