@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#060e20" />
     <title>SPINNER 機獸旋鬥｜旋鬥群島</title>
     <link rel="icon" href="./art/icon.png" />
-    <link rel="stylesheet" href="./pilot.css?v=032755ec7f72" />
+    <link rel="stylesheet" href="./pilot.css?v=8f90c009fb1f" />
   </head>
   <body data-boarding data-state="ready" data-rack="solo">
     <canvas id="arena" aria-label="機獸旋鬥競技場"></canvas>
@@ -364,7 +364,7 @@
       </div>
     </section>
     <p id="fail" hidden>此裝置無法啟動 WebGL 2。<br />請用 Chrome 或 Safari 開啟本頁，並確認已開啟硬體加速。<br /><a href="./">重新載入</a></p>
-    <script defer src="./pilot.js?v=53150a7c78d7"></script>
+    <script defer src="./pilot.js?v=805f1c819604"></script>
   <dialog id="cinema" aria-label="機獸旋鬥・共鳴篇">
   <video playsinline muted preload="none" disablepictureinpicture aria-label="旋鬥群島與夥伴的冒險"></video>
   <button id="filmSound">開啟聲音</button>
@@ -440,22 +440,36 @@
       </div>
       <div id="lesson" hidden>
         <strong><svg viewBox="0 0 40 40"><use href="#wheel"/></svg>迴旋飛輪 <i>››</i> <svg viewBox="0 0 40 40"><use href="#rush"/></svg>合軸追擊</strong>
-        <p>圖鑑看招式，點頭像重練。<br>準備好了就去<b>單人冒險</b>！</p>
+        <p><span id="manualTip">圖鑑看招式，點頭像重練。<br>準備好了就去<b>單人冒險</b>！</span><span id="voyageTip" hidden>第一個任務　收集晶體<br>選一次<b>強化</b>，迎戰精英！</span></p>
       </div>
       <button id="enterDeck" hidden>啟航</button>
     </footer>
+    <button id="toMenu" hidden>回主選單</button>
   </section>
   <button id="returnPilot" aria-label="結束回看" hidden>×</button>
 </dialog>
 <section id="drill" aria-label="白鋼見習測驗" hidden>
   <div id="dangerLane" hidden></div>
-  <aside aria-live="polite"><i></i><div><b id="drillTitle"></b><p id="drillText"></p></div></aside>
+  <aside aria-live="polite">
+    <i></i><div class="tactic">
+      <div class="drillHeading"><small id="drillCount"></small><b id="drillTitle"></b></div>
+      <p id="drillText"></p>
+      <div id="drillTrack" aria-hidden="true"><s></s><s></s><s></s><s></s><s></s><s></s></div>
+      <div id="drillBeat" hidden></div>
+    </div>
+  </aside>
+  <div id="trialCard" hidden>
+    <div role="status">
+      <small id="trialLead"></small><h2 id="trialGoal"></h2><p id="trialDetail"></p>
+    </div>
+    <button class="sail" id="prove"></button>
+  </div>
   <button id="drillPause" aria-label="暫停教學">Ⅱ</button>
   <button id="reach" class="sail" hidden>白鋼，碰拳！</button>
 </section>
 <dialog id="drillMenu" class="logbook">
   <h3>見習測驗</h3>
-  <p>慢慢來。靶機有安全鎖，練到會為止！</p>
+  <p>先學五招，最後自己閃躲反擊。失手只要重試這一段。</p>
   <form method="dialog"><button class="sail">繼續練習</button></form>
   <button id="leaveLesson">略過教學</button>
 </dialog>
