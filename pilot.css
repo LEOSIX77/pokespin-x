@@ -4475,7 +4475,7 @@ body[data-awaken] #battle #message {
 
 /* 首航。主角選擇沿用獨立樣板，白鋼以遊戲內的格納庫鏡頭展示。 */
 body[data-boarding] :is(#intro,#arena,#tools,#shade){visibility:hidden}
-body[data-boarding]:has(#fail[hidden])::before,#arrival[aria-busy]::before{content:"PokéSpin X";position:absolute;inset:0;display:grid;place-items:center;font:italic 1000 9vmin/1 Arial,sans-serif;background:linear-gradient(#06143255,#021329bf),url('./posters/deck.webp') center/cover;color:#fff;text-shadow:0 .05em #082654}
+body[data-boarding]:has(#fail[hidden])::before,#arrival[aria-busy]::before{content:"SPINNER";position:absolute;inset:0;display:grid;place-items:center;font:italic 1000 9vmin/1 Arial,sans-serif;background:linear-gradient(#06143255,#021329bf),url('./posters/deck.webp') center/cover;color:#fff;text-shadow:0 .05em #082654}
 body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{display:none!important}
 #intro #pilotBadge{
   position:absolute;left:max(12px,env(safe-area-inset-left));top:var(--top);z-index:6;
@@ -4506,7 +4506,7 @@ body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{dis
   url('./posters/deck.webp') 28% 45%/cover}
 #bond .deck{position:relative;flex:none;width:var(--art);aspect-ratio:1;isolation:isolate;pointer-events:none}
 #bond .deck>*{position:absolute}
-#bond #captain{width:76%;left:26%;top:9%;z-index:1;mask-image:linear-gradient(black 36%,transparent 57%);filter:drop-shadow(0 0 10px #bbeaff88)}
+#bond #captain{width:44%;left:46%;top:8%;z-index:1;mask-image:linear-gradient(black 64%,transparent 89%);filter:drop-shadow(0 0 10px #bbeaff88)}
 #captain img{display:block;width:100%;height:auto}
 #bond #captain[data-role=girl]{width:49%;left:40%;top:9%;mask-image:linear-gradient(black 59%,transparent 87%)}
 #bond .guardian{
@@ -4577,3 +4577,74 @@ body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{dis
   @keyframes steel-light{0%{opacity:0;transform:scale(.04)}28%{opacity:.93}100%{opacity:0;transform:scale(1.42)}}
   @keyframes steel-tip{from{opacity:.05;transform:translateY(12px)}}
 }
+
+/* 片頭、標題與播放器共用安全邊界。影片保留原始幅面。 */
+#cinema,#resonance{margin:auto;padding:0;border:0;overflow:hidden;background:#000;color:white}
+#cinema::backdrop,#resonance::backdrop{background:#030919f5}
+#cinema{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none}
+#cinema video{height:100%;width:100%;object-fit:contain;display:block}
+#cinema button,#endLink{position:absolute;padding:0 18px;height:46px;min-width:48px;color:white;background:#081c37da;clip-path:var(--cut);font:italic 900 16px/1 sans-serif;letter-spacing:.05em;border-bottom:2px solid #8ce7ff}
+#filmSound{top:var(--top);left:max(12px,env(safe-area-inset-left))}
+#filmEnter,#endLink{top:var(--top);right:max(12px,env(safe-area-inset-right))}
+#filmPlay{top:var(--top);left:max(12px,env(safe-area-inset-left))}
+#cinema:not([data-state=title]) #filmPlay,#cinema:not([data-state=playing]) #filmSound,#cinema[data-state=title]:not([data-hold]) video{display:none}
+#cinema[data-state=title]:not([data-hold]){background:linear-gradient(transparent 81%,#020817cf),url(./art/tall.webp) center/contain no-repeat,#000}
+#cinema[data-state=title] #filmEnter{
+  left:50%;top:auto;right:auto;transform:translateX(-50%);bottom:max(3.5dvh,env(safe-area-inset-bottom));
+  width:min(58vw,300px);height:clamp(46px,7.5dvh,68px);font-size:clamp(18px,2.8dvh,28px);letter-spacing:.16em;
+  color:#061431;background:linear-gradient(115deg,#fff07e,#ffcb16);border-color:#e99609;border-width:0 0 4px;
+}
+#cinema[data-state=loading]::before{content:'準備啟航';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#ffdf53;letter-spacing:.2em}
+#intro header{z-index:3}
+#intro #watchFilm{display:block;pointer-events:auto;padding:0;border:none;background:transparent;width:min(57vw,41dvh,420px);min-height:44px}
+#watchFilm img{display:block;width:100%;height:auto}
+#intro header:has(#watchFilm){mix-blend-mode:screen;filter:none}
+#intro #watchFilm:focus-visible{outline:2px solid var(--yellow)}
+#partners{position:absolute;pointer-events:none;z-index:1;top:8%;left:50%;transform:translateX(-50%);width:min(96vw,39dvh)}
+#partners img{display:block;width:100%}
+#partners[data-mode=launch]{z-index:3;filter:drop-shadow(0 2px 8px #05132c)}
+#partners[data-mode=evolve]{top:4%;width:min(100vw,57dvh)}
+[data-partners=launch] #approach{top:64%;font-size:clamp(16px,2.3dvh,26px)}
+#profile #seeLink{padding:0 .7em;min-height:44px;color:#ffe167;font-size:14px;background:#071930c7;clip-path:var(--cut);border-bottom:2px solid #efb728}
+#profile #seeLink[hidden],#hintArt[hidden],#resultPilot[hidden],#partners[hidden]{display:none}
+#heroSpace{position:relative}
+#seeLink{position:absolute;bottom:3%;right:0}
+#hintArt{display:block;float:left;width:clamp(46px,7.5dvh,70px);height:clamp(50px,8dvh,76px);object-fit:contain;margin-right:8px;shape-outside:circle(47%);pointer-events:none}
+#resonance{width:min(100vw,177.77dvh);max-width:none;max-height:none}
+#resonanceScene{display:block;width:100%;height:auto}
+#linkTitle{position:absolute;bottom:5%;left:5%;letter-spacing:.06em;font:italic 900 clamp(17px,3.8vmin,38px) sans-serif;text-shadow:1px 2px 4px #010818}
+#resonance #endLink{font-size:25px;padding:0 12px;top:4%}
+#modal #resultPilot{position:absolute;top:16%;left:0;height:min(46dvh,52vw);width:min(39vw,46dvh);object-fit:contain;object-position:left center;pointer-events:none;mask-image:linear-gradient(black 74%,transparent)}
+@media(orientation:landscape){
+  #cinema[data-state=title]:not([data-hold]){background-image:linear-gradient(transparent 81%,#020817cf),url(./art/wide.webp)}
+  #cinema[data-state=title] #filmEnter{
+    left:calc(50% - min(28vw,49.8dvh));bottom:max(8dvh,env(safe-area-inset-bottom));
+    width:min(32vw,51dvh,300px);min-width:138px;
+  }
+  #partners{top:17%;left:23%;width:min(43vw,82dvh)}
+  #partners[data-mode=evolve]{left:73%;top:12%;width:min(52vw,100dvh)}
+  [data-partners=launch] #approach{left:51%;width:48%;top:18%}
+
+  #modal #resultPilot{height:64dvh;width:27vw;left:4vw}
+}
+@media(max-width:380px),(max-height:470px){
+  #hintArt{width:40px;height:44px;margin-right:5px}
+  #intro #watchFilm{width:min(56vw,43dvh)}
+  #cinema button{padding-inline:12px;font-size:14px}
+}
+@media(max-height:360px){
+  #hintArt{display:none}
+}
+
+@media(orientation:portrait){
+  #cinema[data-hold] #filmEnter{bottom:auto;top:calc(50% + min(20vw,11dvh));height:clamp(44px,6.4dvh,58px)}
+  #cinema[data-hold] #filmPlay{top:auto;bottom:var(--bottom);height:44px}
+}
+@media(orientation:landscape){
+  #cinema[data-hold] #filmEnter{left:calc(50% - min(22vw,39dvh));top:calc(50% + min(17vw,30dvh));bottom:auto}
+}
+@media(max-aspect-ratio:6/5) and (orientation:landscape){
+  #partners[data-mode=evolve]{left:50%;top:4%;width:min(100vw,57dvh)}
+}
+#partners.react img{animation:reply-flash .42s ease-out}
+@keyframes reply-flash{0%,100%{filter:none}25%{filter:brightness(1.4) drop-shadow(0 0 14px #97ebff)}}

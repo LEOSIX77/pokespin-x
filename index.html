@@ -7,12 +7,12 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
     />
     <meta name="theme-color" content="#060e20" />
-    <title>PokéSpin X｜雙拇指試玩</title>
-    <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./pilot.css?v=baf7d43d0e5b" />
+    <title>SPINNER 機獸旋鬥｜旋鬥群島</title>
+    <link rel="icon" href="./art/icon.png" />
+    <link rel="stylesheet" href="./pilot.css?v=943ddde4c996" />
   </head>
   <body data-boarding data-state="ready" data-rack="solo">
-    <canvas id="arena" aria-label="口袋旋鬥競技場"></canvas>
+    <canvas id="arena" aria-label="機獸旋鬥競技場"></canvas>
     <div id="shade"></div>
     <svg class="symbols" aria-hidden="true">
       <defs>
@@ -110,8 +110,7 @@
     <div id="intro"><button id="pilotBadge" aria-label="主角與白鋼" aria-haspopup="dialog" hidden></button>
       <small class="league">旋鬥群島　／　巡迴聯賽</small>
       <header>
-        <h1>PokéSpin <strong>X</strong></h1>
-        <div>口袋旋鬥</div>
+        <button id="watchFilm" aria-label="重播片頭" aria-haspopup="dialog"><img src="./art/brand.webp" alt="SPINNER 機獸旋鬥"></button>
       </header>
       <button id="returnRack">‹ 返回展示</button>
       <div id="rack">
@@ -224,7 +223,7 @@
             <span>鑑賞</span>
           </button>
         </div>
-        <div id="heroSpace" aria-hidden="true"></div>
+        <div id="heroSpace"><button id="seeLink" aria-haspopup="dialog" hidden>共鳴 〉</button></div>
         <div class="orbit-controls">
           <button id="spinTop" aria-pressed="true" aria-label="暫停自轉">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/><path d="M6 3v18l15-9Z"/></svg>
@@ -239,7 +238,7 @@
         <div class="profile-info">
           <div id="moveList" role="group" aria-label="查看招式"></div>
           <div id="guideText" aria-live="polite" aria-atomic="true">
-            <div class="tech-heading"><h3 id="moveName"></h3><span id="moveCost"></span></div>
+            <img id="hintArt" alt="" hidden><div class="tech-heading"><h3 id="moveName"></h3><span id="moveCost"></span></div>
             <p id="moveEffect"></p>
             <p id="moveTip"><strong></strong><span></span></p>
           </div>
@@ -312,7 +311,7 @@
         </button>
       </div>
     </div>
-    <button id="launchPad" type="button" hidden aria-label="光圈重合時點一下，不點也會自動發射">
+    <div id="partners" aria-hidden="true" hidden></div><button id="launchPad" type="button" hidden aria-label="光圈重合時點一下，不點也會自動發射">
       <span id="approach" hidden></span>
       <span class="launchDial" aria-hidden="true">
         <span class="converge"></span>
@@ -332,7 +331,7 @@
       <button id="guide"></button>
     </dialog>
     <section id="modal" hidden>
-      <button id="stats">戰報 ›</button>
+      <img id="resultPilot" alt="" hidden><button id="stats">戰報 ›</button>
       <div>
         <h2></h2>
         <strong id="victor"></strong>
@@ -353,8 +352,19 @@
       </div>
     </section>
     <p id="fail" hidden>此裝置無法啟動 WebGL 2。<br />請用 Chrome 或 Safari 開啟本頁，並確認已開啟硬體加速。<br /><a href="./">重新載入</a></p>
-    <script defer src="./pilot.js?v=6227f30fe2b3"></script>
-  <dialog id="gripHelp">
+    <script defer src="./pilot.js?v=11427916fea3"></script>
+  <dialog id="cinema" aria-label="機獸旋鬥・共鳴篇">
+  <video playsinline muted preload="none" disablepictureinpicture aria-label="旋鬥群島與夥伴的冒險"></video>
+  <button id="filmSound">開啟聲音</button>
+  <button id="filmPlay">播放片頭</button>
+  <button id="filmEnter" autofocus>跳過 ›</button>
+</dialog>
+<dialog id="resonance" aria-labelledby="linkTitle">
+  <canvas id="resonanceScene" width="1088" height="612"></canvas>
+  <span id="linkTitle"></span>
+  <button id="endLink" aria-label="返回機體介紹">×</button>
+</dialog>
+<dialog id="gripHelp">
   <h2>雙拇指操作</h2>
   <p><strong>左手閃避</strong>點一下自動找空檔，往想去的方向推就朝那裡閃。每次起步後固定等 4 秒，外圈亮滿就能再用。</p>
   <p><strong>按住轉向</strong>閃避起步後可接管到第 1.2 秒。快被打中時閃開，操控延長到第 1.8 秒。轉向時仍會受傷，放手就順勢滑行。</p>
@@ -413,7 +423,7 @@
       <button id="enterDeck" hidden>進入主選單</button>
     </footer>
   </section>
-  <button id="returnPilot" aria-label="返回選擇主角" hidden>‹</button>
+  <button id="returnPilot" aria-label="結束回看" hidden>×</button>
 </dialog>
 <template id="pilotLayout"><style>
 *{box-sizing:border-box}
