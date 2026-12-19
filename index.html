@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#060e20" />
     <title>SPINNER 機獸旋鬥｜旋鬥群島</title>
     <link rel="icon" href="./art/icon.png" />
-    <link rel="stylesheet" href="./pilot.css?v=8f90c009fb1f" />
+    <link rel="stylesheet" href="./pilot.css?v=d9528113a4ab" />
   </head>
   <body data-boarding data-state="ready" data-rack="solo">
     <canvas id="arena" aria-label="機獸旋鬥競技場"></canvas>
@@ -364,7 +364,7 @@
       </div>
     </section>
     <p id="fail" hidden>此裝置無法啟動 WebGL 2。<br />請用 Chrome 或 Safari 開啟本頁，並確認已開啟硬體加速。<br /><a href="./">重新載入</a></p>
-    <script defer src="./pilot.js?v=805f1c819604"></script>
+    <script defer src="./pilot.js?v=25bce7b1125f"></script>
   <dialog id="cinema" aria-label="機獸旋鬥・共鳴篇">
   <video playsinline muted preload="none" disablepictureinpicture aria-label="旋鬥群島與夥伴的冒險"></video>
   <button id="filmSound">開啟聲音</button>
@@ -374,7 +374,7 @@
 <dialog id="resonance" aria-labelledby="linkTitle">
   <canvas id="resonanceScene" width="1088" height="612"></canvas>
   <span id="linkMoment"></span>
-  <span id="linkTitle"></span>
+  <span id="linkTitle" aria-live="polite"></span>
   <button id="endLink" aria-label="返回機體介紹">×</button>
 </dialog>
 <dialog id="gripHelp">
@@ -465,7 +465,7 @@
     <button class="sail" id="prove"></button>
   </div>
   <button id="drillPause" aria-label="暫停教學">Ⅱ</button>
-  <button id="reach" class="sail" hidden>白鋼，碰拳！</button>
+  <button id="reach" class="sail" hidden>鼓勵白鋼</button>
 </section>
 <dialog id="drillMenu" class="logbook">
   <h3>見習測驗</h3>
