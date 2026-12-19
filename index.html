@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#060e20" />
     <title>SPINNER 機獸旋鬥｜旋鬥群島</title>
     <link rel="icon" href="./art/icon.png" />
-    <link rel="stylesheet" href="./pilot.css?v=943ddde4c996" />
+    <link rel="stylesheet" href="./pilot.css?v=8f514a758293" />
   </head>
   <body data-boarding data-state="ready" data-rack="solo">
     <canvas id="arena" aria-label="機獸旋鬥競技場"></canvas>
@@ -107,14 +107,27 @@
         <svg viewBox="0 0 24 24"><path d="M5 4H10V20H5ZM14 4H19V20H14Z" /></svg>
       </button>
     </div>
-    <div id="intro"><button id="pilotBadge" aria-label="主角與白鋼" aria-haspopup="dialog" hidden></button>
+    <div id="intro"><div id="coverArt" aria-hidden="true">
+  <div class="coverPair">
+    <img class="steel" src="./art/steel-cover.webp" alt="" draggable="false">
+    <img class="human" alt="" draggable="false">
+  </div>
+  <div class="wake"></div>
+</div>
+<button id="pilotBadge" aria-label="旋鬥者手冊" aria-haspopup="dialog" hidden></button>
+<dialog id="codex" aria-labelledby="codexTitle">
+  <form method="dialog"><button aria-label="返回主選單">×</button></form>
+  <h2 id="codexTitle">機獸圖鑑</h2>
+  <nav id="cores" aria-label="查看機獸與招式"></nav>
+</dialog>
+
       <small class="league">旋鬥群島　／　巡迴聯賽</small>
       <header>
         <button id="watchFilm" aria-label="重播片頭" aria-haspopup="dialog"><img src="./art/brand.webp" alt="SPINNER 機獸旋鬥"></button>
       </header>
-      <button id="returnRack">‹ 返回展示</button>
+      <button id="returnRack">‹ 主選單</button>
       <div id="rack">
-        <section class="lane" role="button" tabindex="0" aria-label="左右滑動切換陀螺，點擊查看角色介紹">
+        <section class="lane" role="button" tabindex="0" aria-label="玩家選角，滑動或點選切換已取得的陀螺">
           <div class="selector">
             <div aria-live="polite"><b></b><small></small></div>
           </div>
@@ -126,24 +139,23 @@
         </section>
         <button class="inspect" aria-haspopup="dialog"><strong>玩家</strong>角色介紹</button>
         <button class="inspect" aria-haspopup="dialog"><strong>電腦</strong>角色介紹</button>
-        <button id="previous" class="browse" aria-label="上一顆">‹</button>
-        <button id="next" class="browse" aria-label="下一顆">›</button>
+        
+        
         <button id="exchange" aria-label="交換雙方陀螺">VS</button>
       </div>
       <div id="pre">
-        <nav id="cores" aria-label="切換機體"></nav>
+        
         <button id="mission" class="primary" aria-haspopup="dialog">單人冒險</button>
         <nav id="modes" aria-label="主選單">
           <button id="practice"><svg viewBox="0 0 24 24"><path d="m1 19 7-12 3 5 4-8 8 15zm9-2h9l-4-8-1.9 4 2 2-3.5-.7z"/></svg>對戰練習</button>
           <button id="pvp" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 3h4l5 6-2.4 2.5L3 5zm18 0v3L8 19H5v-3L17 3zm-6 10 5 5-2 2-5-5zM3 13l8 8-1 1-8-8zm10 8 8-8 1 1-8 8z"/></svg>線上對戰</button>
+          <button id="openCodex" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.5 5 3l6 1.8v16L5 19l-3 1V4.5Zm11 .3L19 3l3 1.5V20l-3-1-6 1.8V4.8Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 7 3-1v6l-1.5-.7L16 13Z"/></svg>
+            機獸圖鑑
+          </button>
           <button id="garage" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2 21V7l10-5 10 5v14h-3V9l-7-3.5L5 9v12zm5-10h10v3H7zm0 5h10v5H7z"/></svg>格納庫</button>
         </nav>
-        <div class="routes" role="group" aria-label="發射路線">
-          <button aria-pressed="true">直射突擊</button>
-          <button aria-pressed="false">斜射迴旋</button>
-          <button aria-pressed="false">低射守心</button>
-        </div>
-        <p id="hint">1.5 秒內首撞加重</p>
+        <p id="hint">下拉光弦，左右瞄準</p>
         <div class="launch-row">
           <button id="tipOpen" aria-haspopup="dialog">
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 3h24v4H4zm2 6h20v6H6zm2 8h16l-5 8-3 4-3-4z"/></svg>
@@ -151,7 +163,7 @@
           </button>
           <button class="primary" id="start" disabled>載入競技場</button>
         </div>
-        <div class="guide">光圈重合時點一下</div>
+        <div class="guide">下拉光弦，鬆手發射</div>
       </div>
     </div>
     <dialog id="hangarMenu" aria-labelledby="bayTitle">
@@ -163,7 +175,7 @@
       <div id="bayList" class="core-grid" role="group" aria-label="選用已取得的冒險夥伴" hidden></div>
       <div class="bay-choices">
       <button id="equip"><svg viewBox="0 0 40 40"><use href="#shell"/></svg>軸心試裝</button>
-      <button id="details"><svg id="bayMark"></svg>角色與零件</button>
+      <button id="details"><svg id="bayMark"></svg>招式與零件</button>
       <button id="cloudSave"><svg viewBox="0 0 28 28"><path d="M5 23V4h16l3 3v16zm3-2h13v-8H8zm2-15h8v4h-8z" fill-rule="evenodd"/></svg>本機存檔</button>
       <button id="assemble"><svg viewBox="0 0 28 28"><path d="M2 3h10v10H2zm14 0h10v10H16zM2 17h10v9H2zm14 0h10v9H16z"/></svg>自由組裝</button>
       </div>
@@ -223,12 +235,12 @@
             <span>鑑賞</span>
           </button>
         </div>
-        <div id="heroSpace"><button id="seeLink" aria-haspopup="dialog" hidden>共鳴 〉</button></div>
+        <div id="heroSpace"><button id="seeLink" aria-haspopup="dialog" hidden>碰拳 〉</button></div>
         <div class="orbit-controls">
           <button id="spinTop" aria-pressed="true" aria-label="暫停自轉">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/><path d="M6 3v18l15-9Z"/></svg>
           </button>
-          <div id="forms" role="group" aria-label="進化階段"><button>一階</button><button>二階</button><button>三階</button></div>
+          <div id="forms" role="group" aria-label="共鳴階段"><button>一階</button><button>二階</button><button>三階</button></div>
           <button id="smaller" aria-label="縮小">−</button>
           <button id="centerTop" aria-label="重設視角">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6a9.5 9.5 0 1 1-2.5 9h3.3A6.4 6.4 0 1 0 7.2 8.2L11 12H2V3Z"/></svg>
@@ -251,14 +263,14 @@
         </div>
       </div>
     </dialog>
-    <div id="battle"><button id="helm" type="button" aria-label="閃避，點按自動選路，按住拖曳短暫操控。固定冷卻四秒" aria-keyshortcuts="Space Shift">
+    <div id="battle"><button id="helm" type="button" aria-label="閃躲／走位，點按自動選路，按住拖曳短暫操控。固定冷卻四秒" aria-keyshortcuts="Space Shift">
   <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
     <circle cx="60" cy="60" r="56" stroke="#47617d" stroke-width="5"/>
     <circle class="clock" cx="60" cy="60" r="56" stroke="currentColor" stroke-width="4" pathLength="100" stroke-dasharray="100" transform="rotate(-90 60 60)"/>
     <circle cx="60" cy="60" r="50" stroke="#afe7ff" stroke-opacity=".54" stroke-width="2.5" pathLength="80" stroke-dasharray="0.6 1.4"/>
     <path d="M54 24 60 18 66 24M96 54 102 60 96 66M54 96 60 102 66 96M24 54 18 60 24 66" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
   </svg>
-  <span><i><b>閃避</b></i></span>
+  <span><i><b>閃躲／走位</b></i></span>
 </button>
 
       <i id="pilot" aria-hidden="true" hidden></i>
@@ -307,18 +319,18 @@
           <svg viewBox="0 0 44 40" aria-hidden="true">
             <path d="M2 32 17 7h9L11 32zm13 0L30 7h10L25 32zM1 20l7-12h5L6 20z"/>
           </svg>
-          <span>閃避</span><kbd>SPACE</kbd><b></b>
+          <span>閃躲</span><kbd>SPACE</kbd><b></b>
         </button>
       </div>
     </div>
-    <div id="partners" aria-hidden="true" hidden></div><button id="launchPad" type="button" hidden aria-label="光圈重合時點一下，不點也會自動發射">
-      <span id="approach" hidden></span>
-      <span class="launchDial" aria-hidden="true">
-        <span class="converge"></span>
-        <span class="dialMarks"></span>
-        <b></b>
-      </span>
-      <span class="launchPrompt"><small></small><strong></strong><em></em></span>
+    <div id="partners" aria-hidden="true" hidden></div><div id="equipCue" hidden aria-live="polite">
+      <canvas aria-hidden="true"></canvas><div><small>搭檔出戰</small><strong></strong></div>
+    </div>
+    <button id="launchPad" type="button" hidden aria-label="下拉光弦，左右瞄準，鬆手發射。鍵盤長按空白鍵，左右鍵調整。">
+      <canvas aria-hidden="true"></canvas>
+      <span class="drawTime"></span>
+      <span class="drawPrompt"><strong class="drawHint"></strong><span class="drawSub"></span></span>
+      <span class="drawMeter"><i></i><b></b></span>
     </button>
     <div id="launchBadge" role="status" hidden></div>
     <div id="reveal" aria-hidden="true">
@@ -352,7 +364,7 @@
       </div>
     </section>
     <p id="fail" hidden>此裝置無法啟動 WebGL 2。<br />請用 Chrome 或 Safari 開啟本頁，並確認已開啟硬體加速。<br /><a href="./">重新載入</a></p>
-    <script defer src="./pilot.js?v=11427916fea3"></script>
+    <script defer src="./pilot.js?v=58470a09a3ab"></script>
   <dialog id="cinema" aria-label="機獸旋鬥・共鳴篇">
   <video playsinline muted preload="none" disablepictureinpicture aria-label="旋鬥群島與夥伴的冒險"></video>
   <button id="filmSound">開啟聲音</button>
@@ -361,17 +373,19 @@
 </dialog>
 <dialog id="resonance" aria-labelledby="linkTitle">
   <canvas id="resonanceScene" width="1088" height="612"></canvas>
+  <span id="linkMoment"></span>
   <span id="linkTitle"></span>
   <button id="endLink" aria-label="返回機體介紹">×</button>
 </dialog>
 <dialog id="gripHelp">
   <h2>雙拇指操作</h2>
-  <p><strong>左手閃避</strong>點一下自動找空檔，往想去的方向推就朝那裡閃。每次起步後固定等 4 秒，外圈亮滿就能再用。</p>
-  <p><strong>按住轉向</strong>閃避起步後可接管到第 1.2 秒。快被打中時閃開，操控延長到第 1.8 秒。轉向時仍會受傷，放手就順勢滑行。</p>
-  <p><strong>右手出招</strong>按大黃鍵攻擊，搭配二技、三技追擊。電腦用方向鍵閃避並轉向，空白鍵自動閃避。</p>
+  <p><strong>光弦發射</strong>往下拉光弦蓄力。往左拉就向右飛，穩在黃區等光弦變金色再放手。電腦長按空白鍵，用左右鍵瞄準。</p>
+  <p><strong>閃躲／走位</strong>點一下自動找空檔，往想去的方向推就朝那裡閃。每次起步後固定等 4 秒，外圈亮滿就能再用。</p>
+  <p><strong>按住轉向</strong>閃躲起步後可接管到第 1.2 秒。快被打中時閃開，操控延長到第 1.8 秒。轉向時仍會受傷，放手就順勢滑行。</p>
+  <p><strong>右手出招</strong>按大黃鍵攻擊，搭配二技、三技追擊。電腦用方向鍵閃躲並轉向，空白鍵自動閃躲。</p>
   <p><strong>看儀表</strong>外圈是轉速，內圈是移速。二階起，蓄能條的白刻度代表第三招門檻，亮金時就能出招。</p>
-  <p><strong>進化與 MEGA</strong>在圓盤上方進化。三階蓄滿再按一次施放 MEGA。讓兩波追擊命中，強化最後一擊。</p>
-  <p><strong>機體介紹</strong>點首頁陀螺切換階段。輕觸立繪看它回應，拖動陀螺轉向，雙指縮放。</p>
+  <p><strong>共鳴與 Spin!</strong>按圓盤上方的共鳴鍵升階、回滿旋力。二階開始蓄力，三階蓄滿按 Spin! 施放核心絕招。</p>
+  <p><strong>機獸圖鑑</strong>從主選單進圖鑑看各階招式。輕觸立繪看它回應，拖動陀螺轉向，雙指縮放。</p>
   <form method="dialog"><button autofocus>知道了</button></form>
 </dialog>
 <dialog id="transfer" aria-labelledby="fileTitle">
@@ -397,6 +411,18 @@
 </dialog>
 <dialog id="arrival" aria-label="主角與白鋼">
   <div id="casting" hidden></div>
+  <section id="bridge" hidden aria-labelledby="chapter">
+    <div class="porthole"></div>
+    <div class="skipper"></div>
+    <canvas id="fitting" hidden aria-label="左手背的光弦發射座"></canvas>
+    <div class="bridgeText">
+      <small id="chapter"></small>
+      <div class="bridgeLine" aria-live="polite"><strong id="speaker"></strong><p id="words"></p></div>
+      <div class="stepDots" aria-hidden="true"></div>
+      <button id="listen" class="sail"></button>
+    </div>
+    <button id="skipLesson" hidden>略過教學 ›</button>
+  </section>
   <section id="bond" hidden aria-labelledby="steelName">
     <div class="horizon"></div>
     <div class="deck">
@@ -412,18 +438,36 @@
         <small id="steelLead">第一位夥伴</small>
         <h2 id="steelName">零式<span>・</span>白鋼</h2>
       </div>
-      <div id="hello">
-        <p id="firstWords"></p>
-      </div>
       <div id="lesson" hidden>
         <strong><svg viewBox="0 0 40 40"><use href="#wheel"/></svg>迴旋飛輪 <i>››</i> <svg viewBox="0 0 40 40"><use href="#rush"/></svg>合軸追擊</strong>
-        <p>飛輪穿過對手，碰壁折返。<br>命中回收後，按<b>攻擊</b>追擊！</p>
+        <p>圖鑑看招式，點頭像重練。<br>準備好了就去<b>單人冒險</b>！</p>
       </div>
-      <button id="takeSteel">接下白鋼</button>
-      <button id="enterDeck" hidden>進入主選單</button>
+      <button id="enterDeck" hidden>啟航</button>
     </footer>
   </section>
   <button id="returnPilot" aria-label="結束回看" hidden>×</button>
+</dialog>
+<section id="drill" aria-label="白鋼見習測驗" hidden>
+  <div id="dangerLane" hidden></div>
+  <aside aria-live="polite"><i></i><div><b id="drillTitle"></b><p id="drillText"></p></div></aside>
+  <button id="drillPause" aria-label="暫停教學">Ⅱ</button>
+  <button id="reach" class="sail" hidden>白鋼，碰拳！</button>
+</section>
+<dialog id="drillMenu" class="logbook">
+  <h3>見習測驗</h3>
+  <p>慢慢來。靶機有安全鎖，練到會為止！</p>
+  <form method="dialog"><button class="sail">繼續練習</button></form>
+  <button id="leaveLesson">略過教學</button>
+</dialog>
+<dialog id="passport" class="logbook">
+  <form method="dialog"><button class="leave" aria-label="回到甲板">×</button></form>
+  <img alt="" id="crewIcon">
+  <small>旋鬥群島　／　巡迴聯賽</small>
+  <h3>旋鬥者手冊</h3>
+  <p id="crewProgress"></p>
+  <button class="sail" id="readLog">船長日誌</button>
+  <button id="againLesson">重練白鋼</button>
+  <div><button id="readControls">操作說明</button><button id="localSave">本機存檔</button></div>
 </dialog>
 <template id="pilotLayout"><style>
 *{box-sizing:border-box}

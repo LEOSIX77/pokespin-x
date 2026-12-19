@@ -4462,14 +4462,6 @@ body[data-awaken] #battle #message {
 #diagnostics #exportLog:disabled{opacity:.5}
 #transfer footer{flex-wrap:wrap}
 #transfer footer button{flex:1 1 75px;padding-inline:2px;font-size:14px}
-/* 未取得的核心仍能鑑賞，鎖頭只放在圖示的右下角。 */
-#cores .unowned{position:relative}
-#cores .unowned:not([aria-pressed=true]) svg{opacity:.54}
-#cores .unowned::after{
-  content:"";position:absolute;bottom:3px;right:2px;width:11px;height:14px;
-  background:#ffe170;filter:drop-shadow(0 1px 2px #07152a);
-  clip-path:polygon(0 40%,13% 40%,13% 18%,32% 2%,68% 2%,87% 18%,87% 40%,69% 40%,69% 23%,58% 16%,42% 16%,31% 23%,31% 40%,100% 40%,100% 100%,0 100%)
-}
 #exchange:disabled{opacity:.85;cursor:default}
 #rig #rigSave:disabled{background:#344760;color:#bdcbe0}
 
@@ -4648,3 +4640,402 @@ body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{dis
 }
 #partners.react img{animation:reply-flash .42s ease-out}
 @keyframes reply-flash{0%,100%{filter:none}25%{filter:brightness(1.4) drop-shadow(0 0 14px #97ebff)}}
+
+/* 甲板的遠景、船長胸像和對話各自取景。 */
+#bridge{position:absolute;inset:0;isolation:isolate;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#071930}
+#bridge .porthole{position:absolute;inset:0;z-index:-2;background:linear-gradient(103deg,#0e3f6900 28%,#06182bc4 58%,#041123 88%),url('./posters/deck.webp') 25% center/cover}
+#bridge .skipper{width:min(50vw,75vh);height:95%;align-self:flex-end;flex:none;background:url('./art/skipper-v1.webp') center top/100% auto no-repeat;mask-image:linear-gradient(#000 74%,transparent 100%)}
+.bridgeText{position:relative;width:min(43vw,630px);margin-right:3%;margin-left:-3%;font-size:clamp(16px,min(2.45vw,4.5vh),32px)}
+.bridgeText small,.logbook>small{display:block;color:#ffe162;font-size:.77em;font-weight:900;letter-spacing:.1em;text-shadow:0 2px 6px #000}
+.bridgeLine{position:relative;margin:1.6em 0 .6em;background:linear-gradient(110deg,#102e50fa,#06162dee);border-bottom:3px solid #5cbadd;border-top:1px solid #68a7c5;padding:1.35em 1.1em .65em;box-shadow:0 .38em 1.5em #00132a4a}
+.bridgeLine strong{position:absolute;top:-.82em;left:5%;padding:.28em 1em;color:#0c2442;background:linear-gradient(100deg,#ffed8e,#ffc51d);transform:skew(-8deg);font-weight:1000;font-size:1.03em;clip-path:var(--cut)}
+.bridgeLine p{margin:0;line-height:1.62;min-height:5em;font-weight:750;text-wrap:pretty}
+.stepDots{display:flex;gap:5px;transform:skew(-15deg)}
+.stepDots i{width:1.4em;height:4px;background:#416483}
+.stepDots .lit{background:#ffe051}
+#bridge .sail,.logbook button,#drill .sail{font:inherit;font-weight:950;min-height:46px;padding:.66em 1.35em;clip-path:var(--cut);letter-spacing:.07em;background:#16355b;border-bottom:3px solid #326393}
+#bridge .sail,.logbook button.sail,#drill .sail{display:block;margin:.5em 0 0 auto;background:linear-gradient(120deg,#fff286,#ffda2b 65%,#ffb805);color:#071a35;border-color:#e28412;min-width:10em;transform:skew(-4deg)}
+.sail:after{content:'›';margin-left:1em;font-size:1.16em;line-height:.8}
+#skipLesson{position:absolute;top:var(--top);right:max(3%,env(safe-area-inset-right));background:#061d38d9;min-height:44px;padding:0 1em;color:#d8f5ff;clip-path:var(--cut);font-size:14px}
+@media(max-aspect-ratio:6/5){
+  #bridge{flex-direction:column;justify-content:flex-end}
+  #bridge .porthole{background:linear-gradient(transparent 38%,#071728 79%),url('./posters/deck.webp') center top/auto 76% no-repeat}
+  #bridge .skipper{position:absolute;left:50%;transform:translateX(-50%);height:72%;top:7%;width:min(96vw,58vh)}
+  .bridgeText{width:min(92vw,620px);margin:0 0 max(4vh,env(safe-area-inset-bottom));font-size:clamp(15px,min(4.8vw,2.8vh),27px)}
+  .bridgeLine{margin-top:1.25em}
+  .bridgeText small{font-size:.8em;text-shadow:0 2px 5px #000,0 2px 14px #061222;display:inline-block;background:#0d2443e3;padding:.3em .65em}
+  .bridgeLine p{min-height:4.9em;line-height:1.5}
+}
+@media(max-height:450px) and (min-aspect-ratio:6/5){
+  #bridge .skipper{width:min(47vw,75vh)}
+  .bridgeText{margin:6vh 0 0 -3%;width:50vw;font-size:clamp(14px,4.2vh,18px)}
+  #skipLesson{top:2%;font-size:12px}
+  .bridgeLine p{min-height:4.8em}
+}
+#passport,#drillMenu{width:min(92vw,450px);max-height:93dvh;border:1px solid #5bb9d8;border-top:4px solid #ffdb3e;color:#fff;background:linear-gradient(153deg,#163962,#081732 68%);padding:clamp(16px,4.6vmin,30px);text-align:left;touch-action:pan-y}
+.logbook::backdrop{background:#020a1bd9}
+.logbook h3{font-size:clamp(25px,6vw,36px);font-style:italic;margin:.27em 0;letter-spacing:.05em}
+.logbook p{font-size:clamp(13px,3.4vw,16px);line-height:1.6;color:#c7e8ff}
+.logbook button,.logbook button.sail{width:100%;margin:.25em 0;font-size:17px}
+.logbook div{display:flex;gap:.5em}
+.logbook div button{font-size:15px;padding:.4em}
+.logbook button.leave{position:absolute;right:0;top:0;margin:0;width:46px;height:46px;min-height:0;padding:0;font-size:24px;z-index:1}
+#crewIcon{position:absolute;height:clamp(85px,25vw,120px);width:30%;object-fit:contain;top:0;right:6%;z-index:-1;mask-image:linear-gradient(#000 66%,transparent 96%)}
+#resonance[data-story] #endLink{font-size:16px;min-height:44px;top:auto;bottom:4%;background:#ffdc43;color:#0c2040}
+#resonance[data-story] #linkTitle{max-width:65%;font-size:clamp(12px,2.6vmin,24px);white-space:normal;left:4%;bottom:6%}
+#helm[data-mode=ready] b,#helm[data-mode=locked] b{font-size:clamp(10px,calc(.123 * var(--pad)),17px);white-space:pre-line;line-height:1.03}
+#battle #evolve.mega span{text-transform:none;font-style:italic}
+body[data-lesson] :is(#scores,#cue,#message,#tools,#launchBadge),body[data-transform] #drill{display:none!important}
+body[data-lesson] #battle :is(.move,#evolve,#helm):not(.lessonKey){opacity:.24;pointer-events:none;filter:grayscale(.7)}
+body[data-lesson] #battle .lessonKey{outline:3px solid #ffed89;outline-offset:4px;filter:drop-shadow(0 0 9px #ffc437a0)}
+body[data-lesson] #battle .lessonKey:disabled{opacity:.62}
+#drill{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#drill aside{position:absolute;top:var(--top);left:max(3%,env(safe-area-inset-left));display:flex;align-items:center;gap:.65em;max-width:calc(100% - 88px);background:linear-gradient(105deg,#103962f0,#03122ae6);border-bottom:2px solid #339edf;padding:5px 1.1em 6px .2em;clip-path:var(--cut);font-size:clamp(14px,2.3vmin,22px)}
+#drill aside i{width:4.3em;height:4em;flex:none;background:url('./art/skipper-v1.webp') 60% 0/140% auto no-repeat}
+#drill aside b{font-size:1.13em;font-weight:1000;font-style:italic;color:#ffe163}
+#drill aside p{margin:.1em 0 0;line-height:1.38}
+#drill button{pointer-events:auto}
+#drillPause{position:absolute;right:max(3%,env(safe-area-inset-right));top:var(--top);width:46px;height:46px;background:#0d2948e0;border-radius:50%;border:1px solid #90c9ec}
+#drill .sail{position:absolute;bottom:16%;left:50%;transform:translateX(-50%);font-size:clamp(17px,4vmin,27px)}
+#dangerLane{position:absolute;left:0;top:-12px;height:24px;background:repeating-linear-gradient(70deg,#ff455878 0 18px,#ff878798 18px 23px);transform-origin:0 50%;border-block:2px solid salmon;mask-image:linear-gradient(90deg,transparent,#000 20% 78%,transparent)}
+@media(max-height:540px){
+  #drill aside{top:max(4px,env(safe-area-inset-top));font-size:13px;padding-block:2px}
+  #drill aside i{width:3.5em;height:3.5em}
+}
+@media(prefers-reduced-motion:no-preference){
+  body[data-lesson] #battle .lessonKey:enabled{animation:lessonLight .86s ease-in-out infinite alternate}
+  @keyframes lessonLight{to{outline-offset:7px;outline-color:#fff;filter:drop-shadow(0 0 11px #ffbf20)}}
+  .bridgeLine p{animation:steel-tip .22s ease-out}
+}
+
+/* 直式保留六稿整段拳距。天空延伸至螢幕頂端，下方留給主角台詞。 */
+#linkMoment{display:none}
+#resonance[data-story]::backdrop{background:#050e1f}
+@media(max-aspect-ratio:1/1){
+  #resonance[data-story]{
+    width:100vw;height:100dvh;
+    background:linear-gradient(180deg,#041d3fc9,#095dac7d 21%,transparent 44%,#06132c 60%,#030d1f),
+      url('./posters/deck.webp') center top/auto 122% no-repeat,#071933;
+  }
+  #resonance[data-story] #resonanceScene{
+    position:absolute;width:110%;left:-5%;top:43%;transform:translateY(-60%);
+    mask-image:linear-gradient(transparent,#000 20% 78%,transparent);
+  }
+  #resonance[data-story] #linkMoment{
+    display:block;position:absolute;top:9%;left:0;right:0;text-align:center;color:#ffe365;
+    font-size:clamp(15px,3.9vw,26px);font-weight:950;letter-spacing:.17em;text-shadow:0 2px 3px #062951;
+  }
+  #linkMoment::before,#linkMoment::after{
+    content:"";display:inline-block;width:1.7em;margin:0 .6em;vertical-align:middle;height:2px;background:currentColor;
+  }
+  #resonance[data-story] #linkTitle{
+    left:0;right:0;max-width:none;text-align:center;bottom:auto;top:66%;
+    font-size:clamp(16px,min(5.4vw,3.6dvh),32px);letter-spacing:.025em;
+  }
+  #resonance[data-story] #endLink{
+    bottom:max(9%,env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);
+    font-size:clamp(17px,4.5vw,25px);width:min(55vw,300px);height:clamp(46px,7.5dvh,72px);
+    border-bottom:4px solid #e48c14;letter-spacing:.12em;
+  }
+}
+/* 船長與手背裝置分層，教學過場保留現有甲板和角色。 */
+#fitting {position:absolute;top:8%;left:0;width:53%;height:92%;pointer-events:none;filter:drop-shadow(0 8px 18px #01132aa6)}
+#bridge[data-fit] .skipper {opacity:0}
+#bridge[data-fit] .bridgeText {z-index:1}
+#bridge[data-fit] .skipper,#fitting {transition:opacity .24s}
+body[data-lesson=launch] #drill aside {max-width:calc(100% - 85px)}
+body[data-lesson=launch] #launchPad .drawTime {color:#d5edff}
+@media(max-aspect-ratio:6/5) {
+  #fitting {width:100%;height:53%;top:5%;mask-image:linear-gradient(black 84%,transparent 100%)}
+}
+@media(max-height:560px) and (orientation:portrait) {
+  #fitting {top:2%;height:48%}
+}
+@media(prefers-reduced-motion:reduce) {
+  #bridge[data-fit] .skipper,#fitting {transition:none}
+}
+
+/* 旋鬥群島主視覺。首頁不承接選角，練習的雙人選角仍由 #rack 控制。 */
+[data-rack=solo] #intro #rack,
+[data-rack=pair] #coverArt,
+[data-rack=solo] #intro #pre .guide { display:none }
+[data-rack=solo] #intro {
+  --pad:max(4vw,env(safe-area-inset-left),env(safe-area-inset-right));
+  --foot:max(4dvh,env(safe-area-inset-bottom));
+  --gap:clamp(7px,1.5dvh,18px);
+  --main:clamp(50px,8dvh,82px);
+  --other:clamp(58px,8.5dvh,85px);
+  --label:clamp(14px,2dvh,22px);
+  --rail:calc(var(--foot) + var(--main) + var(--other) + var(--gap) * 2 + var(--label));
+  background:#051027;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  padding:0 var(--pad) var(--foot);
+  gap:var(--gap);
+  overflow:hidden;
+}
+[data-state=ready][data-rack=solo] #tools {
+  top:var(--top);right:max(3%,env(safe-area-inset-right));z-index:5;gap:6px;
+}
+[data-state=ready][data-rack=solo] #tools button,
+[data-rack=solo] #intro #pilotBadge { width:clamp(44px,6.5vmin,58px);height:auto;aspect-ratio:1 }
+[data-rack=solo] #intro #pilotBadge { left:max(3%,env(safe-area-inset-left)) }
+#coverArt {
+  position:absolute;inset:0;isolation:isolate;overflow:hidden;pointer-events:none;
+  background:
+    linear-gradient(#02091eed,#052148ad 15%,transparent 38%,transparent 55%,#09245c55 65%,#06142e 83%,#030c1e),
+    url('./posters/deck.webp') 46% 30% / auto max(100%,94vw) no-repeat, #0e4279;
+}
+#coverArt::before {
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 65% 38% at 50% 47%,#ebfeffdf,#9aefff40 63%,transparent 100%);
+}
+.coverPair {
+  position:absolute;left:50%;top:calc(50% - var(--rail) / 2 + 10dvh);
+  width:min(112vw,calc((81dvh - var(--rail)) * 1.62));
+  aspect-ratio:1.48;transform:translate(-50%,-50%);
+  mask-image:linear-gradient(#000 68%,#000a 84%,transparent 99%);
+}
+.coverPair img { display:block;position:absolute;height:auto;pointer-events:none }
+.coverPair .steel {
+  width:54%;left:2.5%;top:10.5%;
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+}
+.coverPair .human {width:54%;left:42%;top:1%}
+[data-pilot=girl] .coverPair .steel {left:2%;width:52%;top:10%}
+[data-pilot=girl] .coverPair .human {width:55%;left:41.5%;top:6%}
+#coverArt .wake {
+  position:absolute;inset:auto -10% 0;height:calc(var(--rail) + 18dvh);
+  background:linear-gradient(transparent,#061635aa 28%,#071932 55%,#030d20);
+}
+#coverArt .wake::before,#coverArt .wake::after {
+  content:"";position:absolute;left:-6%;width:115%;height:40%;top:2%;
+  border-radius:50%;transform:rotate(-9deg);
+  border-bottom:2px solid #82e8ff99;
+  box-shadow:0 7px 0 -5px #a6f2ff55,0 16px 28px -18px #50cbff;
+  mask-image:linear-gradient(90deg,#000 22%,transparent 45%,transparent 61%,#000 77%);
+}
+#coverArt .wake::after { transform:rotate(12deg);top:9%;opacity:.62 }
+[data-rack=solo] #intro header {
+  position:absolute;top:max(6dvh,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+}
+[data-rack=solo] #intro #watchFilm { width:min(69vw,calc(94vw - 104px),47dvh,550px) }
+[data-rack=solo] #intro .league {
+  display:flex;justify-content:center;align-items:center;gap:1em;
+  position:relative;inset:auto;transform:none;
+  color:#ffe56b;background:none;padding:0;
+  height:var(--label);font:italic 900 clamp(12px,1.76dvh,19px)/1 sans-serif;
+  letter-spacing:.16em;text-shadow:0 2px 4px #082044;
+}
+[data-rack=solo] #intro .league::before,[data-rack=solo] #intro .league::after {
+  content:"";width:2.5em;height:2px;background:linear-gradient(90deg,transparent,#ffdf3c);
+}
+[data-rack=solo] #intro .league::after { transform:rotate(180deg) }
+[data-rack=solo] #intro #pre {
+  display:flex;flex-direction:column;align-items:stretch;
+  width:min(100%,550px);max-width:none;gap:var(--gap);margin:0;
+}
+[data-rack=solo] #intro #mission {
+  width:100%;height:var(--main);padding:0;
+  font:italic 1000 clamp(22px,3.55dvh,34px)/1 sans-serif;letter-spacing:.12em;
+  background:linear-gradient(113deg,#fff27c,#ffd932 53%,#ffbd12);
+}
+[data-rack=solo] #intro #mission::before {
+  display:block;width:23px;left:7%;opacity:.6;
+  background:repeating-linear-gradient(90deg,#79501399 0 5px,transparent 5px 9px);
+}
+[data-rack=solo] #intro #mission::after {
+  display:block;top:33%;right:7%;width:.88em;height:.82em;background:#122343;
+  clip-path:polygon(0 0,27% 0,57% 50%,27% 100%,0 100%,30% 50%,0 0,43% 0,70% 0,100% 50%,70% 100%,43% 100%,73% 50%,43% 0);
+  transform:skew(-7deg);
+}
+[data-rack=solo] #intro #modes {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1.6vw,10px);
+}
+[data-rack=solo] #intro #modes button {
+  flex-direction:column;height:var(--other);font-weight:900;gap:4px;
+  font-size:clamp(13px,3.7vw,17px);padding:0;
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+  background:linear-gradient(115deg,#274d73,#132d50 53%,#102542 54%,#0b1a34);
+  box-shadow:inset 0 2px #79b3dc,inset 0 -3px #25446b;
+}
+[data-rack=solo] #intro #modes svg {width:clamp(20px,3dvh,30px);height:auto}
+#intro #modes #openCodex svg {color:#70f5d1}
+#intro :is(#modes button,#mission,#cores button):focus-visible {outline:3px solid white;outline-offset:-4px}
+@media (hover:hover) {
+  #intro :is(#mission,#modes button,#cores button):hover { filter:brightness(1.23) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .coverPair .human {animation:readyPilot 5s ease-in-out infinite}
+  .coverPair .steel {animation:readySteel 4s ease-in-out infinite}
+  body:has(dialog[open]) .coverPair img {animation-play-state:paused}
+  @keyframes readyPilot {50% {transform:translateY(-.65%)}}
+  @keyframes readySteel {50% {transform:translateY(-1.4%)}}
+}
+@media(max-aspect-ratio:3/5) {
+  .coverPair {aspect-ratio:1.22;top:calc(50% - var(--rail) / 2 + 12dvh)}
+  [data-rack=solo] #intro header {top:max(10dvh,env(safe-area-inset-top))}
+  [data-rack=solo] #intro #watchFilm {width:min(86vw,calc(94vw - 104px))}
+}
+@media(max-width:360px) and (max-height:580px) {
+  [data-rack=solo] #intro header {top:max(5dvh,env(safe-area-inset-top))}
+}
+/* 橫向以畫面左側留給人物，右側字標與入口一同置中。 */
+@media(min-aspect-ratio:6/5) {
+  [data-rack=solo] #intro {
+    --railW:min(40vw,550px,73dvh);
+    --main:clamp(46px,10dvh,82px);--other:clamp(44px,8.5dvh,66px);
+    --gap:clamp(7px,1.7dvh,15px);
+    align-items:flex-end;justify-content:center;
+    padding:max(6dvh,env(safe-area-inset-top)) max(var(--pad),calc(24vw - var(--railW) / 2)) 0 0;
+  }
+  #coverArt {
+    background:
+      linear-gradient(103deg,transparent 28%,#07193430 42%,#06152be8 59%,#030d20 88%),
+      linear-gradient(#06132782,transparent 27%,#07152b00 60%,#061328b5),
+      url('./posters/deck.webp') left center/cover no-repeat;
+  }
+  #coverArt::before {background:radial-gradient(ellipse 30% 54% at 26% 47%,#d3faffaa,transparent)}
+  .coverPair {width:min(60vw,111dvh);top:54%;left:27%}
+  #coverArt .wake {height:28dvh}
+  #coverArt .wake::before,#coverArt .wake::after {left:-4%;width:76%}
+  [data-rack=solo] #intro header {position:relative;inset:auto;transform:none;width:var(--railW);margin-bottom:2dvh}
+  [data-rack=solo] #intro #watchFilm {width:100%}
+  [data-rack=solo] #intro .league,[data-rack=solo] #intro #pre {width:var(--railW)}
+  [data-rack=solo] #intro #modes {grid-template-columns:1fr 1fr;gap:var(--gap)}
+  [data-rack=solo] #intro #modes button {flex-direction:row;gap:.5em;font-size:clamp(14px,2.55dvh,21px)}
+  [data-rack=solo] #intro #modes svg {width:clamp(19px,3.6dvh,26px)}
+  [data-rack=solo] #intro .league {font-size:clamp(11px,2.3dvh,19px)}
+}
+@media(min-aspect-ratio:6/5) and (max-height:400px) {
+  [data-rack=solo] #intro {padding-top:38px;--railW:min(42vw,67dvh);--gap:6px}
+  [data-rack=solo] #intro header {margin-bottom:0}
+  [data-rack=solo] #intro #mission {font-size:19px}
+  [data-rack=solo] #intro #modes button {gap:4px;font-size:13px}
+}
+/* 圖鑑按圖騰打開招式，沒有裝備操作。 */
+#codex {
+  width:min(88vw,410px);padding:24px;max-height:94dvh;max-width:none;
+  color:white;background:linear-gradient(135deg,#15385b,#06152c);
+  border:0;border-top:3px solid #86dcff;
+}
+#codex::backdrop { background:#020d21ce }
+#codex form button {position:absolute;right:7px;top:8px;background:none;width:44px;height:44px;font-size:28px}
+#codex h2 {margin:0 0 16px;font:italic 900 22px/1.2 sans-serif;letter-spacing:.09em}
+#intro #codex #cores {display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#intro #codex #cores button {
+  display:flex;align-items:center;gap:10px;background:linear-gradient(105deg,#254368,#112441);
+  padding:6px 10px;min-height:48px;clip-path:var(--cut);
+}
+#codex #cores svg {width:clamp(36px,6dvh,52px);margin:0;flex:none}
+#codex #cores b {font-size:clamp(15px,4.6vw,19px);font-style:italic;color:#fff}
+#codex #cores small {font-size:12px;color:#c9e4ff;margin-left:auto}
+@media(max-width:360px) {
+  #codex {padding:18px 12px}
+  #intro #codex #cores button {gap:5px;padding:5px}
+}
+@media (max-height:510px) and (orientation:landscape) {
+  #codex {width:min(96vw,620px);padding:13px}
+  #codex form button {top:0}
+  #intro #codex #cores {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #intro #codex #cores button {gap:5px;padding:5px}
+  #codex #cores b {font-size:15px}
+}
+
+#launchPad {
+  --beam:#6deaff;
+  --edge:max(4vw, env(safe-area-inset-right));
+  --foot:max(5.6dvh, env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#020e1e55,transparent 32% 58%,#03112566 83%,#020916ee);
+  color:white;
+  border:0;
+  cursor:grab;
+  overflow:hidden;
+}
+#launchPad[data-phase=pull] {cursor:grabbing}
+#launchPad[data-tint=gold] {--beam:#ffe25a}
+#launchPad[data-tint=hot] {--beam:#ff9061}
+#launchPad canvas {display:block;width:100%;height:100%}
+#launchPad > * {position:absolute;pointer-events:none}
+#launchPad canvas {inset:0}
+#launchPad .drawTime {bottom:calc(var(--foot) + clamp(47px,7dvh,68px));left:var(--edge);text-shadow:0 2px 3px #031122,0 0 5px #031122;color:#d2eaff;font-size:clamp(12px,1.7dvh,17px);font-weight:700}
+.drawPrompt {bottom:var(--foot);left:var(--edge);text-align:left;transform:skew(-8deg);text-shadow:0 2px 4px #051325,1px 1px 8px #051325}
+.drawHint {display:block;font-size:clamp(21px,min(6vw,4dvh),34px);font-weight:1000;line-height:1.15;color:#ffdc3d}
+#launchPad[data-phase=pull] .drawHint {color:var(--beam)}
+.drawSub {font-size:clamp(12px,1.8dvh,18px);font-weight:800;line-height:1.5}
+.drawMeter {
+  bottom:calc(var(--foot) + 36px);right:calc(var(--edge) + 8px);
+  width:14px;height:clamp(90px,20dvh,172px);background:#163351;
+  transform:skew(-6deg);box-shadow:0 0 0 2px #081525,0 1px 10px #041024;
+}
+.drawMeter::before {content:"";position:absolute;inset:7.5% -6px 75%;background:#ffc91b70;border:2px solid #ffde51;z-index:1}
+.drawMeter i,.drawMeter::after {position:absolute;inset:0}
+.drawMeter i {background:var(--beam);transform-origin:bottom}
+.drawMeter::after {content:"";background:repeating-linear-gradient(to top,transparent 0 5%,#0a1830 5% 6.25%)}
+.drawMeter b {position:absolute;top:102%;right:-7px;font-size:clamp(20px,3dvh,30px);font-weight:1000;color:var(--beam)}
+#launchPad[data-phase=sent] .drawMeter {display:none}
+#launchPad[data-phase=sent] .drawPrompt {left:50%;translate:-50% 0}
+@media (orientation:landscape) {
+  #launchPad {--edge:max(7vw, env(safe-area-inset-right));--foot:max(9dvh, env(safe-area-inset-bottom))}
+  #launchPad .drawTime {bottom:calc(var(--foot) + clamp(47px,7dvh,68px))}
+}
+#forge .forgeGrid button[data-mod] {border-color:#6ee9ff;background:linear-gradient(110deg,#19486a,#142c47)}
+#forge .forgeGrid button[data-mod]:disabled {border-color:#426080;background:linear-gradient(105deg,#172d47,#102138)}
+#forge .forgeGrid button:disabled em {color:#c0d7ee}
+#forge .forgeGrid svg {color:#77edff}
+#forge .forgeGrid i {width:auto;flex:1;max-width:58px}
+#forge .forgeGrid i.next {background:#ffe458;box-shadow:0 0 8px #fdb62650}
+#forge .forgeGrid :disabled i.next {background:transparent;box-shadow:inset 0 0 0 1px #aac7e3}
+#forge .forgeGrid [data-mod] svg {color:var(--gear)}
+#forge [data-mod="0"] {--gear:#71efff}
+#forge [data-mod="1"],#forge [data-mod="2"] {--gear:#7dffbf}
+#forge [data-mod="3"],#forge [data-mod="4"] {--gear:#ffe573}
+#forge [data-mod="5"],#forge [data-mod="6"] {--gear:#d0aaff}
+#forge .forgeGrid button[data-chip] {height:auto;min-height:78px}
+#forge .forgeGrid button {flex-shrink:0}
+#forge .forgeGrid {grid-auto-rows:max-content}
+#forge footer {line-height:1.35}
+@media(max-width:364px) {
+  #forge .forgeGrid button {column-gap:6px}
+  #forge .forgeGrid svg {width:24px}
+  #forge .forgeGrid em {font-size:11px}
+}
+body[data-launch] #battle :is(#evolve,#pilot,#sentries,#numbers) {display:none}
+#launchPad .drawTime,.drawMeter b {text-shadow:0 1px 3px #030813,0 0 9px #030813}
+.prizeChip {
+  display:flex;align-items:center;justify-content:center;gap:.55em;
+  text-align:left;line-height:1.18;font-size:clamp(13px,3.6vw,18px);
+  background:linear-gradient(105deg,#1a3654f5,#06142df7);
+  border-bottom:2px solid var(--rarity);padding:.4em .55em;
+  clip-path:polygon(0 .55em,.55em 0,100% 0,100% calc(100% - .5em),calc(100% - .5em) 100%,0 100%);
+}
+.prizeChip svg {width:2.15em;height:2.15em;fill:currentColor;color:var(--rarity);filter:drop-shadow(0 0 6px #59d9ff66)}
+.prizeChip small,.prizeChip b {display:block;color:white;white-space:nowrap}
+.prizeChip small {font-size:.73em;color:#bdd6f0}
+.prizeChip strong {font-size:1.1em;font-style:italic;font-weight:1000;color:var(--rarity)}
+#fieldPrize {position:fixed;z-index:5;top:24%;left:50%;translate:-50% 0;pointer-events:none;font-size:clamp(17px,3dvh,24px);min-width:9em}
+#modal p.prizeSummary {display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+#modal .prizeSummary .prizeChip {flex:1;max-width:220px}
+@media(max-height:500px){
+  #modal .prizeChip {font-size:14px;padding:.16em .5em}
+  #fieldPrize {top:22%;font-size:16px}
+}
+
+/* 裝填出現在出戰確認與發射操作之間。背景隔開戰場，人物和手套保留自然交疊。 */
+#equipCue:not([hidden]) {
+  position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:auto;
+  background:linear-gradient(160deg,#06152ddd,#0a386c52 47%,#031129dd),url('./posters/deck.webp') center / cover;
+}
+#equipCue canvas {position:absolute;inset:0;width:100%;height:100%;z-index:2}
+#equipCue>div {position:absolute;z-index:3;bottom:9%;left:9%;transform:skew(-8deg);text-align:left;text-shadow:0 2px 6px #04132a}
+#equipCue small {display:block;color:#ffda37;letter-spacing:.2em;font-size:clamp(14px,3.5vmin,28px);font-weight:900}
+#equipCue strong {font-size:clamp(24px,7vmin,62px);font-weight:1000;color:white}
+body[data-equip] #partners[data-mode=launch] {z-index:4;top:10%;left:26%;width:min(52vw,89dvh);mask-image:linear-gradient(black 65%,transparent 98%)}
+body[data-equip] :is(#tools,#battle,#scores) {visibility:hidden}
+@media(orientation:portrait){
+  body[data-equip] #partners[data-mode=launch]{top:9%;left:50%;width:min(104vw,67dvh)}
+  #equipCue>div{left:50%;translate:-50% 0;white-space:nowrap;text-align:center;bottom:5%}
+  #equipCue:after{content:"";position:absolute;inset:74% 0 0;background:linear-gradient(transparent 0%,#04132aec 58%,#04132a);z-index:2}
+}
