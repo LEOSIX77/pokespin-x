@@ -4039,6 +4039,17 @@ body:not([data-state='live']) #helm,
 #battle #evolve.mega:enabled:not([data-call]) svg {
   color: inherit;
 }
+#battle #evolve.mega[data-cast]:not([data-call]) {
+  --cast-ink: #81edff;
+  background: conic-gradient(var(--cast-ink) var(--fuel), #354761 0);
+  color: #fff;
+}
+#battle #evolve.mega[data-cast="0"]:not([data-call]) { --cast-ink: #ffe368 }
+#battle #evolve.mega[data-cast="1"]:not([data-call]) { --cast-ink: #79f1aa }
+#battle #evolve.mega[data-cast="2"]:not([data-call]) { --cast-ink: #ff9870 }
+#battle #evolve.mega[data-cast="4"]:not([data-call]) { --cast-ink: #e1efff }
+#battle #evolve.mega[data-cast]:not([data-call]) :is(small,svg) {color:var(--cast-ink)}
+#battle #evolve.mega[data-powered]:not([data-call]) {--cast-ink:#ffe284}
 #battle #evolve.mega[data-powered]:not([data-call])::before {
   background: linear-gradient(152deg, #b64b0d, #501700);
 }
@@ -4479,6 +4490,39 @@ body[data-awaken] #battle #message {
 #exchange:disabled{opacity:.85;cursor:default}
 #rig #rigSave:disabled{background:#344760;color:#bdcbe0}
 
+/* 先讀出招條件，白字保留常駐效果。把連動的提示留在可以按下的那一招。 */
+#hub[data-page='upgrade'] .prizeList .routeLead {
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  text-align:left; font-size:13px; line-height:1.35; color:#cce7f8;
+}
+#hub[data-page='upgrade'] .prizeList .routeLead svg {
+  border:0; background:none; padding:0; width:36px;
+}
+#hub[data-page='upgrade'] .prizeList .routeLead b {font-size:18px; color:var(--hub)}
+#hub[data-page='upgrade'] .prizeList button.prize {
+  --hub:var(--route);
+  gap:9px; padding:12px; border-width:0 0 0 4px;
+  background:linear-gradient(107deg,color-mix(in srgb,var(--route) 23%,#061931),#10233c 58%,#081428);
+}
+#hub[data-page='upgrade'] .prizeList .prize b {color:white;line-height:1.18}
+#hub[data-page='upgrade'] .prizeList .prize strong {
+  display:block; color:var(--route); font-size:15px; line-height:1.45; font-weight:900;
+}
+#hub[data-page='upgrade'] .prizeList .prize small {color:#cbd9e9; font-size:12px;line-height:1.35}
+#hub[data-page='upgrade'] .prizeList .prize em {
+  color:var(--route); font-size:14px; font-weight:900; font-style:italic;
+}
+#battle:not([data-focus]) #controls button[data-chain]:enabled {
+  outline: 2px solid #fff486; outline-offset: 3px;
+  box-shadow:0 0 11px 3px #ffb800a1,inset 0 0 6px 2px #fff482;
+}
+@media (max-width:370px), (max-height:590px) {
+  #hub[data-page='upgrade'] .prizeList button.prize {gap:6px;padding:8px}
+  #hub[data-page='upgrade'] .prizeList .prize b {font-size:16px}
+  #hub[data-page='upgrade'] .prizeList .prize strong {font-size:14px}
+  #hub[data-page='upgrade'] .prizeList .prize small {font-size:11.5px}
+}
+
 /* 首航。主角選擇沿用獨立樣板，白鋼以遊戲內的格納庫鏡頭展示。 */
 body[data-boarding] :is(#intro,#arena,#tools,#shade){visibility:hidden}
 body[data-boarding]:has(#fail[hidden])::before,#arrival[aria-busy]::before{content:"SPINNER";position:absolute;inset:0;display:grid;place-items:center;font:italic 1000 9vmin/1 Arial,sans-serif;background:linear-gradient(#06143255,#021329bf),url('./posters/deck.webp') center/cover;color:#fff;text-shadow:0 .05em #082654}
@@ -4666,8 +4710,16 @@ body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{dis
  #rotorSheet[open]{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:1fr;height:min(90dvh,535px)}
  .rotor-copy{padding:30px 16px 15px 0}
 }
-#hub .perk-list .link-bonus{color:#ffeb80;display:block;margin-top:3px;font-weight:900}
-#hub .perk-list button:has(.link-bonus){box-shadow:inset 3px 0 #ffda40;background:linear-gradient(120deg,#3e3118,#0c203b)}
+#hub[data-page="upgrade"] .perk-list small.link-bonus{color:#ffeb92;display:block;margin-top:4px;font-weight:700;line-height:1.3}
+#hub[data-page="upgrade"] .link-bonus strong{display:flex;width:max-content;max-width:100%;align-items:center;gap:.24em;color:#101e35;background:#ffde59;clip-path:polygon(0 0,100% 0,calc(100% - .28em) 100%,0 100%);padding:.12em .55em .12em .23em;font-size:.94em;font-weight:900;margin-bottom:2px}
+#hub[data-page="upgrade"] .link-bonus strong i{font:1000 1.3em/.8 sans-serif}
+#hub[data-page="upgrade"] .perk-list small.link-plan{display:flex;align-items:center;gap:.25em;color:#91e6ff;margin-top:3px;line-height:1.3;font-size:clamp(11px,3vw,13px);font-weight:700}
+#hub[data-page="upgrade"] .perk-list :is(.link-bonus,.link-plan) svg{width:1.12em;height:1.12em;min-width:0;padding:0;border:0;clip-path:none;background:none;fill:currentColor;color:inherit}
+#hub[data-page="upgrade"] .perk-list button:has(.link-bonus){box-shadow:inset 0 -2px #ffda40;background:linear-gradient(120deg,#342b18,#0c203b 80%)}
+#partners[data-mode=evolve] canvas {
+  position:absolute; pointer-events:none; width:155%; height:auto;
+  top:54%; left:48%; transform:translate(-50%,-50%); z-index:-1;
+}
 
 /* 甲板的遠景、船長胸像和對話各自取景。 */
 #bridge{position:absolute;inset:0;isolation:isolate;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#071930}
@@ -4791,13 +4843,34 @@ body[data-lesson=launch] #launchPad .drawTime {color:#d5edff}
 #drill .tactic{flex:1;min-width:0}
 #drill .drillHeading{display:flex;align-items:center;gap:.53em}
 #drill .drillHeading b{color:var(--accent);line-height:1.24}
+#aimBoost{color:#ffe468;font-size:.93em;white-space:nowrap}
+body:is([data-lesson=wide],[data-lesson=bullseye]) #drill .drillHeading{flex-wrap:wrap;gap:.22em .46em}
+body:is([data-lesson=fired],[data-lesson=wide],[data-lesson=bullseye]) #battle{visibility:hidden}
+body:is([data-lesson=fired],[data-lesson=wide],[data-lesson=bullseye]) #battle #pilot{visibility:visible}
+body[data-lesson=wide] #drill{--accent:#ffbd75;background:linear-gradient(transparent 57%,#031127dd 91%)}
+#aimRetry:not([hidden]){
+  position:absolute;bottom:max(10%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  display:flex;gap:.56em;width:min(92%,23em);font-size:clamp(15px,4.6vmin,24px)
+}
+#aimRetry button{
+  flex:1;min-height:48px;padding:.64em 0;font:inherit;font-weight:950;white-space:nowrap;
+  background:#153054;color:#d5edff;clip-path:var(--cut);border-bottom:3px solid #396086
+}
+#aimRetry #aimAgain{background:linear-gradient(120deg,#ffed83,#ffc20a);color:#061b37;border-color:#e78c0c}
+#aimRetry button:focus-visible{box-shadow:inset 0 0 0 3px white}
+#aimRetry button:active{transform:translateY(2px)}
+#aimRetry span{display:inline-block;font:900 1.3em/1 system-ui;vertical-align:-.05em}
 #drillCount{font:italic 1000 .96em/1.1 system-ui;color:#081a35;background:var(--accent);clip-path:var(--cut);padding:.14em .55em;white-space:nowrap}
 #drillTrack{display:flex;gap:4px;transform:skew(-18deg);margin-top:.42em}
 #drillTrack s{flex:1;height:5px;background:#3c5676}
 #drillTrack .lit{background:#48e9dc}
 #drillTrack .current{background:var(--accent)}
-#drillBeat{height:5px;margin-top:6px;background:#8fffff;box-shadow:0 0 6px #64deff;transform-origin:left}
-#drillBeat:not([hidden]){display:block}
+.drillWindow{position:relative;margin:6px 2px 0;transform:skew(-18deg);background:#37526d}
+.drillWindow:has([hidden]){display:none}
+.drillWindow::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(100% - 2px),#081934 0) 0 0/16.66667% 100%}
+#drillBeat{height:6px;background:#77f9ff;box-shadow:0 0 6px #64deff;transform-origin:left}
+#drillBeat[data-window="last"]{background:#ffcc46;box-shadow:0 0 6px #ff9527}
+.drillWindow:has([data-window="last"])::before{content:"››";position:absolute;right:4px;bottom:-.32em;color:#ffdf75;font:bold 15px/1 sans-serif;letter-spacing:1px;z-index:1}
 #drill .tactic:has(#drillBeat:not([hidden])) #drillTrack{display:none}
 #trialCard[hidden],#drill:has(#trialCard:not([hidden])) :is(aside,#drillPause){display:none}
 #trialCard{position:absolute;inset:0;text-align:center;background:linear-gradient(#030e22b8,transparent 48%,#030e2288 60%,#030e22 95%);pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(6dvh,env(safe-area-inset-top)) 0 max(9dvh,env(safe-area-inset-bottom));font-size:clamp(14px,3.8vmin,24px)}
@@ -5160,3 +5233,19 @@ body[data-equip] :is(#tools,#battle,#scores) {visibility:hidden}
 /* 練習一鍵出戰，格納庫保留零件組裝。 */
 #pre .launch-row {grid-template-columns:minmax(0,1fr)}
 #hangarMenu .bay-choices #details {grid-column:1/-1;color:#0a1a31;background:linear-gradient(115deg,#ffe77a,#ffcb1d)}
+
+#hangarMenu #bayParts {
+  min-height:40px;padding:5px 17px;font-weight:800;font-size:15px;line-height:1.2;
+  color:#caf6ff;background:linear-gradient(110deg,#13335a,#0d203d);
+  border:1px solid #53d6ec;clip-path:var(--cut);
+}
+#hangarMenu #bayParts:active {color:#091b36;background:#7decff}
+.prizeChip .prizeSteps {display:flex;gap:2px;margin:4px 0 1px;transform:skew(-14deg)}
+.prizeSteps i {height:4px;flex:1;background:#496583}
+.prizeSteps .lit {background:var(--rarity)}
+.prizeSteps .gain {background:white;box-shadow:0 0 3px var(--rarity)}
+#partsBook .tier .next {outline:1px solid var(--tone);outline-offset:-1px;background:#0c1e31}
+#partsBook article .partNext {font-size:12px;color:#acc6e1;font-weight:600}
+#partsBook .partModes {display:flex;gap:6px;margin-top:8px}
+#partsBook .partModes button {flex:1;border:0;background:#16314d;color:#ccdcfa;font-weight:900;min-height:40px;clip-path:var(--cut)}
+#partsBook .partModes [aria-pressed="true"] {background:#ffdb54;color:#061a32}
