@@ -4594,9 +4594,9 @@ body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{dis
 #filmEnter,#endLink{top:var(--top);right:max(12px,env(safe-area-inset-right))}
 #filmPlay{top:var(--top);left:max(12px,env(safe-area-inset-left))}
 #cinema:not([data-state=title]) #filmPlay,#cinema:not([data-state=playing]) #filmSound,#cinema[data-state=title]:not([data-hold]) video{display:none}
-#cinema[data-state=title]:not([data-hold]){background:linear-gradient(transparent 81%,#020817cf),url(./art/tall.webp) center/contain no-repeat,#000}
+#cinema[data-state=title]:not([data-hold]){background:#000 url(./art/op-end-f1.webp) center/min(100vw,56.25dvh) auto no-repeat}
 #cinema[data-state=title] #filmEnter{
-  left:50%;top:auto;right:auto;transform:translateX(-50%);bottom:max(3.5dvh,env(safe-area-inset-bottom));
+  left:50%;right:auto;transform:translateX(-50%);top:min(calc(50% + min(39vw,22dvh)),calc(100% - 76px - env(safe-area-inset-bottom)));
   width:min(58vw,300px);height:clamp(46px,7.5dvh,68px);font-size:clamp(18px,2.8dvh,28px);letter-spacing:.16em;
   color:#061431;background:linear-gradient(115deg,#fff07e,#ffcb16);border-color:#e99609;border-width:0 0 4px;
 }
@@ -4622,9 +4622,9 @@ body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{dis
 #resonance #endLink{font-size:25px;padding:0 12px;top:4%}
 #modal #resultPilot{position:absolute;top:16%;left:0;height:min(46dvh,52vw);width:min(39vw,46dvh);object-fit:contain;object-position:left center;pointer-events:none;mask-image:linear-gradient(black 74%,transparent)}
 @media(orientation:landscape){
-  #cinema[data-state=title]:not([data-hold]){background-image:linear-gradient(transparent 81%,#020817cf),url(./art/wide.webp)}
+  #cinema[data-state=title]:not([data-hold]){background-size:min(46.33vw,81.85dvh) auto}
   #cinema[data-state=title] #filmEnter{
-    left:calc(50% - min(28vw,49.8dvh));bottom:max(8dvh,env(safe-area-inset-bottom));
+    top:min(calc(50% + min(16.5vw,29dvh)),calc(100% - clamp(46px,7.5dvh,68px) - 6px - env(safe-area-inset-bottom)));
     width:min(32vw,51dvh,300px);min-width:138px;
   }
   #partners{top:17%;left:23%;width:min(43vw,82dvh)}
@@ -4642,13 +4642,8 @@ body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{dis
   #hintArt{display:none}
 }
 
-@media(orientation:portrait){
-  #cinema[data-hold] #filmEnter{bottom:auto;top:calc(50% + min(20vw,11dvh));height:clamp(44px,6.4dvh,58px)}
-  #cinema[data-hold] #filmPlay{top:auto;bottom:var(--bottom);height:44px}
-}
-@media(orientation:landscape){
-  #cinema[data-hold] #filmEnter{left:calc(50% - min(22vw,39dvh));top:calc(50% + min(17vw,30dvh));bottom:auto}
-}
+/* F1 的中英文標誌位在中央，續播結束與靜態封面共用控制區。 */
+#cinema[data-state=title] #filmPlay{top:var(--top);left:max(12px,env(safe-area-inset-left))}
 @media(max-aspect-ratio:6/5) and (orientation:landscape){
   #partners[data-mode=evolve]{left:50%;top:4%;width:min(100vw,57dvh)}
 }
