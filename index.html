@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#060e20" />
     <title>SPINNER 機獸旋鬥｜旋鬥群島</title>
     <link rel="icon" href="./art/icon.png" />
-    <link rel="stylesheet" href="./pilot.css?v=d9528113a4ab" />
+    <link rel="stylesheet" href="./pilot.css?v=1b608f05ddfd" />
   </head>
   <body data-boarding data-state="ready" data-rack="solo">
     <canvas id="arena" aria-label="機獸旋鬥競技場"></canvas>
@@ -157,10 +157,6 @@
         </nav>
         <p id="hint">下拉光弦，左右瞄準</p>
         <div class="launch-row">
-          <button id="tipOpen" aria-haspopup="dialog">
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 3h24v4H4zm2 6h20v6H6zm2 8h16l-5 8-3 4-3-4z"/></svg>
-            <span>軸心試裝<small id="tipName">原裝</small></span>
-          </button>
           <button class="primary" id="start" disabled>載入競技場</button>
         </div>
         <div class="guide">下拉光弦，鬆手發射</div>
@@ -174,7 +170,6 @@
       </div>
       <div id="bayList" class="core-grid" role="group" aria-label="選用已取得的冒險夥伴" hidden></div>
       <div class="bay-choices">
-      <button id="equip"><svg viewBox="0 0 40 40"><use href="#shell"/></svg>軸心試裝</button>
       <button id="details"><svg id="bayMark"></svg>招式與零件</button>
       <button id="cloudSave"><svg viewBox="0 0 28 28"><path d="M5 23V4h16l3 3v16zm3-2h13v-8H8zm2-15h8v4h-8z" fill-rule="evenodd"/></svg>本機存檔</button>
       <button id="assemble"><svg viewBox="0 0 28 28"><path d="M2 3h10v10H2zm14 0h10v10H16zM2 17h10v9H2zm14 0h10v9H16z"/></svg>自由組裝</button>
@@ -197,30 +192,6 @@
       </div>
       <div id="hubBody"></div>
     </dialog>
-    <dialog id="bench" aria-labelledby="tipTitle">
-      <div class="bench-top">
-        <div><small id="tipMatch"></small><h2 id="tipTitle">軸心試裝</h2></div>
-        <button id="tipClose" aria-label="取消試裝">×</button>
-      </div>
-      <div class="bench-layout">
-        <div class="tip-preview">
-          <canvas width="600" height="600" aria-label="無招式試跑軌跡"></canvas>
-          <span>無招式試跑</span><b id="tipClock"></b>
-          <small>● 我方　<em>● 對手</em></small><b id="tipHits"></b>
-          <b id="tipPower"></b>
-        </div>
-        <div class="tip-options">
-          <div role="group" aria-label="選軸心試跑">
-            <button data-tip="stock"><svg viewBox="0 0 48 48"><path d="M8 6H40V12H8ZM11 15H37V21H11ZM13 24H35L28 36H20Z M21 38H27V42H21Z"/></svg>原裝</button>
-            <button data-tip="chase"><svg viewBox="0 0 48 48"><path d="M8 6H40V12H8ZM12 15H36L31 25H17ZM10 27H38V35H10ZM12 37H18V41H12ZM21 37H27V41H21ZM30 37H36V41H30Z"/></svg>追擊</button>
-            <button data-tip="orbit"><svg viewBox="0 0 48 48"><path d="M8 6H40V12H8ZM11 15H37V20L11 26ZM11 29L37 23V28L11 34ZM17 36L32 32Q30 43 24 43Z"/></svg>迴旋</button>
-            <button data-tip="hold"><svg viewBox="0 0 48 48"><path d="M8 6H40V12H8ZM10 15H38V22H10ZM13 25H35L28 31H20ZM21 33H27L24 44Z"/></svg>守心</button>
-          </div>
-          <p id="tipNote" aria-live="polite"></p>
-          <button class="primary" id="fitTip"></button>
-        </div>
-      </div>
-    </dialog>
     <dialog id="profile" aria-labelledby="formName">
       <div id="orbit" tabindex="0" aria-label="觸碰或拖曳立繪讓角色回應，拖曳陀螺旋轉，雙指或滾輪縮放。鍵盤方向鍵旋轉，Enter 觸發回應"></div>
       <div class="profile-grid">
@@ -235,7 +206,7 @@
             <span>鑑賞</span>
           </button>
         </div>
-        <div id="heroSpace"><button id="seeLink" aria-haspopup="dialog" hidden>碰拳 〉</button></div>
+        <div id="heroSpace"><button id="rotorOpen" aria-haspopup="dialog" hidden>機體原畫</button><button id="seeLink" aria-haspopup="dialog" hidden>碰拳 〉</button></div>
         <div class="orbit-controls">
           <button id="spinTop" aria-pressed="true" aria-label="暫停自轉">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/><path d="M6 3v18l15-9Z"/></svg>
@@ -355,7 +326,7 @@
           <button data-pace="standard">標準<small>72%</small></button>
           <button data-pace="fast">原速<small>100%</small></button>
         </div>
-        <button class="primary" id="again"></button><div class="secondary"><button id="retryTip" aria-haspopup="dialog">換軸重試</button><button id="back">回到主畫面</button></div>
+        <button class="primary" id="again"></button><div class="secondary"><button id="back">回到主畫面</button></div>
         <small id="musicCredit">
           PeriTune · <a href="https://peritune.com/blog/2020/05/22/cyberpunk_city/" target="_blank" rel="noopener">Cyberpunk_City</a>
           / <a href="https://peritune.com/blog/2016/01/06/battlefield/" target="_blank" rel="noopener">BattleField</a>
@@ -364,7 +335,7 @@
       </div>
     </section>
     <p id="fail" hidden>此裝置無法啟動 WebGL 2。<br />請用 Chrome 或 Safari 開啟本頁，並確認已開啟硬體加速。<br /><a href="./">重新載入</a></p>
-    <script defer src="./pilot.js?v=7246ce95fa55"></script>
+    <script defer src="./pilot.js?v=9fd1c8db2ae6"></script>
   <dialog id="cinema" aria-label="機獸旋鬥・共鳴篇">
   <video playsinline muted preload="none" disablepictureinpicture aria-label="旋鬥群島與夥伴的冒險"></video>
   <button id="filmSound">開啟聲音</button>
@@ -376,6 +347,15 @@
   <span id="linkMoment"></span>
   <span id="linkTitle" aria-live="polite"></span>
   <button id="endLink" aria-label="返回機體介紹">×</button>
+</dialog>
+<dialog id="rotorSheet" aria-labelledby="rotorTitle">
+  <form method="dialog"><button aria-label="返回機獸圖鑑">×</button></form>
+  <div class="rotor-copy">
+    <small id="rotorRank"></small>
+    <h2 id="rotorTitle"></h2>
+    <p id="rotorDetail"></p>
+  </div>
+  <div class="rotor-art"></div>
 </dialog>
 <dialog id="gripHelp">
   <h2>雙拇指操作</h2>
@@ -479,9 +459,33 @@
   <small>旋鬥群島　／　巡迴聯賽</small>
   <h3>旋鬥者手冊</h3>
   <p id="crewProgress"></p>
+  <section id="partnerRecord">
+    <img id="cardPic" alt="">
+    <strong id="cardName"></strong>
+    <b id="cardLevel"></b><i id="cardMeter"></i><small id="cardTotals"></small>
+  </section>
+  <div><button id="editPilot" aria-haspopup="dialog">個人設定</button><button id="showRanking" aria-haspopup="dialog">競技排行</button></div>
   <button class="sail" id="readLog">船長日誌</button>
   <button id="againLesson">重練白鋼</button>
   <div><button id="readControls">操作說明</button><button id="localSave">本機存檔</button></div>
+</dialog>
+
+<dialog id="pilotPrefs" class="logbook" aria-labelledby="prefsTitle">
+  <form method="dialog"><button class="leave" aria-label="關閉">×</button></form>
+  <small>旋鬥者手冊　／　名片</small>
+  <h3 id="prefsTitle">個人設定</h3>
+  <label>對戰暱稱<input id="pilotAlias" autocomplete="off" placeholder="輸入暱稱" maxlength="20"></label>
+  <label>手冊展示搭檔<select id="displayPartner"></select></label>
+  <label id="listing" hidden><input id="listPilot" type="checkbox"> 參加七日競技榜</label>
+  <p id="prefsStatus" role="status"></p>
+  <p>每 12 點升一級。普通通關 +2，困難 +4。對戰勝利 +3，和局或落敗 +1。羈絆不影響對戰戰力。</p>
+  <button class="sail" id="applyPilot">儲存名片</button>
+</dialog>
+<dialog id="spinBoard" class="logbook" aria-labelledby="boardTitle">
+  <form method="dialog"><button class="leave" aria-label="關閉">×</button></form>
+  <small>旋鬥群島　／　競技</small><h3 id="boardTitle">競技排行</h3>
+  <p id="boardRule"></p>
+  <section id="boardRows" aria-live="polite"></section>
 </dialog>
 <template id="pilotLayout"><style>
 *{box-sizing:border-box}
