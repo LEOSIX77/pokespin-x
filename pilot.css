@@ -17,6 +17,15 @@
   font-weight: bold;
   pointer-events: none;
 }
+html {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+/* WebKit 若已把整頁放大，暫時讓兩指可以縮回。回到原尺寸立即恢復各操作區設定。 */
+html[data-page-zoom], html[data-page-zoom] * {
+  touch-action: manipulation !important;
+}
 :root {
   --yellow: #ffdb3e;
   --mint: #53ffc2;
@@ -42,6 +51,7 @@ button {
   font: inherit;
   cursor: pointer;
   touch-action: manipulation;
+  touch-action: pan-x pan-y;
   border: 0;
   outline-offset: 4px;
 }
