@@ -4703,16 +4703,16 @@ body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{dis
   url('./posters/deck.webp') 28% 45%/cover}
 #bond .deck{position:relative;flex:none;width:var(--art);aspect-ratio:1;isolation:isolate;pointer-events:none}
 #bond .deck>*{position:absolute}
-#bond #captain{width:44%;left:46%;top:8%;z-index:1;mask-image:linear-gradient(black 64%,transparent 89%);filter:drop-shadow(0 0 10px #bbeaff88)}
+#bond #captain{width:44%;left:46%;top:8%;z-index:1;mask-image:linear-gradient(black 64%,transparent 89%);filter:none}
 #captain img{display:block;width:100%;height:auto}
 #bond #captain[data-role=girl]{width:49%;left:40%;top:9%;mask-image:linear-gradient(black 59%,transparent 87%)}
 #bond .guardian{
   left:42%;width:110%;height:auto;top:-7%;transform:translateX(-50%);
   mask-image:linear-gradient(black 43%,transparent 68%);
-  opacity:.54;filter:brightness(1.38) saturate(.6) drop-shadow(0 0 12px #a9ffff);
+  opacity:.54;filter:brightness(1.38) saturate(.6);
   transition:opacity .4s,filter .4s
 }
-#bond.claimed .guardian{opacity:1;filter:drop-shadow(0 0 8px #bbfaff)}
+#bond.claimed .guardian{opacity:1;filter:none}
 #bond .radiant{inset:-10% 19% 17% 2%;background:radial-gradient(ellipse closest-side,#dcffffcd,transparent)}
 #bond .deck:after{
   content:"";position:absolute;z-index:1;inset:0 -5%;
@@ -4721,7 +4721,7 @@ body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{dis
 }
 #bond .plinth{z-index:2;bottom:9%;left:50%;transform:translate(-50%,50%);width:69%;height:14%;
   background:radial-gradient(ellipse,#001534 16%,#0284ca 37%,#9dfcff 39%,#1279c47d 43%,transparent 69%)}
-#bond #steelTop{z-index:3;width:67%;height:auto;left:50%;bottom:9%;transform:translate(-50%,21%);filter:drop-shadow(0 8px 7px #00122c93)}
+#bond #steelTop{z-index:3;width:67%;height:auto;left:50%;bottom:9%;transform:translate(-50%,21%)}
 #bond .spark{z-index:4;inset:21% 1% -3%;opacity:0;background:radial-gradient(ellipse,#fff 2%,#c8ffffad 13%,#b4efff00 56%)}
 #bond footer{
   position:relative;z-index:1;flex:none;width:var(--copy);padding-inline:3% max(2%,env(safe-area-inset-right));text-align:left;
@@ -4779,7 +4779,7 @@ body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{dis
 .crewMotion{display:block;width:100%;height:auto;pointer-events:none}
 #bridge .skipper.acting{background-image:none}
 #captain.acting img,.coverPair.acting .human{display:none}
-.pilotRig{aspect-ratio:2/3}
+.pilotRig{position:relative;aspect-ratio:2/3}
 .pilotRig :is(div,canvas){position:absolute;inset:0;width:100%;height:100%}
 #titleArt .coverPair .crewMotion{position:absolute;left:42%;top:1%;width:54%}
 #titleArt[data-pilot=girl] .coverPair .crewMotion{left:41.5%;top:6%;width:55%}
@@ -5697,13 +5697,11 @@ body[data-equip] :is(#tools,#battle,#scores) {visibility:hidden}
 
 /* 原畫圖集，顏色與形狀取自圖稿，按鈕和提示文字保留原生語意。 */
 #intro #modes button::before,#tools :is(#music,#audio,#pause,#watchOp)::before,
-#profile :is(#smaller,#bigger,#centerTop,#spinTop,#fullView)::before,
 #hangarMenu #workshop::before,#partsLab :is(#rigBack,[data-op=close],[data-back])::before {
   content:"";display:inline-block;flex:none;width:var(--icon,27px);height:var(--icon,27px);
   background-image:var(--sheet,url(./art/ux-kit.webp));background-position:var(--tile);background-size:400% 400%;background-repeat:no-repeat
 }
-#intro #modes button>svg,#tools :is(#music,#audio,#pause)>svg,#hangarMenu #workshop>svg,
-#profile :is(#centerTop,#spinTop,#fullView)>svg {display:none}
+#intro #modes button>svg,#tools :is(#music,#audio,#pause)>svg,#hangarMenu #workshop>svg {display:none}
 #intro #modes button {--icon:clamp(23px,3.85dvh,36px)}
 #practice {--tile:0 0} #pvp {--tile:33.333% 0} #garage {--tile:66.667% 0} #openCodex {--tile:100% 0}
 #music {--tile:33.333% 100%}#audio {--tile:66.667% 100%}
@@ -5712,11 +5710,9 @@ body[data-equip] :is(#tools,#battle,#scores) {visibility:hidden}
 #tools :is(#music,#audio){position:relative}
 #watchOp {--tile:100% 33.333%;--icon:21px;flex-direction:column}
 #tools #watchOp span{font:900 10px/1.05 sans-serif}
-#pause,#profile :is(#smaller,#bigger,#centerTop,#spinTop,#fullView){--sheet:url(./art/ux-tools.webp)}
-#spinTop[aria-pressed=true],#pause{--tile:33.333% 0}#spinTop[aria-pressed=false]{--tile:66.667% 0}
-#profile :is(#smaller,#bigger),#partsLab :is(#rigBack,[data-op=close],[data-back]){font-size:0!important}
-#smaller{--tile:33.333% 33.333%}#bigger{--tile:0 33.333%}#centerTop{--tile:100% 0}
-#fullView{--tile:66.667% 33.333%}#fullView[aria-pressed=true]{--tile:100% 33.333%}
+#pause{--sheet:url(./art/ux-tools.webp)}
+#pause{--tile:33.333% 0}
+#partsLab :is(#rigBack,[data-op=close],[data-back]){font-size:0!important}
 #workshop{--tile:66.667% 33.333%;--icon:24px}
 #partsLab :is(#rigBack,[data-op=close],[data-back]){--tile:100% 100%;--icon:24px}
 @media(max-height:540px) and (orientation:landscape){
@@ -6013,4 +6009,53 @@ body[data-state=over] #modal .prizeChip button[data-inspect]{
   #partsLab #gemCase .gemCurrent b{font-size:27px}
   #partsLab #gemCase .gemRanks button{font-size:16px}
   #partsLab #gemCase .gemList button small{font-size:13px}
+}
+
+/* 鑑賞工具和返回鍵沿用同一套輪廓，只讓目前的階段亮起。 */
+#profile #fullView{flex-direction:row;gap:6px;font-size:14px;padding-inline:9px}
+#profile #fullView svg{width:18px;height:18px;filter:none}
+#profile .orbit-controls{background:linear-gradient(#183451e6,#071830f2);box-shadow:inset 0 1px #83bcda61}
+#profile .orbit-controls>button{color:#cde6fa;font-size:23px;line-height:1}
+#profile .orbit-controls>button:active{background:#76dafa29;color:white}
+#profile .orbit-controls svg{height:20px;width:20px}
+#profile #forms{gap:1px}
+#profile #forms button:not([aria-pressed=true]){border-color:transparent;background:#48719735;color:#bbcee4}
+#profile #guideText{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:center}
+#profile #guideText :is(.tech-heading,#moveEffect){grid-column:1/-1}
+#profile #guideText #moveEffect{color:#eef6ff;font-weight:500;line-height:1.52}
+#profile #hintArt{float:none;shape-outside:none;grid-area:3/1;margin:8px 10px 0 0;width:42px;height:46px}
+#profile #guideText #moveTip{grid-area:3/2;margin-top:9px;font-weight:450;color:#b4cbe1;line-height:1.5}
+#profile #moveTip strong{color:#83d9ef}
+#profile #moveCost{font-weight:700;font-size:14px}
+@media (max-width:360px),(max-height:540px){
+  #profile #hintArt{display:none}
+  #profile #guideText :is(#moveTip,#moveEffect){line-height:1.4;margin-top:5px}
+  #profile #moveCost{font-size:13px}
+  #profile #fullView{padding:0;font-size:12px}
+}
+
+/* 名稱跟著預覽階段走，格子寬度以背包本身計算。 */
+#partsLab #rackGrid{container-type:inline-size}
+#partsLab #rackGrid .partOwner{white-space:nowrap;font-size:11px;font-size:clamp(10px,3.47cqi,14px);line-height:1.5}
+#partsLab #rackGrid button b{font-weight:500;color:#9eb6cf}
+#partsLab #rackName{font-size:clamp(14px,2vw,22px);color:#f0f8ff;text-shadow:0 1px 5px #051122}
+#partsLab #rackRank{color:#a2eaff}
+#partsLab #rackDetail>small{display:flex;align-items:center;gap:12px;color:#abc6de;letter-spacing:.035em;font-weight:500;font-size:13px}
+#partsLab #rackDetail>small span{padding-left:12px;border-left:1px solid #54718a}
+#partsLab #rackDetail b{color:#93e2fc;font-weight:650}
+#partsLab #rackDetail p,#partsLab #gemCase .gemDesc p,#partsLab #talentMap p{font-weight:450;line-height:1.56;color:#d2e1f1}
+#partsLab #rackLevels{border-top:1px solid #56759563;padding-top:9px}
+#partsLab #rackLevels .rackLine span{color:#b2c7db;font-weight:500}
+#partsLab #rackLevels .tuneRow{grid-template-columns:1fr auto;align-items:center}
+#partsLab #rackLevels .tuneRow:has([data-path]){grid-template-columns:1fr 1fr}
+#partsLab #rackLevels [data-act=level]{gap:9px;padding-inline:4px}
+#partsLab #rackLevels [data-act=level] small{font-weight:500}
+#partsLab #rackLevels [data-act=talents]{font-size:14px;letter-spacing:.04em}
+#partsLab #rackLevels summary{padding-block:7px}
+#partsLab #rackMsg{font-weight:500;line-height:1.5}
+#partsLab :is(#rigBack,[data-op=close],[data-back])::before{filter:grayscale(1) brightness(1.5);width:21px;height:21px}
+@media(min-width:960px) and (min-height:700px){
+  #partsLab #rackDetail{margin-block:20px}
+  #partsLab #rackDetail strong{font-size:26px}
+  #partsLab #rackLevels .rackLine{font-size:15px}
 }
