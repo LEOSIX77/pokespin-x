@@ -3842,14 +3842,14 @@ body #modal #stats {position:absolute;z-index:3;right:max(2vw,env(safe-area-inse
 #hangarMenu[open] #bayModel {
   position:relative;inset:auto;flex:1 1 0;width:100%;min-height:0;height:0;
   object-fit:fill;filter:none;touch-action:pan-y;
-  mask-image:linear-gradient(transparent,#000 8% 87%,transparent);
+  mask-image:linear-gradient(transparent,#000 8% 72%,#0007 88%,transparent);
 }
 #hangarMenu[open] .showcase > div {flex:none;margin-top:-3px}
 #hangarMenu[open] #bayName {font-size:clamp(23px,3.8dvh,40px)}
 @media(min-aspect-ratio:1/1) and (min-width:540px) {
   #hangarMenu[open] .showcase {bottom:3%;top:max(54px,14%);width:50%}
   #hangarMenu[open] #bayModel {
-    mask-image:linear-gradient(transparent,#000 7% 90%,transparent),linear-gradient(90deg,#000 88%,transparent);
+    mask-image:linear-gradient(transparent,#000 7% 72%,#0007 88%,transparent),linear-gradient(90deg,#000 88%,transparent);
     mask-composite:intersect;
   }
 }
@@ -3884,7 +3884,7 @@ body #modal #stats {position:absolute;z-index:3;right:max(2vw,env(safe-area-inse
 }
 #helm i {
   position: absolute;
-  inset: 25%;
+  inset: 31%;
   transform: translateY(calc(-1 * var(--throw, 0px)));
   border-radius: 50%;
   background: radial-gradient(circle at 46% 28%, #406a94 0%, #1c3f60 46%, #132842 68%, #08172c 73%);
@@ -3895,28 +3895,9 @@ body #modal #stats {position:absolute;z-index:3;right:max(2vw,env(safe-area-inse
 }
 #helm b {
   position: absolute;
-  inset: 0;
   display: grid;
   place-content: center;
-  color: white;
-  white-space: nowrap;
-  text-shadow: 0 2px 3px #01233c;
-  font-size: clamp(12px, calc(0.15 * var(--pad)), 22px);
-  font-weight: 950;
-  font-style: italic;
-  transform: rotate(calc(-1 * var(--angle, 0rad)));
-}
-#battle #helm[data-mode='cool'] {
-  color: #71c9ff;
-  cursor: default;
-}
-#helm[data-mode='cool'] i {
-  background: #0a1b31e0;
-  border-color: #617b95;
-}
-#helm[data-mode='cool'] b {
-  font-size: calc(0.22 * var(--pad));
-  font-variant-numeric: tabular-nums;
+  pointer-events:none;
 }
 #battle #helm[data-mode='locked'] {
   opacity: 0.52;
@@ -3952,20 +3933,23 @@ body:not([data-state='live']) #helm,
 /* 左手合併閃避與轉向，右手只留三招。交鋒期間沿用原本的破招按鍵。 */
 #battle {
   --g: min(1vw, 0.68dvh, 5.4px);
-  --left: max(calc(2 * var(--g)), env(safe-area-inset-left), calc(50% - 54 * var(--g)));
-  --right: max(calc(1.65 * var(--g)), env(safe-area-inset-right), calc(50% - 54 * var(--g)));
-  --pad: calc(26 * var(--g));
-  --grip-y: calc(var(--base) + 0.6 * var(--g));
-  --power: calc(20 * var(--g));
-  --lift: calc(var(--grip-y) + var(--pad) + 1.3 * var(--g));
-  --action: calc(19.8 * var(--g));
-  --minor: calc(16 * var(--g));
-  --inside: calc(var(--right) + var(--action) + 1.65 * var(--g));
-  --center: calc(50% - 5.1 * var(--g));
-  --dial: calc(31.5 * var(--g));
+  /* 兩側從同一條安全線向內量。主鍵同軸，向內掃一格的副鍵略降。 */
+  --edge: max(3vw, env(safe-area-inset-left) + 6px, env(safe-area-inset-right) + 6px, 50vw - 510px);
+  --left: var(--edge);
+  --right: var(--edge);
+  --pad: calc(22 * var(--g));
+  --grip-y: max(14px, min(3dvh, 36px), env(safe-area-inset-bottom) + 6px);
+  --minor: calc(16.5 * var(--g));
+  --power: var(--minor);
+  --lift: calc(var(--grip-y) + var(--pad) + 5.25 * var(--g));
+  --outer: calc(var(--edge) + (var(--pad) - var(--minor)) / 2);
+  --inside: calc(var(--outer) + var(--minor) + 2.3 * var(--g));
+  --inner-y: max(var(--lift) - 3 * var(--g), var(--grip-y) + .705 * var(--dial) + 1px);
+  --dial: min(36vw, 38 * var(--g));
+  --cue-width: calc(100vw - 2 * (var(--inside) + var(--minor) + var(--g)));
 }
 #battle #evolve {
-  left: calc(var(--left) + 5.8 * var(--g));
+  left: var(--outer);
   bottom: var(--lift);
   width: var(--power);
   height: var(--power);
@@ -4067,9 +4051,9 @@ body:not([data-state='live']) #helm,
   scale: 0.93;
 }
 #battle #controls #attack {
-  --diameter: var(--action);
-  right: var(--right);
-  bottom: var(--base);
+  --diameter: var(--pad);
+  right: var(--edge);
+  bottom: var(--grip-y);
 }
 #battle:not([data-focus='input']) #controls #dodge {
   display: none;
@@ -4082,13 +4066,13 @@ body:not([data-state='live']) #helm,
 }
 #battle #controls #skillTwo {
   --diameter: var(--minor);
-  right: calc(var(--right) + 1.4 * var(--g));
-  bottom: calc(var(--base) + var(--action) + 2.7 * var(--g));
+  right: var(--outer);
+  bottom: var(--lift);
 }
 #battle #controls #ultimate {
   --diameter: var(--minor);
-  right: calc(var(--inside) - 0.7 * var(--g));
-  bottom: calc(var(--base) + var(--minor) + 0.8 * var(--g));
+  right: var(--inside);
+  bottom: var(--inner-y);
 }
 #battle #controls :is(#dodge, #attack) span {
   font-size: clamp(13px, 3.9 * var(--g), 20px);
@@ -4110,8 +4094,37 @@ body:not([data-state='live']) #helm,
   transform: scaleX(0.7);
 }
 #battle #breach {
-  left: var(--left);
-  bottom: calc(var(--lift) + var(--power) + 8px);
+  left: var(--inside);
+  bottom: var(--inner-y);
+  width: var(--minor);
+  min-width: 0;
+  height: var(--minor);
+  clip-path: none;
+  border-radius: 50%;
+  border: 2px solid #061329;
+  box-shadow: inset 0 0 0 2px #e4bc6a, 0 2px 0 #050f21;
+  background: linear-gradient(150deg, #644431, #0c203a 76%);
+  padding: 0;
+  gap: 1px 2px;
+  grid-template-columns: auto auto;
+  align-content: center;
+  font-size: clamp(12px, 3.45 * var(--g), 18px);
+}
+#battle #breach.urgent:enabled {
+  background: linear-gradient(135deg, #7f621a, #004648);
+  box-shadow: inset 0 0 0 2px #5effce, 0 2px 0 #050f21;
+}
+#battle #breach svg {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+#battle #breach small {
+  font-size: clamp(9px, 2.5 * var(--g), 13px);
+}
+#battle #breach kbd {
+  position: absolute;
+  left: -3px;
+  top: 1px;
 }
 #battle #energy {
   bottom: auto;
@@ -4119,13 +4132,13 @@ body:not([data-state='live']) #helm,
   left: var(--left);
 }
 
-/* 外圈轉速、內圈移速，面盤和讀數都以同一個寬度縮放。 */
+/* 保留儀表節點供共用 HUD 寫入，轉速與移速改以數值顯示。 */
 #battle #drive {
   pointer-events: none;
-  left: var(--center);
+  left: 50%;
   width: var(--dial);
   background: none;
-  bottom: calc(var(--base) + 1px);
+  bottom: var(--grip-y);
   font-size: calc(0.103 * var(--dial));
   color: #ffda74;
   filter: drop-shadow(0 2px 3px #020913);
@@ -4183,9 +4196,9 @@ body:not([data-state='live']) #helm,
   border-color: #ffd65d;
 }
 #battle #controls #cue {
-  bottom: calc(var(--base) + 0.76 * var(--dial));
-  left: var(--center);
-  max-width: var(--dial);
+  bottom: calc(var(--grip-y) + 0.74 * var(--dial));
+  left: 50%;
+  max-width: min(var(--cue-width), var(--dial));
   font-size: clamp(11px, 3 * var(--g), 16px);
   white-space: normal;
   line-height: 1.25;
@@ -4194,18 +4207,13 @@ body:not([data-state='live']) #helm,
 @media (orientation: landscape) {
   #battle {
     --g: min(0.82vw, 1dvh, 5.3px);
-    --left: max(4vw, env(safe-area-inset-left) + 8px, 50% - 490px);
-    --right: max(4vw, env(safe-area-inset-right) + 8px, 50% - 490px);
-    --pad: calc(29 * var(--g));
-    --action: calc(23 * var(--g));
-    --minor: calc(19 * var(--g));
-    --grip-y: calc(var(--base) + 1.5 * var(--g));
-    --center: 50%;
-    --dial: min(29vw, 42 * var(--g));
-  }
-  #battle #breach {
-    left: calc(var(--left) + 29 * var(--g));
-    bottom: calc(var(--lift) + 1.5 * var(--g));
+    --edge: max(4vw, env(safe-area-inset-left) + 8px, env(safe-area-inset-right) + 8px, 50vw - 700px);
+    --pad: calc(24 * var(--g));
+    --minor: calc(18 * var(--g));
+    --dial: min(28vw, 40 * var(--g));
+    --lift: calc(var(--grip-y) + var(--pad) + 3.5 * var(--g));
+    --inside: calc(var(--edge) + var(--pad) + 1.6 * var(--g));
+    --inner-y: calc(var(--lift) - 4.2 * var(--g));
   }
   #battle #energy {
     top: calc(var(--top) + 48px);
@@ -4213,8 +4221,15 @@ body:not([data-state='live']) #helm,
   #battle #controls :is(#ultimate, #skillTwo) span {
     font-size: clamp(11px, 3.35 * var(--g), 16px);
   }
-  #battle #controls #cue {
-    max-width: 36vw;
+}
+@media (orientation: landscape) and (max-aspect-ratio: 6/5) {
+  #battle {
+    --inner-y: max(var(--lift) - 3 * var(--g), var(--grip-y) + .705 * var(--dial) + 1px);
+  }
+}
+@media (orientation: landscape) and (pointer: fine) {
+  #battle {
+    --edge: max(4vw, env(safe-area-inset-left) + 8px, env(safe-area-inset-right) + 8px, 50vw - 510px);
   }
 }
 /* 小螢幕會把音樂鍵移到左邊、速度鍵移到血條下方。 */
@@ -4224,10 +4239,13 @@ body:not([data-state='live']) #helm,
     width: clamp(88px, 29vw, 105px);
     top: calc(var(--top) + 78px);
   }
+  body[data-swarm] #battle #message:not([hidden]) {
+    top: max(22dvh, calc(var(--top) + 130px));
+  }
 }
 @media (orientation: landscape) and (max-width: 820px) {
   #battle #energy {
-    top: calc(var(--top) + 75px);
+    top: calc(var(--top) + 85px);
     width: min(23vw, 122px);
   }
 }
@@ -4533,6 +4551,125 @@ body[data-awaken] #battle #message {
   #hub[data-page='upgrade'] .prizeList .prize small {font-size:11.5px}
 }
 
+/* UI-18　藍圈是動力，三個招式下面的金格對應蓄能。 */
+#battle {
+  --g: min(1vw, .66dvh, 5.4px);
+  --wheel: calc(40 * var(--g));
+  --dial: calc(42 * var(--g));
+  --lift: calc(var(--grip-y) + var(--pad) + 4 * var(--g));
+  --inner-y: calc(var(--lift) + var(--minor) + 4 * var(--g));
+  --inside: var(--outer);
+  --cue-width: var(--dial);
+}
+#battle #helm {
+  left: calc(50% - var(--wheel) / 2);
+  width: var(--wheel);
+  height: var(--wheel);
+  color: #67edff;
+  background: radial-gradient(circle,#102f55dc 40%,#041730eb 65%,#07192ff5 66%,transparent 70%);
+}
+#battle #helm[data-mode='low'] { color: #ffb757 }
+#helm b {
+  inset: auto 38% 1% 38%;
+  transform: skew(-9deg);
+  background: #041326;
+  color: inherit;
+  font: italic 950 calc(.105 * var(--wheel))/1.15 Arial,sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#helm i {
+  background: radial-gradient(circle, white 5%,#84fbff 11%,#077cac 19%,#103150 41%,#08152f 70%);
+}
+#battle #evolve {
+  bottom: var(--grip-y);
+  left: calc(var(--edge) + (var(--pad) - var(--power))/2);
+}
+#battle:not([data-focus='input']) #drive {
+  bottom: calc(var(--grip-y) + var(--wheel) + 4 * var(--g));
+  font-size: calc(3.5 * var(--g));
+}
+#battle #drive svg {display:none}
+#battle #drive span, #battle #drive strong {
+  right:auto;
+  left:calc(50% - 50vw + var(--edge));
+  width:var(--pad);
+  top:calc(12 * var(--g));
+  color:#fff;
+  font-size:1.1em;
+}
+#battle #drive span {font-size:1.25em;white-space:normal}
+#battle #drive strong {top:calc(19 * var(--g)); color:#a6cce3}
+#battle #drive strong::after {font-size:.7em}
+#battle #battery i.charged {background:linear-gradient(#fff7b8,#ffd230 30%,#ff9c06)}
+#battle:not([data-focus='input']) #controls #cue {
+  bottom:calc(var(--grip-y) + var(--wheel) + 11 * var(--g));
+}
+#battle #controls .move {overflow:visible}
+#controls .fuelCost {
+  position:absolute;
+  z-index:5;
+  top:95%;
+  left:50%;
+  transform:translateX(-50%) skew(-10deg);
+  width:calc(var(--cells) * 1.85 * var(--g));
+  height:calc(1.45 * var(--g));
+  background:repeating-linear-gradient(90deg,#ffd535 0 calc(1.36 * var(--g)),#05152a 0 calc(1.85 * var(--g)));
+  box-shadow:0 0 0 2px #06152b;
+  pointer-events:none;
+}
+#controls .fuelCost[data-n='0'],#battle[data-focus='input'] .fuelCost {display:none}
+@media (min-aspect-ratio:1/1) {
+  #battle {
+    --g:min(.53vw,1dvh,5.4px);
+    --wheel:calc(38 * var(--g));
+    --dial:calc(40 * var(--g));
+    --inside:calc(var(--edge) + var(--pad) + 1 * var(--g));
+    --inner-y:calc(var(--lift) - 6 * var(--g));
+    --lip:calc(var(--edge) + var(--wheel) + 2.5 * var(--g));
+  }
+  #battle #helm {left:var(--edge)}
+  #battle :is(#evolve,#breach) {left:var(--lip)}
+  #battle:not([data-focus='input']) #breach {bottom:calc(var(--grip-y) + var(--minor) + 3 * var(--g))}
+  #battle:not([data-focus='input']) #drive {bottom:var(--grip-y);font-size:calc(3.4 * var(--g))}
+  #battle #drive strong,#battle #drive span {left:0;top:-1.7em;width:50%;font-size:1em}
+  #battle #drive strong {left:50%}
+  #battle #drive strong::after {font-size:1em}
+  #battle:not([data-focus='input']) #controls #cue {bottom:calc(var(--grip-y) + 14 * var(--g))}
+}
+
+/* 技能等級與殘影數分居兩角，保留下緣給金格。 */
+#battle:not([data-focus='input']) #controls .move[data-level]::after {
+  bottom:auto;top:0;right:-4px;
+  padding:1px 3px;
+  z-index:3;
+}
+#battle #controls #echoCount {
+  top:0;left:-4px;
+  padding:1px 3px;
+  z-index:3;
+}
+#battle #controls #skillTwo:has(#echoCount:not(:empty)) kbd {display:none}
+@media (orientation:portrait) {
+  #battle #energy {top:calc(var(--top) + 80px)}
+}
+
+/* 交鋒時減傷鍵留在原本的方向盤中心。 */
+#battle[data-focus='input'] #controls #dodge {
+  left:calc(50% - var(--pad) / 2);
+  bottom:calc(var(--grip-y) + (var(--wheel) - var(--pad)) / 2);
+}
+@media(min-aspect-ratio:1/1) {
+  #battle[data-focus='input'] #controls #dodge {
+    left:calc(var(--edge) + (var(--wheel) - var(--pad)) / 2);
+  }
+}
+#battle #helm[data-note]:not([data-note=""])::after{
+  content:attr(data-note);position:absolute;left:50%;bottom:86%;transform:translateX(-50%);
+  background:#311929ed;color:#ffcd8a;border-bottom:2px solid #ff7543;padding:2px 8px;
+  font:bold clamp(12px,1.7vmin,17px) sans-serif;white-space:nowrap;pointer-events:none
+}
+#battle #helm[data-note="重撞！"]::after{background:#063454;color:#fff077;border-color:#42eeff}
+
 /* 首航。主角選擇沿用獨立樣板，白鋼以遊戲內的格納庫鏡頭展示。 */
 body[data-boarding] :is(#intro,#arena,#tools,#shade){visibility:hidden}
 body[data-boarding]:has(#fail[hidden])::before,#arrival[aria-busy]::before{content:"SPINNER";position:absolute;inset:0;display:grid;place-items:center;font:italic 1000 9vmin/1 Arial,sans-serif;background:linear-gradient(#06143255,#021329bf),url('./posters/deck.webp') center/cover;color:#fff;text-shadow:0 .05em #082654}
@@ -4638,6 +4775,15 @@ body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{dis
   @keyframes steel-tip{from{opacity:.05;transform:translateY(12px)}}
 }
 
+/* UI-19 使用既有人物錨點，圖片載入失敗時原稿仍在。 */
+.crewMotion{display:block;width:100%;height:auto;pointer-events:none}
+#bridge .skipper.acting{background-image:none}
+#captain.acting img,.coverPair.acting .human{display:none}
+.pilotRig{aspect-ratio:2/3}
+.pilotRig :is(div,canvas){position:absolute;inset:0;width:100%;height:100%}
+#titleArt .coverPair .crewMotion{position:absolute;left:42%;top:1%;width:54%}
+#titleArt[data-pilot=girl] .coverPair .crewMotion{left:41.5%;top:6%;width:55%}
+
 /* 片頭、標題與播放器共用安全邊界。影片保留原始幅面。 */
 #cinema,#resonance{margin:auto;padding:0;border:0;overflow:hidden;background:#000;color:white}
 #cinema::backdrop,#resonance::backdrop{background:#030919f5}
@@ -4731,6 +4877,29 @@ body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{dis
   top:54%; left:48%; transform:translate(-50%,-50%); z-index:-1;
 }
 
+#partners .duet{position:relative;aspect-ratio:1000/670;mask-image:linear-gradient(black 76.72%,transparent 98.95%)}
+#partners .duet .beast{position:absolute;transform-origin:34% 78%;pointer-events:none}
+#partners .duet img{position:relative}
+@media (orientation:portrait){
+  body[data-state=live]:not([data-encounter],[data-transform],[data-launch]) #battle:has(#islandThreat:not(:empty)) #message {
+    top:calc(max(15.7dvh,112px + env(safe-area-inset-top)) + clamp(29px,7.8vw,41px));
+    font-size:clamp(14px,4.1vw,18px)
+  }
+  #battle #islandThreat {top:max(15.7dvh,calc(112px + env(safe-area-inset-top)));padding:.22em 1.7em;font-size:clamp(12px,3.35vw,17px)}
+}
+@media (orientation:landscape){
+  #battle #islandThreat {top:27%;left:14%;font-size:clamp(11px,1.85vw,17px);padding:.25em 1.08em}
+}
+
+@media (orientation:landscape) and (max-height:350px){
+  #battle #islandThreat {top:36%;left:16.5%;padding:.16em .69em}
+}
+/* 遮幕期間暫收場內血條。邊緣威脅和操作鍵保持可見。 */
+@media (prefers-reduced-motion:no-preference){
+  #battle[data-summon] #sentries i:not(.edge){visibility:hidden}
+}
+#partners[data-mode=evolve] canvas {z-index:-2}
+
 /* 甲板的遠景、船長胸像和對話各自取景。 */
 #bridge{position:absolute;inset:0;isolation:isolate;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#071930}
 #bridge .porthole{position:absolute;inset:0;z-index:-2;background:linear-gradient(103deg,#0e3f6900 28%,#06182bc4 58%,#041123 88%),url('./posters/deck.webp') 25% center/cover}
@@ -4773,7 +4942,6 @@ body:not([data-rack=solo]) #pilotBadge,#arrival [hidden],#pilotBadge[hidden]{dis
 #crewIcon{position:absolute;height:clamp(85px,25vw,120px);width:30%;object-fit:contain;top:0;right:6%;z-index:-1;mask-image:linear-gradient(#000 66%,transparent 96%)}
 #resonance[data-story] #endLink{font-size:16px;min-height:44px;top:auto;bottom:4%;background:#ffdc43;color:#0c2040}
 #resonance[data-story] #linkTitle{max-width:65%;font-size:clamp(12px,2.6vmin,24px);white-space:normal;left:4%;bottom:6%}
-#helm[data-mode=ready] b,#helm[data-mode=locked] b{font-size:clamp(10px,calc(.123 * var(--pad)),17px);white-space:pre-line;line-height:1.03}
 #battle #evolve.mega span{text-transform:none;font-style:italic}
 body[data-lesson] :is(#scores,#cue,#message,#tools,#launchBadge),body[data-transform] #drill{display:none!important}
 body[data-lesson] #battle :is(.move,#evolve,#helm):not(.lessonKey):not(.lessonFree){opacity:.24;pointer-events:none;filter:grayscale(.7)}
@@ -4948,7 +5116,11 @@ body[data-lesson=slam] #battle #battery i:nth-child(n+6){opacity:.55}
 #pilotPrefs label:not([hidden]){display:block;margin:.7em 0;color:#a9d9ff;font-weight:800}
 #pilotPrefs :is(input:not([type=checkbox]),select){margin-top:.3em;padding:.65em;color:white;font:inherit;font-size:16px;border:1px solid #6386a8;background:#021632;width:100%}
 #pilotPrefs input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
-#boardRows article{display:grid;grid-template-columns:3em 1fr auto auto;gap:.5em;align-items:center;margin:4px 0;padding:.8em .45em;font-size:clamp(12px,3.4vw,16px);background:#163554;border-left:3px solid #417391}
+#boardSort:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#boardSort button{border:1px solid #447797;background:#122e51;color:#cee7ff;min-height:44px;padding:0;font:inherit;font-weight:900}
+#boardSort button[aria-pressed=true]{color:#051d39;background:#ffdc48;border-color:#ffed99}
+#boardRows small{display:block;color:#b9d5ee;font-variant-numeric:tabular-nums}
+#boardRows article{display:grid;grid-template-columns:2.15em minmax(0,1fr) auto;gap:.5em;align-items:center;margin:4px 0;padding:.8em .45em;font-size:clamp(12px,3.4vw,16px);background:#163554;border-left:3px solid #417391}
 #boardRows strong{overflow-wrap:anywhere}
 #boardRows b,#boardRows article:first-child strong{color:#ffdd4b}
 #boardRows .mine{background:#1a5064;border-color:#60ffdf}
@@ -4984,7 +5156,7 @@ body[data-lesson=slam] #battle #battery i:nth-child(n+6){opacity:.55}
 #titleArt {
   position:absolute;inset:0;isolation:isolate;overflow:hidden;pointer-events:none;
   background:
-    linear-gradient(#02091eed,#052148ad 15%,transparent 38%,transparent 55%,#09245c55 65%,#06142e 83%,#030c1e),
+    linear-gradient(#010715 0%,#020d21f7 15%,#041631bd 23%,transparent 41%,transparent 55%,#09245c55 65%,#06142e 83%,#030c1e),
     url('./posters/deck.webp') 46% 30% / auto max(100%,94vw) no-repeat, #0e4279;
 }
 #titleArt::before {
@@ -5037,7 +5209,7 @@ body[data-lesson=slam] #battle #battery i:nth-child(n+6){opacity:.55}
   width:min(100%,550px);max-width:none;gap:var(--gap);margin:0;
 }
 [data-rack=solo] #intro #mission {
-  width:100%;height:var(--main);padding:0;
+  width:86%;align-self:center;height:var(--main);padding:0;
   font:italic 1000 clamp(22px,3.55dvh,34px)/1 sans-serif;letter-spacing:.12em;
   background:linear-gradient(113deg,#fff27c,#ffd932 53%,#ffbd12);
 }
@@ -5056,22 +5228,14 @@ body[data-lesson=slam] #battle #battery i:nth-child(n+6){opacity:.55}
 [data-rack=solo] #intro #modes button {
   flex-direction:column;height:var(--other);font-weight:900;gap:4px;
   font-size:clamp(13px,3.7vw,17px);padding:0;
-  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
-  background:linear-gradient(115deg,#274d73,#132d50 53%,#102542 54%,#0b1a34);
-  box-shadow:inset 0 2px #79b3dc,inset 0 -3px #25446b;
+  clip-path:none;background:none;border:0;box-shadow:none;
+  text-shadow:0 2px 6px #010717;color:#eef7ff;
 }
 [data-rack=solo] #intro #modes svg {width:clamp(20px,3dvh,30px);height:auto}
 #intro #modes #openCodex svg {color:#70f5d1}
 #intro :is(#modes button,#mission,#cores button):focus-visible {outline:3px solid white;outline-offset:-4px}
 @media (hover:hover) {
   #intro :is(#mission,#modes button,#cores button):hover { filter:brightness(1.23) }
-}
-@media (prefers-reduced-motion:no-preference) {
-  .coverPair .human {animation:readyPilot 5s ease-in-out infinite}
-  .coverPair .steel {animation:readySteel 4s ease-in-out infinite}
-  body:has(dialog[open]) .coverPair img {animation-play-state:paused}
-  @keyframes readyPilot {50% {transform:translateY(-.65%)}}
-  @keyframes readySteel {50% {transform:translateY(-1.4%)}}
 }
 @media(max-aspect-ratio:3/5) {
   .coverPair {aspect-ratio:1.22;top:calc(50% - var(--rail) / 2 + 12dvh)}
@@ -5093,7 +5257,7 @@ body[data-lesson=slam] #battle #battery i:nth-child(n+6){opacity:.55}
   #titleArt {
     background:
       linear-gradient(103deg,transparent 28%,#07193430 42%,#06152be8 59%,#030d20 88%),
-      linear-gradient(#06132782,transparent 27%,#07152b00 60%,#061328b5),
+      linear-gradient(#010819ed,#020f23aa 17%,transparent 40%,#07152b00 60%,#061328b5),
       url('./posters/deck.webp') left center/cover no-repeat;
   }
   #titleArt::before {background:radial-gradient(ellipse 30% 54% at 26% 47%,#d3faffaa,transparent)}
@@ -5103,6 +5267,7 @@ body[data-lesson=slam] #battle #battery i:nth-child(n+6){opacity:.55}
   [data-rack=solo] #intro header {position:relative;inset:auto;transform:none;width:var(--railW);margin-bottom:2dvh}
   [data-rack=solo] #intro #watchFilm {width:100%}
   [data-rack=solo] #intro .league,[data-rack=solo] #intro #pre {width:var(--railW)}
+  [data-rack=solo] #intro #mission{width:100%}
   [data-rack=solo] #intro #modes {grid-template-columns:1fr 1fr;gap:var(--gap)}
   [data-rack=solo] #intro #modes button {flex-direction:row;gap:.5em;font-size:clamp(14px,2.55dvh,21px)}
   [data-rack=solo] #intro #modes svg {width:clamp(19px,3.6dvh,26px)}
@@ -5125,7 +5290,7 @@ body[data-lesson=slam] #battle #battery i:nth-child(n+6){opacity:.55}
 #codex h2 {margin:0 0 16px;font:italic 900 22px/1.2 sans-serif;letter-spacing:.09em}
 #intro #codex #cores {display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 #intro #codex #cores button {
-  display:flex;align-items:center;gap:10px;background:linear-gradient(105deg,#254368,#112441);
+  display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,transparent,#18547766,transparent);
   padding:6px 10px;min-height:48px;clip-path:var(--cut);
 }
 #codex #cores svg {width:clamp(36px,6dvh,52px);margin:0;flex:none}
@@ -5141,6 +5306,35 @@ body[data-lesson=slam] #battle #battery i:nth-child(n+6){opacity:.55}
   #intro #codex #cores {grid-template-columns:repeat(2,minmax(0,1fr))}
   #intro #codex #cores button {gap:5px;padding:5px}
   #codex #cores b {font-size:15px}
+}
+
+/* 短螢幕只在大廳顯示錯誤入口。直向放在主選單上緣，避開四個功能鍵。 */
+[data-rack=pair] #intro #crashlog { display:none }
+@media(max-aspect-ratio:1199/1000){
+  [data-rack=solo] #intro #crashlog { bottom:calc(var(--rail) + 10px) !important;left:var(--pad) !important }
+}
+@media(orientation:landscape) and (max-height:460px){
+  #hub[data-page=lobby][open] #hubBody .fine {
+    display:block;position:absolute;bottom:max(2px,env(safe-area-inset-bottom));
+    left:max(2vw,env(safe-area-inset-left));max-width:44vw;
+    font-size:11px;line-height:1.2;margin:0;color:#bcd5e7;overflow-wrap:anywhere
+  }
+}
+/* 不夠寬的橫向仍是單欄，ID 與頁首同列，讓房號輸入留在捲動區。 */
+@media(orientation:landscape) and (max-width:539px) and (max-height:460px){
+  #hub[data-page=lobby][open] #hubBody .fine {
+    inset:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) auto auto;
+    max-width:36vw;text-align:right;z-index:5;background:#061328cf;padding:5px 7px;border-radius:6px;color:#e5f5ff
+  }
+}
+#tools #watchOp{display:none}
+body[data-state=ready][data-rack=solo]:not(:has(dialog[open])) #tools #watchOp{
+  display:flex;align-items:center;justify-content:center;gap:1px;color:#ffdf78;
+  font:italic 900 12px/1 sans-serif;padding:0;border-color:#fed675a6
+}
+#tools #watchOp svg{width:9px;height:12px}
+@media(min-width:621px) and (max-aspect-ratio:1/1){
+  [data-state=ready][data-rack=solo] #tools {flex-direction:column}
 }
 
 #launchPad {
@@ -5259,3 +5453,564 @@ body[data-equip] :is(#tools,#battle,#scores) {visibility:hidden}
 #partsBook .partModes {display:flex;gap:6px;margin-top:8px}
 #partsBook .partModes button {flex:1;border:0;background:#16314d;color:#ccdcfa;font-weight:900;min-height:40px;clip-path:var(--cut)}
 #partsBook .partModes [aria-pressed="true"] {background:#ffdb54;color:#061a32}
+
+#launchBadge[data-drive]::after {
+  display:block;
+  content:'動力  ' attr(data-drive);
+  margin:.3em auto 0;
+  padding:.12em .8em;
+  width:max-content;
+  color:#93f6ff;
+  background:#03182dec;
+  border-inline:3px solid currentColor;
+  transform:skew(-9deg);
+  font:bold max(13px,.46em)/1.2 sans-serif;
+  text-shadow:none;
+}
+#launchBadge[data-drive="80"]::after {color:#ffdf56}
+
+/* 只在擊破時建立物件。光束從地面長出，稀有件延伸至場地上方。 */
+.relicFall{position:fixed;z-index:9;pointer-events:none;width:0;height:0;--size:clamp(54px,10vmin,80px);--beam:30dvh}
+.relicFall[data-grade="3"]{--size:clamp(74px,14vmin,105px);--beam:53dvh}
+.relicFall[data-grade="1"],.relicFall[data-grade="2"]{--beam:41dvh}
+.relicFall[data-grade="2"] .orbit{width:calc(var(--size)*.72);bottom:calc(var(--size)*-.35)}
+.relicFall[data-grade="2"] .pillar{width:calc(var(--size)*.8);bottom:calc(var(--size)*-.32)}
+.relicFall[data-grade="2"] b{top:calc(var(--size)*.4)}
+.relicFall[data-grade="-1"]{--size:44px;--beam:15dvh}
+.relicFall span,.relicFall i,.relicFall b{position:absolute;display:block;translate:-50% 0;transform-origin:center bottom}
+.relicFall span{width:var(--size);height:var(--size);top:calc(var(--size)*-.5);filter:drop-shadow(0 4px 2px #001023) drop-shadow(0 0 7px var(--ray))}
+.relicFall svg{width:100%;height:100%;display:block}
+.relicFall i{bottom:calc(var(--size)*-.44);width:calc(var(--size)*1.26)}
+.relicFall .pillar{height:var(--beam);background:linear-gradient(90deg,transparent 8%,var(--ray) 39%,#fff 48% 52%,var(--ray) 61%,transparent 92%);mask-image:linear-gradient(transparent,#000b 63%,black);clip-path:polygon(0 0,23% 0,31% 69%,33% 0,66% 0,70% 80%,76% 0,100% 0,84% 100%,16% 100%)}
+.relicFall .orbit{height:calc(var(--size)*.33);border-radius:50%;border:2px solid white;box-shadow:0 0 13px var(--ray),inset 0 0 10px var(--ray);background:var(--ray)}
+.relicFall b{top:calc(var(--size)*.48);background:linear-gradient(100deg,transparent,#031228fa 12% 88%,transparent);color:var(--ray);white-space:nowrap;padding:5px 11px;font:italic 900 clamp(13px,2vmin,16px)/1.15 sans-serif;text-shadow:0 1px 2px black}
+.prizeChip strong svg.relic{width:1.45em;height:1.45em;vertical-align:middle;margin-right:4px}
+
+/* 格納庫只顯示五部原機，庫存數只計真正入庫的四系掉落。 */
+#bayTitle small {font-size:13px;color:#85ebff;white-space:nowrap}
+#hangarMenu #bayList {grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+#hangarMenu #bayList>button {font-size:clamp(12px,3.3vw,16px);min-width:0;padding:6px 0;white-space:nowrap}
+#hangarMenu #bayList>button small {font-size:12px}
+#hangarMenu #customTop svg {fill:#73eaff}
+#hangarMenu .bay-choices {grid-template-columns:1fr 1fr}
+#hangarMenu .bay-choices #details {grid-column:auto;color:#ccdcf6;background:#152e50}
+#hangarMenu .bay-choices #stockRoom {background:linear-gradient(110deg,#ffef90,#ffc41b);color:#071b3a}
+#hangarMenu .bay-choices #stockRoom svg {fill:currentColor}
+#hangarMenu .bay-choices>button {padding-inline:6px;gap:5px;font-size:clamp(14px,3.45vw,18px)}
+#partsLab {
+  --mint:#7eeaff;--gold:#ffdc54;--line:#335575;
+  margin:auto;box-sizing:border-box;width:min(96vw,488px);max-width:96vw;max-height:96dvh;
+  overflow:auto;padding:12px 14px;color:#eff9ff;font-size:15px;line-height:1.35;
+  background:linear-gradient(143deg,#0d2c4e,#07162d 50%,#071124);
+  border:1px solid #3b6b8f;border-top:3px solid var(--mint);border-radius:5px;
+  box-shadow:0 16px 70px #000b;overscroll-behavior:contain;touch-action:pan-y;text-align:left
+}
+#partsLab::backdrop {background:#010817e8}
+#partsLab * {box-sizing:border-box}
+#partsLab button {display:flex;align-items:center;justify-content:center;font:inherit;font-weight:800;min-width:0;letter-spacing:0;line-height:1.22;min-height:42px;padding:5px;
+  color:#c0d6e9;background:none;border:0;border-radius:0;cursor:pointer;touch-action:manipulation;box-shadow:none;text-shadow:none}
+#partsLab button:is([aria-pressed=true],:active){color:#ffe181}
+#partsLab button:focus-visible{outline:2px solid white;outline-offset:-2px}
+#partsLab button:disabled {opacity:.55;cursor:default}
+#partsLab small {font-size:13px;font-weight:650;letter-spacing:0;line-height:1.3;color:#a4bdd6}
+#partsLab :is(.rackHead,.rackFoot,.rackLine,#rackDetail>div) {display:flex;justify-content:space-between;align-items:center;gap:6px}
+#partsLab .rackHead {justify-content:start;padding-bottom:8px}
+#partsLab #rigBack {font: bold 29px/1 sans-serif;width:40px;padding:0 0 4px}
+#partsLab #rigTitle {font-size:21px;font-weight:950}
+#partsLab #rackMode {margin-left:auto;color:var(--mint);padding-inline:12px}
+#partsLab .benchCam {height:clamp(150px,23dvh,244px);position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 50% 64% at 50% 96%,#126d94bb,transparent),linear-gradient(#071a34cc,#091427a6),url('./posters/deck.webp') center 56%/cover;
+  border:0;mask-image:linear-gradient(transparent,#000 18% 80%,transparent)}
+#partsLab .benchCam:before {content:"";position:absolute;inset:70% 18% 0;border-radius:50%;box-shadow:0 0 8px #64d7ff,0 0 25px #266ca5 inset;border:1px solid #7fe3ffa6}
+#partsLab #rigModel {position:absolute;inset:0;margin:auto;width:auto;height:115%;max-width:100%;pointer-events:none}
+#partsLab .benchCam :is(b,button,small) {position:absolute;z-index:1}
+#partsLab #rackName {top:16%;left:6px;color:var(--gold);font-style:italic}
+#partsLab #rackRank {top:11%;right:3px;font-size:13px;min-height:40px;background:none;text-shadow:0 1px 4px #00102d}
+#partsLab #rackHint {bottom:7px;left:5px;text-shadow:0 1px 2px #000}
+#partsLab #rackSlots,#partsLab #rackGrid,#partsLab .tuneRow {display:grid;gap:5px}
+#partsLab #rackSlots {grid-template-columns:repeat(4,1fr);margin:6px 0 9px}
+#partsLab #rackSlots button {gap:4px}
+#partsLab #rackSlots button small {display:block;color:var(--tone)}
+#partsLab #rackSlots svg {fill:currentColor;width:clamp(17px,6vw,30px)}
+#partsLab .rackLine span {color:var(--mint);font-size:13px;font-weight:700}
+#partsLab #rackGrid {grid-template-columns:repeat(5,1fr);margin-top:6px}
+#partsLab #rackGrid button {position:relative;flex-direction:column;gap:1px;font-size:14px;padding-block:4px}
+#partsLab #rackGrid svg {width:32px;height:32px;fill:var(--tone);filter:drop-shadow(0 1px 4px #030817)}
+#partsLab #rackGrid small {font-size:12px}
+#partsLab #rackGrid b {font-size:12px;color:var(--tone)}
+#partsLab #rackDetail {margin:12px 0;padding:3px 0}
+#partsLab #rackDetail strong {font-size:19px}
+#partsLab #rackDetail b {color:var(--gold);font-size:13px}
+#partsLab #rackDetail p {font-size:14px;line-height:1.35;color:#d5e8fc;margin:2px 0}
+#partsLab .rackPips {display:flex;gap:3px;transform:skew(-12deg);margin:5px 2px}
+#partsLab .rackPips i {height:5px;flex:1;background:#2b3c54}
+#partsLab .rackPips i.lit {background:var(--mint)}
+#partsLab .tuneRow {grid-template-columns:1fr 1.5fr;margin-bottom:5px}
+#partsLab .tuneRow+.tuneRow {grid-template-columns:1fr 1fr}
+#partsLab [data-act=level] {color:#94ecff;justify-content:end}
+#partsLab .rackFoot {margin-top:8px;padding-top:8px;border:0}
+#partsLab #rackMsg {font-size:13px;color:#b3cde9}
+#partsLab #rigSave {min-height:46px;flex:none;min-width:45%;font-size:17px;color:#112442;background:linear-gradient(112deg,#ffea74,#ffb918);clip-path:var(--cut);border:none}
+#partsLab[data-joining] .rackMain,#partsLab[data-joining] .rackFoot {pointer-events:none}
+#partsLab.latched .benchCam:after {content:"";position:absolute;inset:0;background:radial-gradient(ellipse 48% 35%,#fff,#83edff7a,transparent);animation:clutch .33s ease-out forwards}
+@keyframes clutch {to{opacity:0}}
+@media(min-width:740px){
+  #partsLab {width:min(94vw,1024px);padding:16px}
+  #partsLab .rackMain {display:grid;grid-template-columns:1fr 1.05fr;gap:5%}
+  #partsLab .rackStage {display:flex;flex-direction:column}
+  #partsLab .benchCam {flex:1;min-height:220px}
+  #partsLab #rackSlots {margin-bottom:0}
+  #partsLab #rigModel {height:min(110%,43vw);width:auto}
+}
+@media(max-height:740px),(max-width:365px){
+  #partsLab {padding:6px 8px;font-size:14px}
+  #partsLab .benchCam {height:132px}
+  #partsLab #rackSlots svg {width:16px}
+  #partsLab #rackGrid svg {height:24px}
+  #partsLab #rackSlots {margin-block:4px}
+  #partsLab #rackDetail {margin-block:4px}
+}
+@media(prefers-reduced-motion:reduce){#partsLab.latched .benchCam:after{display:none}}
+#partsLab #rackSlots em {display:block;font-size:12px;font-style:normal;color:#dceeff}
+#partsLab .rackFoot {position:sticky;bottom:-8px;z-index:2;background:linear-gradient(transparent,#051027 21%)}
+#partsLab .rackHead {position:sticky;top:-6px;z-index:2;background:linear-gradient(#030c21 72%,transparent)}
+@media(max-height:470px) and (orientation:landscape) {
+  #partsLab {width:97vw;max-height:99dvh;padding:4px 7px}
+  #partsLab .rackMain {display:grid;grid-template-columns:minmax(0,1fr) minmax(288px,1.2fr);gap:9px}
+  #partsLab .rackStage {position:sticky;top:44px;align-self:start}
+  #partsLab .benchCam {height:max(98px,calc(100dvh - 197px));min-height:0;flex:none}
+  #partsLab #rackSlots button {font-size:13px;padding-inline:1px}
+  #partsLab .rackHead {padding-bottom:3px;top:-4px}
+  #partsLab .rackFoot {bottom:-4px;margin:0;padding:3px 0}
+  #partsLab #rigSave {min-height:39px}
+}
+#partsLab [data-path] {flex-direction:column;gap:2px;min-height:55px}
+#partsLab [data-path] small {font-size:12px;font-weight:500}
+#partsLab [data-path]:disabled {opacity:.82}
+#partsLab .tuneRow>small {align-self:center}
+#partsLab #rackMsg {max-width:50%}
+
+/* 警示文字不和擊破連鎖或招式名稱共用壽命。 */
+#islandThreat{position:absolute;top:24%;left:50%;transform:translateX(-50%);pointer-events:none;
+  font-size:clamp(13px,3.6vw,19px);font-weight:900;white-space:nowrap;letter-spacing:.05em;
+  background:linear-gradient(90deg,transparent,#06152df5 16% 84%,transparent);
+  color:#ffdb6b;padding:.35em 2em;text-shadow:0 2px 2px #07101f}
+#islandThreat:empty,body:not([data-state=live]) #islandThreat,body:is([data-encounter],[data-transform],[data-launch]) #islandThreat{display:none}
+#islandThreat[data-mode=hit],#islandThreat[data-mode=live]{color:white;background:linear-gradient(90deg,transparent,#b62317ee 20% 80%,transparent)}
+#islandThreat[data-mode=counter]{color:#74fff4}
+#partsLab [data-act=talents]{width:100%;color:var(--gold);justify-content:start;background:none;padding-left:0}
+#partsLab summary{padding:9px 0;font-size:13px;cursor:pointer}
+#partsLab #talentMap{position:fixed;inset:0;margin:auto;color:#def7ff;background:linear-gradient(148deg,#122f4d,#040d1e);border:none;width:min(96vw,500px);max-width:96vw;max-height:96dvh;padding:10px 8px;overscroll-behavior:contain;touch-action:pan-y;overflow:auto}
+#talentMap::backdrop{background:#020917e8}
+#talentMap .nodeHead{display:flex;align-items:center;gap:8px;font-weight:bold;font-size:16px}
+#talentMap .nodeHead small{display:block}
+#talentMap .nodeHead strong{margin-left:auto;color:var(--gold);white-space:nowrap;font-size:14px}
+#partsLab #talentMap [data-back]{width:40px;font-size:26px;line-height:1}
+#talentMap section{position:relative;margin:4px auto;width:min(100%,53dvh);min-width:min(100%,276px);aspect-ratio:1;background:radial-gradient(circle,#19627677,transparent 69%)}
+#talentMap section>svg{width:100%;height:100%;stroke:#3b6587;stroke-width:.85}
+#talentMap .lit{stroke:var(--gold);fill:#f9b52c}
+#partsLab #talentMap [data-node]{position:absolute;transform:translate(-50%,-50%);flex-direction:column;width:17%;height:17%;font-size:13px;min-height:40px;gap:1px;padding:1px;border-radius:50%;border-width:2px}
+#partsLab #talentMap [data-focus=true]{outline:2px solid white;outline-offset:2px}
+#talentMap button svg{width:44%;height:44%;fill:currentColor}
+#talentMap aside{font-size:14px;padding:4px 8px}
+#talentMap aside :is(h3,p){margin:4px 0}
+#talentMap aside h3{color:var(--gold)}
+#talentMap aside output{display:block;color:#ffc078;min-height:20px}
+#partsLab #talentMap aside button{display:inline-flex;width:38%;margin:3px 0 5px}
+#partsLab #talentMap [data-apply]{width:60%;background:#ffda51;color:#16213b;margin-right:2%}
+@media(min-width:650px) and (orientation:landscape){
+  #partsLab #talentMap{width:min(96vw,1020px)}
+  #talentMap main{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:4%}
+  #talentMap section{width:min(100%,74dvh)}
+}
+
+#hangarMenu #assemble {display:none!important}
+#partsLab #gemCase {
+  margin:auto;width:min(96vw,466px);max-width:96vw;max-height:95dvh;overflow:auto;padding:12px;
+  color:#f4faff;font:inherit;text-align:left;overscroll-behavior:contain;touch-action:pan-y;
+  background:linear-gradient(145deg,#153b61,#081933 48%,#091328);
+  border:1px solid #4c7196;border-top:3px solid var(--mint);border-radius:6px;box-shadow:0 14px 72px #000c
+}
+#gemCase::backdrop {background:#010817ed}
+#gemCase .gemHead,#gemCase .gemCurrent {display:flex;gap:12px;align-items:center}
+#gemCase h2 {margin:0;font-weight:950;font-size:clamp(16px,4.6vw,21px)}
+#partsLab #gemCase .gemHead button {font:bold 28px/1 sans-serif;width:42px}
+#gemCase .gemCurrent {margin:10px 0 8px;background:#040f23;border-left:3px solid var(--gold);
+  color:var(--gold);min-height:46px;padding:4px 7px;justify-content:space-between}
+#gemCase .gemCurrent button {padding-inline:12px}
+#gemCase :is(.gemList,.gemRanks,.gemOps) {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#partsLab #gemCase :is(.gemList,.gemRanks) button {flex-direction:column;gap:2px;padding:6px 0}
+#gemCase .gemList span {font-size:20px;line-height:1.1;color:var(--gem);text-shadow:0 0 10px color-mix(in srgb,var(--gem) 40%,transparent)}
+#partsLab #gemCase .off {filter:saturate(.26);opacity:.6}
+#partsLab #gemCase .gemList small {font-size:clamp(11px,3vw,13px)}
+#gemCase .gemRanks {grid-template-columns:repeat(3,1fr);margin:9px 0}
+#gemCase .gemRanks small {color:var(--mint)}
+#gemCase .gemDesc {background:#071328;border:1px solid #2b4366;padding:9px}
+#gemCase .gemDesc p {margin:6px 0;font-size:14px}
+#gemCase output {display:block;color:var(--gold);font-size:14px;margin:9px 0}
+#gemCase .gemOps {grid-auto-flow:column;grid-auto-columns:1fr;margin-bottom:8px}
+#partsLab #gemCase .gemOps button {font-size:clamp(12px,3.3vw,15px);min-height:46px;padding:4px 1px}
+#partsLab #gemCase [data-op=set] {background:linear-gradient(110deg,#ffef90,#ffc41b);color:#071b3a}
+#partsLab #gemCase [data-op=loan] {color:var(--mint);border-color:#47bdd7}
+#partsLab :is(#rackMode,#rigSave) svg.relic{width:26px;height:26px;margin-right:5px}
+#partsLab #gemCase{width:min(96vw,514px);padding:clamp(8px,2.1vw,16px);background:radial-gradient(ellipse at 80% -25%,#195977,transparent 52%),linear-gradient(145deg,#112945,#08162c 62%,#0c203b)}
+#gemCase .gemSockets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+#partsLab #gemCase .gemSockets button{font-size:clamp(12px,3.6vw,16px);gap:3px;padding:6px 0;min-height:56px}
+#gemCase .gemSockets svg{width:32%;height:40px}
+#gemCase .gemSockets small{display:block;font-size:11px;color:#bfd7e9}
+#gemCase .gemCurrent{min-height:32px;font-size:14px;margin:5px 0 10px}
+#gemCase .gemPrompt{display:flex;justify-content:space-between;align-items:center;font-weight:900;margin-bottom:6px}
+#gemCase .gemPrompt small{color:#91d5ef;font-weight:500}
+#gemCase .gemList svg{width:clamp(34px,11vw,54px);height:clamp(34px,11vw,54px)}
+#partsLab #gemCase .gemList .off:not([aria-pressed=true]){opacity:.65;filter:saturate(.42);border-color:#3a5069}
+#gemCase .gemOps{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row}
+#partsLab #gemCase .gemOps :is([data-op=dust],[data-op=merge]){min-height:36px;color:#bad0e9;background:#0a182c}
+#gemCase .gemOps [data-op=set]:not(:has(+ [data-op=loan])){grid-column:span 2}
+#gemCase .gemDesc small,#gemCase>small{font-size:12px;color:#aac1db}
+#gemCase .gemDesc strong{font-size:16px}
+#gemCase .gemRanks button{font-size:14px}
+@media(max-height:500px) and (min-width:540px){
+  #partsLab #gemCase{width:min(96vw,930px);display:grid;grid-template-columns:1.05fr 1fr;column-gap:15px;align-content:start;padding:10px}
+  #gemCase :is(.gemHead,.gemSockets,.gemCurrent,.gemPrompt,.gemList){grid-column:1}
+  #gemCase .gemRanks{grid-area:1/2;margin:0}
+  #gemCase .gemDesc{grid-area:2/2/4}
+  #gemCase output{grid-area:4/2;margin:4px 0}
+  #gemCase .gemOps{grid-area:5/2;align-self:start}
+  #gemCase>small{grid-column:span 2}
+  #gemCase .gemList svg{width:34px;height:34px}
+  #partsLab #gemCase .gemList button{font-size:14px;padding:3px 0}
+}
+#hangarMenu #gemVault{color:#c2fffd;background:linear-gradient(112deg,#105462,#163750);border-bottom:2px solid #57e1da}
+#hangarMenu #gemVault svg{width:26px;height:26px}
+#gemCase [data-op=switch]{color:#7eeaff;width:100%;grid-column:span 2}
+@media(min-width:540px) and (max-height:500px){
+  #gemCase .gemSockets{margin-top:4px}
+  #partsLab #gemCase .gemSockets button{min-height:42px;padding:1px}
+  #gemCase .gemCurrent{margin:3px 0;padding:0 6px}
+  #gemCase .gemPrompt{margin:0}
+  #gemCase .gemList{align-self:start}
+  #partsLab #gemCase .gemList button{font-size:13px;gap:1px}
+  #gemCase .gemList svg{width:30px;height:30px}
+  #gemCase .gemDesc p{font-size:13px;margin:3px 0}
+  #gemCase [data-op=switch]{grid-area:6/2}
+}
+
+/* 原畫圖集，顏色與形狀取自圖稿，按鈕和提示文字保留原生語意。 */
+#intro #modes button::before,#tools :is(#music,#audio,#pause,#watchOp)::before,
+#profile :is(#smaller,#bigger,#centerTop,#spinTop,#fullView)::before,
+#hangarMenu #workshop::before,#partsLab :is(#rigBack,[data-op=close],[data-back])::before {
+  content:"";display:inline-block;flex:none;width:var(--icon,27px);height:var(--icon,27px);
+  background-image:var(--sheet,url(./art/ux-kit.webp));background-position:var(--tile);background-size:400% 400%;background-repeat:no-repeat
+}
+#intro #modes button>svg,#tools :is(#music,#audio,#pause)>svg,#hangarMenu #workshop>svg,
+#profile :is(#centerTop,#spinTop,#fullView)>svg {display:none}
+#intro #modes button {--icon:clamp(23px,3.85dvh,36px)}
+#practice {--tile:0 0} #pvp {--tile:33.333% 0} #garage {--tile:66.667% 0} #openCodex {--tile:100% 0}
+#music {--tile:33.333% 100%}#audio {--tile:66.667% 100%}
+#tools :is(#music,#audio)[aria-pressed=false]::before {filter:grayscale(1);opacity:.43}
+#tools :is(#music,#audio)[aria-pressed=false]::after {content:"";position:absolute;height:3px;width:60%;background:#ff846f;transform:rotate(-45deg)}
+#tools :is(#music,#audio){position:relative}
+#watchOp {--tile:100% 33.333%;--icon:21px;flex-direction:column}
+#tools #watchOp span{font:900 10px/1.05 sans-serif}
+#pause,#profile :is(#smaller,#bigger,#centerTop,#spinTop,#fullView){--sheet:url(./art/ux-tools.webp)}
+#spinTop[aria-pressed=true],#pause{--tile:33.333% 0}#spinTop[aria-pressed=false]{--tile:66.667% 0}
+#profile :is(#smaller,#bigger),#partsLab :is(#rigBack,[data-op=close],[data-back]){font-size:0!important}
+#smaller{--tile:33.333% 33.333%}#bigger{--tile:0 33.333%}#centerTop{--tile:100% 0}
+#fullView{--tile:66.667% 33.333%}#fullView[aria-pressed=true]{--tile:100% 33.333%}
+#workshop{--tile:66.667% 33.333%;--icon:24px}
+#partsLab :is(#rigBack,[data-op=close],[data-back]){--tile:100% 100%;--icon:24px}
+@media(max-height:540px) and (orientation:landscape){
+  #intro #modes button{--icon:clamp(18px,5dvh,25px)}
+}
+#partsLab [data-notice],#hangarMenu [data-notice],#partsLab [data-new]{position:relative}
+#partsLab [data-notice]::after,#hangarMenu [data-notice]::after,#partsLab [data-new]::after{
+  content:"";position:absolute;z-index:2;top:2px;right:3px;width:10px;height:10px;border-radius:50%;
+  background:#ff4452;border:1px solid #ffe1bb;box-shadow:0 1px 4px #190400;pointer-events:none
+}
+#partsLab [data-new]::after{content:"NEW";width:auto;height:auto;color:white;font:900 10px/1.3 sans-serif;padding:0 3px;border:0;border-radius:4px}
+#partsLab #rackSlots button{gap:1px;flex-direction:column;padding:4px 0;font-size:14px}
+#partsLab #rackSlots button>svg{width:33px;height:30px}
+#partsLab #rackSlots span small{display:none}
+#partsLab #rackSlots em{font-size:11px;margin-top:2px}
+
+#partsLab #rackSlots button>svg[data-piece-art="2"],#gemCase [data-socket]>svg[data-piece-art="2"]{transform:scale(1.32)}
+#partsLab .jewelSeat{display:block;position:relative;width:61px;height:61px;flex:none}
+#partsLab .jewelSeat>.relic {position:absolute;width:100%;height:100%;inset:0;margin:0}
+#partsLab .jewelSeat>[data-gem]{inset:21%;width:58%;height:58%}
+#partsLab #rigSave .jewelSeat{width:36px;height:36px;margin-right:4px}
+#partsLab #rigSave{font-size:15px}
+#partsLab #gemCase .gemCurrent{display:flex;gap:10px;justify-content:flex-start;border:1px solid #447591;
+  border-radius:9px;padding:6px 12px;background:radial-gradient(ellipse at 9% 65%,#156070,transparent 55%),#0b213b}
+#gemCase .gemCurrent b{display:block;font-size:18px;line-height:1.4;color:#fbecb6}
+#partsLab #gemCase .gemCurrent button{margin-left:auto;min-width:60px;color:#bee7fe}
+#partsLab #gemCase .gemPrompt button{font-size:13px;padding:6px 12px;min-height:34px;color:var(--mint)}
+#partsLab #gemCase .gemSockets{margin-bottom:8px}
+#partsLab #gemCase .gemSockets button{gap:2px;font-size:14px}
+#partsLab #gemCase .gemSockets button>svg{width:34%;height:40px}
+#partsLab #gemCase .gemList button.off{opacity:.75}
+#partsLab #gemCase .gemDesc{border-radius:8px;background:#0c243a}
+#partsLab #gemCase .gemDesc strong{font-size:15px}
+#partsLab #gemCase .gemList button>svg{height:clamp(33px,5.8dvh,51px)}
+#partsLab #gemCase .gemList button{padding:4px 0;font-size:14px}
+#partsLab #gemCase [data-op=set]{font-size:17px}
+#partsLab #gemCase [data-op=take]{font-size:15px}
+#partsLab #gemCase .gemOps button{border-radius:7px}
+#partsLab #gemCase .gemRanks{margin:7px 0}
+#partsLab #gemCase output{margin:7px 0}
+#partsLab #gemCase .gemHead small{font-size:12px}
+#partsLab #gemCase .gemHead h2{font-size:18px}
+#partsLab #gemCase>small{line-height:1.4}
+#partsLab #talentMap {border-radius:13px;border-top:3px solid #6ae7ef}
+#partsLab #talentMap section{background:radial-gradient(ellipse,#1d5e74,#112c47 53%,transparent 69%)}
+#partsLab #talentMap section>svg{stroke:#34516e;stroke-width:.85}
+#talentMap section .lit{stroke-width:1.6;stroke:#ffd951;fill:#113552}
+#talentMap section .next{stroke:#5aceeb;stroke-dasharray:1.2 1.2}
+#talentMap .talentHub{position:absolute;inset:44%;display:flex;align-items:center;justify-content:center}
+#talentMap .talentHub>svg{width:100%;height:100%}
+#partsLab #talentMap [data-node]{border-radius:50%;font-size:clamp(11px,3vw,14px);padding:1px 0 5px;gap:0}
+#partsLab #talentMap [data-node]>svg{width:57%;height:57%}
+#partsLab #talentMap [data-node][aria-pressed=true]{background:linear-gradient(#73551b,#33220e);border-color:#ffdc63;color:#fff4c5}
+#partsLab #talentMap [data-node][data-open=false]:not([data-focus=true]){filter:saturate(.5);opacity:.72}
+#partsLab #talentMap .learned{margin-top:6px;padding:7px 9px;color:#d4f9ff;background:#113753;border-radius:6px;font-size:14px;font-weight:800}
+#partsLab #talentMap .learned span{color:#71f3d6;margin-right:7px}
+#partsLab #talentMap aside output:empty{display:none}
+@media(max-width:360px){
+  #partsLab #gemCase .gemSockets button{font-size:12px}
+  #partsLab #gemCase .gemSockets small{font-size:10px}
+  #partsLab #gemCase .gemList button{font-size:13px}
+  #partsLab #rackSlots button{font-size:13px}
+}
+@media(max-height:500px) and (min-width:680px){
+  #partsLab #gemCase .gemCurrent{padding:1px 10px;margin:0 0 4px}
+  #partsLab #gemCase .jewelSeat{height:48px;width:48px}
+  #partsLab #gemCase .gemList button>svg{height:32px}
+}
+#battle #evolve.mega svg>g:first-child{display:none}
+#battle #evolve:not([data-call]) svg>g>svg{width:40px;height:40px;margin:0}
+/* 只在結算畫面開放查看，保留戰鬥中的純展示。 */
+body[data-state=over] #modal .prizeChip button[data-inspect]{
+  border:1px solid #4e8eb3;background:#0a233b;border-radius:6px;min-height:32px;height:auto;
+  padding:2px 5px;margin-top:4px;width:max-content;white-space:nowrap;font-weight:800;
+}
+.prizeChip [data-inspect] svg.relic{width:1.5em;height:1.5em;vertical-align:middle;margin-right:4px}
+.prizeChip svg.relic>svg,.relicFall svg.relic>svg{width:144px;height:144px;filter:none}
+
+/* UX-03。背景延伸到視窗，文字和導覽不放在另一層卡片內。 */
+#partsLab,#partsLab #gemCase,#partsLab #talentMap{
+  background:none;border:0;border-radius:0;box-shadow:none;
+  padding-inline:clamp(12px,4vw,24px);color:#f2f8ff;
+}
+:is(#partsLab,#gemCase,#talentMap)::backdrop{
+  background:linear-gradient(#040d2066 40%,#030e21c4 77%,#04132ac7),url('./art/ux-isles.webp') center/100% 100% no-repeat,#030c1f
+}
+#partsLab{width:min(100vw,520px);max-width:100vw}
+#partsLab #gemCase{max-width:100vw;width:min(100vw,500px)}
+#partsLab #talentMap{max-width:100vw;width:min(100vw,520px)}
+#partsLab button:active,#hangarMenu .bay-choices button:active{filter:brightness(1.4)}
+#partsLab :is(.rackHead,.rackFoot){background:none;position:static}
+#partsLab .rackFoot{margin-top:10px}
+#partsLab :is(.rackHead,.nodeHead,.gemHead){margin-bottom:8px}
+#partsLab #rigTitle,#partsLab #gemCase .gemHead h2,#talentMap .nodeHead>div{font-size:21px;font-weight:900;font-style:italic}
+#partsLab :is(.nodeHead,.gemHead) small{font-size:12px;letter-spacing:.1em;font-style:normal}
+#partsLab :is(.nodeHead,.gemHead,.rackHead) button{background:none;border:0;min-height:44px}
+#partsLab #rackMode{padding-right:0}
+#partsLab .benchCam:before{display:none}
+#partsLab #rackSlots,#partsLab #gemCase .gemSockets{gap:0;margin:2px 0 12px}
+#partsLab #rackSlots button,#partsLab #gemCase [data-socket],#partsLab #gemCase [data-grade]{
+  background:none;box-shadow:none;border:0;color:#b3c7db;border-radius:0;position:relative
+}
+#partsLab :is(#rackSlots,.gemSockets,.gemRanks) button:not([aria-pressed=true])>svg{filter:saturate(.56);opacity:.75}
+#partsLab #rackSlots [aria-pressed=true],#partsLab #gemCase :is([data-socket],[data-grade])[aria-pressed=true]{
+  color:#ffe487;background:linear-gradient(90deg,transparent,#ffdc64,transparent) center bottom / 76% 2px no-repeat;
+  box-shadow:none
+}
+#partsLab #rackSlots button>svg{width:43px;height:37px}
+#partsLab #rackSlots em{display:none}
+#partsLab .rackLine{margin:3px 0}
+#partsLab #rackLevels .rackLine{font-size:13px;color:#c3d8f0}
+#partsLab #rackLevels details summary{color:#9fb5cd}
+#partsLab #rackDetail strong{font-size:21px;line-height:1.6}
+#partsLab #rackDetail p{line-height:1.45}
+#partsLab #rackMsg{color:#98bad4}
+#partsLab #rackLevels .tuneRow{margin:0}
+#partsLab #rackLevels [data-act=talents]{font-size:16px}
+#partsLab #rackLevels :is([data-act],[data-path]):enabled{background:linear-gradient(90deg,transparent,#15669533,transparent)}
+#partsLab #rackLevels [aria-pressed=true]{box-shadow:inset 0 -2px #ffdb63}
+
+/* 一個包、一圈金屬邊，內部分隔由父層負責。空格不接收按鍵或觸控。 */
+#partsLab #rackGrid,#partsLab #gemCase .gemList{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;
+  overflow:hidden;background:#244360;padding:0;
+  border:1px solid #7394ab;border-radius:9px;
+  box-shadow:0 0 0 3px #0e2339,0 0 0 4px #41576d,0 10px 20px #0108175c;
+  margin:10px 4px 14px
+}
+#partsLab #rackGrid>*,#partsLab #gemCase .gemList>*{
+  background:#081832;position:relative;border:0;border-radius:0;padding:0;box-shadow:none;
+  min-height:0;outline:none;color:#c6dbee;overflow:hidden
+}
+#partsLab #rackGrid>span,#partsLab #gemCase .gemList>span{background:#061329}
+#partsLab #rackGrid button{min-height:74px;font-size:13px;font-weight:700}
+#partsLab #rackGrid button small{display:none}
+#partsLab #rackGrid button b{color:#adc8dc;font-size:11px}
+#partsLab #rackGrid button svg{width:30px;height:30px}
+#partsLab #gemCase .gemList>*{aspect-ratio:1;min-width:0;width:100%}
+#partsLab #gemCase .gemList button>svg{width:67%;height:67%;margin:0 0 10%}
+#partsLab #gemCase .gemList button small{
+  position:absolute;right:5px;bottom:2px;font-size:11px;font-weight:800;color:#f0f7ff;line-height:1.2;
+  text-shadow:0 1px 3px #000,0 1px 2px #000
+}
+#partsLab #gemCase .gemList button.off:not([aria-pressed=true]){opacity:1;filter:none}
+#partsLab #gemCase .gemList button.off:not([aria-pressed=true])>svg{opacity:.53;filter:saturate(.4)}
+#partsLab #rackGrid [aria-pressed=true],#partsLab #gemCase .gemList [aria-pressed=true]{
+  background:radial-gradient(ellipse at 50% 45%,#736034,#251e1c);color:#fff4bc;box-shadow:inset 0 0 0 2px #ffda66;opacity:1;filter:none
+}
+#partsLab #rackGrid button:focus-visible,#partsLab #gemCase .gemList button:focus-visible{outline:2px solid white;outline-offset:-3px}
+#partsLab [data-new]::after{top:1px;right:1px;font-size:9px}
+#partsLab #gemCase .gemCurrent{margin:12px 0 16px;gap:17px;background:radial-gradient(ellipse at 34% 50%,#197fa644,transparent 66%);border:none;border-radius:0;padding:4px 7%}
+#partsLab #gemCase .jewelSeat{width:clamp(72px,11dvh,104px);height:clamp(72px,11dvh,104px);filter:drop-shadow(0 4px 10px #149ac14f)}
+#partsLab #gemCase .gemCurrent b{font-size:23px;color:white}
+#partsLab #gemCase .gemCurrent button{color:#8ce5fc;border-bottom:1px solid #3683a2}
+#partsLab #gemCase .gemPrompt{margin:0 4px}
+#partsLab #gemCase .gemPrompt button{padding:0 0 0 12px;min-height:40px}
+#partsLab .gemPrompt small{font-size:12px;margin-left:5px}
+#partsLab #gemCase .gemRanks{margin:8px 0 12px}
+#partsLab #gemCase .gemRanks button{font-size:14px;flex-direction:row;gap:.5em;min-height:44px}
+#partsLab #gemCase .gemRanks small{color:inherit;font-size:12px}
+#partsLab #gemCase .gemDesc{background:none;border:none;padding:4px 0;line-height:1.55}
+#partsLab #gemCase .gemDesc strong{font-size:17px}
+#partsLab #gemCase .gemDesc p{font-size:14px;color:#cedef1;margin:5px 0}
+#partsLab #gemCase output{font-size:14px;line-height:1.45;color:#ffdc86}
+#partsLab #gemCase output:empty{display:none}
+#partsLab #gemCase .gemOps{margin:12px auto 0;gap:2px 6px;align-items:center}
+#partsLab #gemCase .gemOps button{min-height:44px;background:none;border:0;border-radius:0}
+#partsLab #gemCase .gemOps [data-op=set],#partsLab #talentMap [data-apply],#partsLab #rigSave{
+  background:linear-gradient(115deg,#fff193,#ffcf37 62%,#ffb610);color:#061a39;font-weight:950;
+  font-style:italic;clip-path:var(--cut);border-radius:0;min-height:48px
+}
+#partsLab #gemCase [data-op=set]:disabled,#partsLab #talentMap [data-apply]:disabled{background:#294057;color:#c1d2e5}
+#partsLab #gemCase .gemOps :is([data-op=dust],[data-op=merge]){background:none;color:#c1d5e7;min-height:42px;font-size:13px}
+#partsLab #gemCase details{color:#a2bdd4;text-align:center;font-size:13px;grid-column:1/-1}
+#partsLab #gemCase details small{display:block;text-align:left}
+#partsLab #gemCase .emptyHint{color:#c3daec;text-align:center;font-weight:500;font-size:15px;padding:12px 0}
+
+/* 天賦只讓已點亮的路徑與當下預覽保有輪廓。 */
+#partsLab #talentMap section{background:radial-gradient(ellipse,#175c8152,transparent 69%)}
+#partsLab #talentMap section>svg{stroke:#527594;stroke-width:.45}
+#partsLab #talentMap section .lit{stroke-width:1.18;stroke:#ffd16b}
+#partsLab #talentMap section .next{stroke-width:.65}
+#partsLab #talentMap section button[data-node]:nth-of-type(n){
+  background:radial-gradient(circle closest-side,#071831 74%,transparent);
+  border:0;box-shadow:none;outline:none;text-shadow:0 1px 4px #000;line-height:1.3
+}
+#partsLab #talentMap section button[data-node][aria-pressed=true]{
+  background:radial-gradient(circle closest-side,#7f531f,#261e1d 91%,#ffda65 94%,transparent 99%);
+  box-shadow:0 0 18px #f5cb4438
+}
+#partsLab #talentMap section button[data-node][data-focus=true],#partsLab #talentMap section button[data-node]:focus-visible{
+  outline:1.5px solid #a3edff;outline-offset:2px
+}
+#partsLab #talentMap section button[data-open=false]:not([data-focus=true]){opacity:.68;filter:saturate(.22)}
+#partsLab #talentMap aside{padding:5px 8px;text-shadow:0 1px 4px #03102c}
+#partsLab #talentMap .learned{background:none;margin:0 0 12px;padding:0;line-height:1.6}
+#partsLab #talentMap .learned span{display:block;font-size:12px;letter-spacing:.12em;font-weight:500;color:#a5bbd4}
+#partsLab #talentMap h3{font-size:20px;font-style:italic}
+#partsLab #talentMap aside p{font-size:15px;color:#d1e3f7;line-height:1.55}
+#partsLab #talentMap aside button{margin-block:10px}
+#partsLab #talentMap aside>small{display:block;color:#b4ccdf;text-align:center;font-size:12px}
+#partsLab #talentMap [data-reset]{color:#b7eafe}
+#hangarMenu[open] .bay-choices :is(#details,#cloudSave,#stockRoom,#gemVault),#hangarMenu[open] .hub-head #workshop,
+#hangarMenu[open] #bayParts,#intro #codex #cores button{
+  background:none;box-shadow:none;border:none;border-radius:0;clip-path:none;color:#d5e8f9
+}
+#hangarMenu[open] .bay-choices{background:linear-gradient(90deg,transparent,#478ea866,transparent) top center / 100% 1px no-repeat;padding-top:4px}
+#hangarMenu[open] .bay-choices :is(#stockRoom,#gemVault){color:white;font-size:clamp(15px,3.9vw,20px)}
+#hangarMenu[open] .bay-choices :is(#stockRoom,#gemVault) svg{height:33px;width:33px}
+#hangarMenu[open] .bay-choices :is(#details,#cloudSave){font-size:14px;color:#a3bfdc}
+#hangarMenu[open] .bay-choices :is(#details,#cloudSave) svg{height:18px;width:18px}
+#hangarMenu[open] .bay-choices button:focus-visible,#intro #codex #cores button:focus-visible{outline:2px solid white;outline-offset:-2px}
+#intro #codex #cores button:active,#intro #codex #cores button:hover{background:linear-gradient(90deg,#2f729c77,transparent)}
+#intro #codex{border:0;background:linear-gradient(135deg,#0c2543,#061327)}
+#intro #modes button::before{filter:drop-shadow(0 2px 5px #01071299)}
+@media(min-width:740px){
+  #partsLab{width:min(96vw,1090px)}
+  #partsLab .rackStage{justify-content:center}
+  #partsLab .rackMain{align-items:center}
+  #partsLab .benchCam{min-height:clamp(215px,36dvh,425px)}
+  #partsLab #rackGrid button{min-height:86px}
+  #partsLab #rackGrid button svg{width:39px;height:39px}
+  #partsLab #rackSlots button>svg{width:52px;height:48px}
+  #partsLab #rigSave{min-width:26%;padding-inline:22px}
+}
+@media(min-width:650px) and (orientation:landscape){
+  #partsLab #talentMap{width:min(96vw,1050px)}
+  #partsLab #talentMap aside{padding:8px 4%}
+  #partsLab #talentMap .learned{font-size:18px;margin-bottom:24px}
+  #partsLab #talentMap h3{font-size:24px}
+  #partsLab #talentMap aside button{margin-block:24px}
+}
+@media(min-width:800px) and (min-height:501px) and (orientation:landscape){
+  #partsLab #gemCase{width:min(96vw,1000px);padding:20px}
+  #partsLab #gemCase[open]{display:grid;grid-template-columns:1.15fr 1fr;column-gap:7%;align-content:center}
+  #gemCase .gemHead{grid-area:1/1/2/3}
+  #gemCase .gemSockets{grid-area:2/1}
+  #gemCase .gemCurrent{grid-area:3/1}
+  #gemCase .gemPrompt{grid-area:4/1}
+  #gemCase .gemList{grid-area:5/1/span 3}
+  #gemCase .gemRanks{grid-area:2/2;align-self:end}
+  #gemCase .gemDesc,#gemCase .emptyHint{grid-area:3/2}
+  #gemCase [data-op=switch]{grid-area:4/2}
+  #gemCase output{grid-area:5/2}
+  #gemCase .gemOps{grid-area:6/2;width:100%}
+  #partsLab #gemCase details{grid-area:7/2}
+}
+@media(max-width:539px), (orientation:portrait){
+  #partsLab #gemCase .gemOps{max-width:365px}
+  #partsLab #gemCase .gemList{max-width:405px;margin-inline:auto}
+  #partsLab #gemCase .gemRanks button{flex-direction:column;gap:1px}
+}
+@media(max-height:740px) and (orientation:portrait){
+  #partsLab #gemCase .gemCurrent{padding:0 6%;margin:5px 0}
+  #partsLab #gemCase .jewelSeat{width:64px;height:64px}
+  #partsLab #gemCase .gemSockets{margin:4px 0}
+  #partsLab #gemCase .gemOps{margin-top:4px}
+  #partsLab #gemCase .gemList{margin:5px 4px}
+  #partsLab #gemCase .gemDesc strong{font-size:15px}
+  #partsLab #gemCase .gemRanks{margin:4px 0}
+}
+@media(max-height:500px) and (min-width:540px){
+  #partsLab #gemCase[open],#partsLab{width:98vw;padding:5px 10px;max-height:99dvh}
+  #partsLab #gemCase .gemCurrent{margin:3px 0;padding:0}
+  #partsLab #gemCase .jewelSeat{width:56px;height:56px}
+  #partsLab #gemCase .gemOps{width:100%;margin:6px 0}
+  #partsLab #gemCase :is(.gemSockets,.gemHead,.gemPrompt,.gemRanks){margin:0}
+  #partsLab #gemCase .gemRanks button{flex-direction:column;gap:0}
+  #partsLab #gemCase .gemList{margin:5px 4px;max-width:365px}
+  #partsLab #gemCase .gemList button small{font-size:10px}
+  #partsLab #gemCase .gemDesc strong{font-size:14px}
+  #partsLab #gemCase .gemDesc p{line-height:1.4}
+  #partsLab #talentMap .learned{margin-bottom:8px;font-size:14px}
+  #partsLab #talentMap aside button{margin-block:6px}
+  #partsLab .rackStage{position:static}
+  #partsLab .benchCam{min-height:112px}
+}
+@media(orientation:portrait){
+  :is(#partsLab,#gemCase,#talentMap)::backdrop{background-size:100% 100%,auto 85%;background-position:center,22% bottom}
+}
+@media(min-width:540px) and (max-height:500px){
+  #partsLab #gemCase[open]{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+  #partsLab #gemCase .gemList{width:calc(100% - 8px)}
+  #partsLab #gemCase .gemSockets button{flex-direction:column;font-size:12px;min-height:44px}
+  #partsLab #gemCase .gemSockets button>svg{height:26px;width:32px}
+  #partsLab #gemCase .gemSockets small{display:none}
+  #partsLab #gemCase .gemRanks{gap:1px}
+  #partsLab #gemCase .gemHead h2{font-size:16px}
+}
+@media(min-width:740px) and (min-height:600px){
+  #partsLab #rackDetail strong{font-size:24px}
+  #partsLab #rackDetail p,#partsLab #gemCase .gemDesc p{font-size:16px}
+  #partsLab #gemCase .gemDesc strong{font-size:20px}
+  #partsLab #gemCase .gemCurrent b{font-size:27px}
+  #partsLab #gemCase .gemRanks button{font-size:16px}
+  #partsLab #gemCase .gemList button small{font-size:13px}
+}
