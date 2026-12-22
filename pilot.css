@@ -6059,3 +6059,287 @@ body[data-state=over] #modal .prizeChip button[data-inspect]{
   #partsLab #rackDetail strong{font-size:26px}
   #partsLab #rackLevels .rackLine{font-size:15px}
 }
+
+/* UX-11 • 一張全幅圖鑑，橫向展成五條直幅。各自以眼睛為取景基準。 */
+#intro #codex[open] {
+  display:flex;flex-direction:column;position:fixed;inset:0;width:100%;height:100dvh;
+  max-width:none;max-height:none;margin:0;overflow:hidden;border:0;
+  padding:max(8px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom));
+  background:linear-gradient(160deg,#102e50,#060e22 72%);color:white;
+}
+#codex[open] form button {
+  inset:max(8px,env(safe-area-inset-top)) auto auto max(3vw,env(safe-area-inset-left));
+  font-size:0;color:white;display:grid;place-items:center;z-index:2
+}
+#codex[open] form button::before{content:'';width:13px;height:13px;border:solid currentColor;border-width:0 0 5px 5px;transform:rotate(45deg)}
+#codex[open] h2{display:flex;align-items:center;justify-content:space-between;
+  padding:0 max(5vw,env(safe-area-inset-right)) 0 calc(max(3vw,env(safe-area-inset-left)) + 48px);
+  margin:0 0 1.4dvh;min-height:44px;font-size:clamp(21px,5.6vw,34px);font-weight:1000}
+#codexTitle::after{content:attr(data-count);font:800 clamp(12px,2vw,16px)/1.3 sans-serif;letter-spacing:.03em;color:#ffdf76}
+#intro #codex[open] #cores {
+  display:grid;flex:1;min-height:0;width:100%;grid-template:repeat(5,minmax(0,1fr))/1fr;
+  gap:2px;position:relative;margin:0;inset:auto;transform:none;padding:0
+}
+#intro #codex[open] #cores button[data-beast]{
+  position:relative;height:100%;width:100%;min-height:0;overflow:hidden;isolation:isolate;
+  text-align:left;justify-content:flex-start;gap:3.6vw;padding:0 6vw;container-type:size;
+  background:linear-gradient(110deg,#07142b 2%,#10253e 37%,transparent 95%),linear-gradient(160deg,var(--ink),#102440);
+  opacity:1;transform:none;text-shadow:0 2px 4px #030d20
+}
+#codex[open] #cores [data-beast]::before{content:'';position:absolute;inset:0;z-index:-2;
+  background:url(./posters/deck.webp) center 40%/cover;opacity:.24;mix-blend-mode:luminosity}
+#codex[open] #cores [data-beast]::after{content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg,#061428e0 12%,#08193580 44%,transparent 66%),linear-gradient(0deg,#020c2299,transparent 30%)}
+/* 每隻各自取景。兩個上限同時保護側邊長吻、上方耳尖和下顎。 */
+#codex[open] #cores .guideArt {
+  position:absolute;z-index:-1;left:74%;top:44%;pointer-events:none;
+  width:min(calc(43cqw * var(--face-w)),calc(78cqh * var(--face-h)));aspect-ratio:1;
+  transform:translate(var(--face-x),var(--face-y))
+}
+#codex[open] #cores .guideArt img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;
+  transform-origin:calc(-1 * var(--face-x)) calc(-1 * var(--face-y));
+  transform:skew(var(--unskew,0deg)) scaleX(var(--portrait-x))
+}
+#codex[open] #cores button svg{height:auto;width:clamp(32px,10vw,68px);margin:0;border:0;background:none;box-shadow:none;color:var(--ink);padding:0}
+#codex[open] #cores span{display:grid;justify-items:start;gap:clamp(3px,.65dvh,9px)}
+#codex[open] #cores b{font:italic 1000 clamp(20px,5.6vw,38px)/1.23 sans-serif;letter-spacing:.015em}
+#codex[open] #cores em{grid-row:1;color:var(--ink);font:850 clamp(12px,2.9vw,17px)/1.2 sans-serif;letter-spacing:.14em}
+#codex[open] #cores small{margin:0;font-size:clamp(11px,2.6vw,15px);font-weight:600;color:#b3c7dc}
+#codex[open] #cores .owned small{color:#ffdf74}
+@media(min-aspect-ratio:1/1) and (min-width:460px) {
+  #intro #codex[open] #cores{grid-template:1fr/repeat(5,minmax(0,1fr));width:94%;margin:0 auto 3dvh;gap:.36vw;transform:skew(-4deg)}
+  #intro #codex[open] #cores button[data-beast]{padding:0 0 5dvh;flex-direction:column;gap:2dvh;align-items:center;justify-content:flex-end;text-align:center;background:linear-gradient(165deg,#122b49,var(--ink) 44%,#06152d 85%)}
+  #codex[open] #cores [data-beast]::after{background:linear-gradient(#08214100 26%,#06142999 58%,#051225fc 86%)}
+  #codex[open] #cores .guideArt{
+    left:50%;top:27%;width:min(calc(88cqw * var(--face-w)),calc(44cqh * var(--face-h)));
+    transform:translate(var(--face-x),var(--face-y))
+  }
+  #codex[open] #cores .guideArt img{--unskew:4deg}
+  #codex[open] #cores span{justify-items:center;gap:1.3dvh}
+  #codex[open] #cores b{font-size:clamp(15px,2.66vw,40px)}
+  #codex[open] #cores button svg{width:min(5.7vw,10dvh);transform:skew(4deg)}
+  #codex[open] #cores small,#codex[open] #cores em{font-size:clamp(11px,1.55vw,19px)}
+}
+#profile[open] .orbit-controls{background:linear-gradient(90deg,transparent,#0a1e37c7 14% 86%,transparent);box-shadow:none}
+#profile[open] .orbit-controls [aria-pressed=false]{box-shadow:none;background:transparent;color:#b4c9df}
+#profile[open] #moveName{font-style:italic;font-weight:1000}
+/* 搭檔與陀螺共用固定取景，縮圖、分件立繪、模型不參與重新排版。 */
+#hub[open][data-page=lobby] {gap:clamp(5px,1.4dvh,16px);overflow-x:hidden}
+#hub[open][data-page=lobby] .hub-head {z-index:2}
+#hub[open][data-page=lobby] .showcase {min-height:152px;isolation:isolate;--label:clamp(54px,9dvh,84px)}
+#hub[open][data-page=lobby] .showcase > div:not(.lens){padding-bottom:0}
+#hub[open][data-page=lobby] .showcase .guardian,
+#hub[open][data-page=lobby] .showcase .lens {
+  position:absolute;top:-9%;left:50%;transform:translateX(-50%) scaleX(var(--portrait-x,1));height:108%;width:auto;aspect-ratio:840/650;max-width:none;padding:0;z-index:0;
+  object-fit:contain;filter:none;mask-image:linear-gradient(black 50%,transparent 81%)
+}
+#hub[open][data-page=lobby] .standIn{position:absolute;left:var(--x);top:var(--y);height:var(--span);aspect-ratio:1;transform:translate(-50%,-50%);background-size:500% 100%;mask-image:linear-gradient(black 52%,transparent 87%)}
+#hub[open][data-page=lobby] .showcase:has(.guardian.ready) .standIn{display:none}
+#hub[open][data-page=lobby] .showcase #partnerModel {
+  top:auto;bottom:calc(var(--label) - 6%);height:58%;width:100%;filter:none
+}
+#hub[open][data-page=lobby] .showcase::before{
+  content:'';position:absolute;bottom:calc(var(--label) + 1%);width:67%;height:11%;z-index:0;
+  background:radial-gradient(ellipse closest-side,#020a1bec 17%,#04132dbe 38%,#5abcef57 63%,transparent 89%)
+}
+#hub[open][data-page=lobby] #hubBody #showBoard{
+  position:absolute;right:max(3vw,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));
+  width:auto;min-height:42px;font-size:clamp(13px,3.45vw,17px);background:none;padding:0 0 0 12px;z-index:3;text-shadow:0 2px 3px #07162e
+}
+#hub[open][data-page=lobby] #hubBody .core-grid{display:grid;gap:3px;align-self:center}
+#hub:is([data-page=lobby],[data-page=versus]) .core-grid [data-core] {
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;
+  height:clamp(68px,11.8dvh,122px);min-width:0;min-height:0;overflow:hidden;
+  padding:0 0 6px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--ink) 23%,#061328));
+  color:#ecf5ff;box-shadow:none;border:0;border-bottom:2px solid #57698477;border-radius:0;
+  font-size:clamp(11px,2.95vw,14px);opacity:1;clip-path:none;transform:none
+}
+#hub:is([data-page=lobby],[data-page=versus]) .core-grid [data-core="4"]{order:-1}
+#hub:is([data-page=lobby],[data-page=versus]) .core-grid [data-core="4"] span{font-size:.87em}
+#hub:is([data-page=lobby],[data-page=versus]) .core-grid [data-core][aria-pressed=true]{
+  color:#ffe372;background:linear-gradient(#ffdf5e0d,#f7bb349c);border-color:#ffdc50
+}
+#hub:is([data-page=lobby],[data-page=versus]) .core-grid [data-core]:disabled{filter:none;color:#a9b8ca}
+#hub:is([data-page=lobby],[data-page=versus]) .core-grid [data-core] svg{
+  position:absolute;inset:6% 0 auto;margin:auto;width:50%;height:56%;border:none;box-shadow:none;background:none
+}
+#hub:is([data-page=lobby],[data-page=versus]) .core-grid.illustrated svg{visibility:hidden}
+#hub:is([data-page=lobby],[data-page=versus]) .pickArt{
+  position:absolute;inset:0 0 calc(1.25em + 6px);overflow:hidden;container-type:size;
+  mask-image:linear-gradient(black 89%,transparent)
+}
+#hub:is([data-page=lobby],[data-page=versus]) .pickArt i{
+  position:absolute;left:50%;top:46%;
+  transform-origin:calc(-1 * var(--face-x)) calc(-1 * var(--face-y));
+  transform:translate(var(--face-x),var(--face-y)) scaleX(var(--portrait-x));
+  width:min(calc(91cqw * var(--face-w)),calc(84cqh * var(--face-h)));aspect-ratio:1;
+  background-size:500% 100%;background-repeat:no-repeat
+}
+#hub:is([data-page=lobby],[data-page=versus]) .core-grid [data-core]:disabled i{filter:saturate(.58) brightness(.91)}
+#hub:is([data-page=lobby],[data-page=versus]) .core-grid [data-core]:disabled::after{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:13px;height:13px;background:url(./art/ux-tools.webp) 0 0/400% 400%
+}
+#hub:is([data-page=lobby],[data-page=versus]) .core-grid:has(:disabled) [data-core]{padding-bottom:14px}
+#hub:is([data-page=lobby],[data-page=versus]) .core-grid:has(:disabled) .pickArt{bottom:calc(1.25em + 14px)}
+#hub:is([data-page=lobby],[data-page=versus]) .core-grid span{letter-spacing:-.05em;text-shadow:0 2px 3px #061326;line-height:1.15}
+#hub[data-page=lobby] .match-actions #commit.primary{background:linear-gradient(115deg,#28557a,#153a61);box-shadow:inset 0 -3px #0c2546;color:white}
+#hub[data-page=lobby] .match-actions button#quick{background:linear-gradient(120deg,#fff281,#ffbf27);box-shadow:inset 0 -4px #d37f0e}
+#hub[open][data-page=lobby] .join #join{background:none;color:#9ce6ff;border:1px solid #497a9d;clip-path:none}
+#hub[open][data-page=lobby] #hubBody .fine{display:block;position:static;max-width:none;color:#93adcb;background:none;padding:0;text-align:center}
+@media(min-aspect-ratio:1/1) and (min-width:460px) {
+  #hub[open][data-page=lobby] {padding-top:max(48px,env(safe-area-inset-top));gap:clamp(6px,2.6dvh,26px)}
+  #hub[open][data-page=lobby] #hubBody .core-grid{align-self:flex-end}
+  #hub[open][data-page=lobby] .core-grid [data-core]{height:clamp(65px,21dvh,130px);font-size:clamp(10px,1.45vw,16px)}
+  #hub[open][data-page=lobby] .showcase {top:12%;bottom:4%;--label:clamp(45px,10dvh,84px)}
+  #hub[open][data-page=lobby] .showcase :is(.guardian,.lens){top:-4%;height:100%}
+  #hub[open][data-page=lobby] .showcase strong {font-size:clamp(22px,5.8dvh,42px)}
+  #hub[open][data-page=lobby] #hubBody #showBoard{top:max(3px,env(safe-area-inset-top))}
+}
+@media(max-height:460px) {
+  #hub[open][data-page=lobby] .showcase p{margin-top:1px;font-size:12px}
+  #hub[open][data-page=lobby] #hubBody .fine{line-height:1.25;font-size:11px}
+  #hub[open][data-page=lobby] #hubBody .match-actions button{height:43px;min-height:43px}
+}
+/* 練習，兩位共用同一條地平線與文字基線。 */
+[data-rack=pair] #intro header{display:none}
+[data-rack=pair] #intro::before{
+  content:'對戰練習';position:absolute;top:3dvh;left:50%;transform:translateX(-50%) skew(-7deg);
+  font-size:clamp(20px,4dvh,36px);font-weight:1000;letter-spacing:.08em;color:white
+}
+[data-rack=pair] #intro #rack{top:10dvh;bottom:21dvh;width:min(100%,172dvh)}
+[data-rack=pair] #intro #rack .selector{
+  top:78%;width:100%;background:none;border:0;clip-path:none;text-shadow:0 2px 5px #051225
+}
+[data-rack=pair] #intro .selector b{font-style:italic;font-size:clamp(17px,min(5.6vw,4.5dvh),34px);font-weight:1000}
+[data-rack=pair] #intro .selector small{font-size:clamp(11px,min(3.5vw,2dvh),17px);color:#c8ddef}
+[data-rack=pair] #intro #rack .inspect{
+  display:flex;top:-1%;min-height:38px;background:linear-gradient(90deg,transparent,#081b37de 25% 75%,transparent);
+  border:0;color:#e6f2ff;gap:.6em;padding-inline:16px
+}
+[data-rack=pair] #intro #rack .inspect::after{content:'›';font-size:18px}
+[data-rack=pair] #intro #rack .inspect strong{color:#87deff}
+[data-rack=pair] #intro #rack .inspect+.inspect strong{color:#ffb17a}
+[data-rack=pair] #intro #rack #exchange{top:51%;min-width:44px;min-height:44px;font-size:clamp(24px,min(7vw,8dvh),48px);opacity:1}
+[data-rack=pair] #intro #pre{
+  position:absolute;display:flex;flex-direction:column;align-items:center;bottom:max(6dvh,env(safe-area-inset-bottom));
+  width:min(86%,410px);left:50%;transform:translateX(-50%);gap:1.2dvh
+}
+[data-rack=pair] #intro #pre #hint{display:none}
+[data-rack=pair] #intro #pre .guide{display:block;margin:0;font-size:clamp(12px,2dvh,16px);color:#b4cce4}
+[data-rack=pair] #intro #pre .launch-row{width:100%;display:block}
+[data-rack=pair] #intro #pre #start{width:100%;background:linear-gradient(115deg,#fff690,#ffc127);color:#071932;box-shadow:inset 0 -4px #d88d1c;height:clamp(44px,8dvh,68px)}
+@media(max-height:500px) {
+  [data-rack=pair] #intro #pre{bottom:max(1.5dvh,env(safe-area-inset-bottom));width:min(48vw,310px);gap:2px}
+  [data-rack=pair] #intro #rack .selector{top:75%}
+  [data-rack=pair] #intro #rack .inspect{top:-5%;min-height:36px}
+}
+
+body[data-state=ready][data-rack=pair] #tools{flex-direction:row}
+@media(max-width:370px) {
+  [data-rack=pair] #intro::before{font-size:19px}
+  [data-rack=pair] #intro #rack .inspect{padding-inline:6px}
+}
+@media(min-width:460px) and (max-width:539px) and (orientation:landscape) {
+  #hub[open][data-page=lobby] {align-items:flex-end;justify-content:safe center;padding:44px 2vw 7px 0;gap:6px}
+  #hub[open][data-page=lobby]::before {width:51%;height:93%;mask-image:linear-gradient(90deg,black 60%,transparent)}
+  #hub[open][data-page=lobby] .hub-head {position:absolute;top:0;left:0;width:46%;padding-left:7px}
+  #hub[open][data-page=lobby] .showcase {position:absolute;left:0;width:46%;top:17%}
+  #hub[open][data-page=lobby] #hubBody > :not(.showcase,#showBoard) {width:52vw}
+  #hub[open][data-page=lobby] .core-grid [data-core] {font-size:10px;height:62px}
+  #hub[open][data-page=lobby] #hubBody .match-actions button{font-size:15px}
+  #hub[open][data-page=lobby] .join #join{font-size:13px}
+  #hub[open][data-page=lobby] .showcase p{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:355px){
+  #hub[open][data-page=lobby] .hub-head #hubTitle{font-size:22px}
+  #hub[open][data-page=lobby] .showcase :is(.guardian,.lens){top:1%;height:94%}
+  [data-rack=pair] #intro #pre .guide{font-size:11px}
+}
+@media(max-width:459px) and (orientation:landscape) {
+  #hub[open][data-page=lobby] #hubBody .fine{position:absolute;inset:56px 12px auto auto;width:auto}
+}
+
+/* 雙方共用滿幅甲板。3D 畫布透明，只含兩顆陀螺與各自的底座。 */
+#hub[open][data-page=versus]{
+  width:100%;max-width:none;height:100dvh;max-height:100dvh;margin:0;
+  border:0;clip-path:none;overflow:auto;display:flex;flex-direction:column;isolation:isolate;
+  padding:max(10px,env(safe-area-inset-top)) max(4vw,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(4vw,env(safe-area-inset-left));
+  background:#061328
+}
+#hub[open][data-page=versus]::before{
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,#021332e8,transparent 26%,#06132844 34%,#061328 56%),
+    url(./posters/deck.webp) center top/max(100%,84dvh) auto no-repeat
+}
+#hub[open][data-page=versus] #hubBody{
+  flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  margin:0 auto;width:min(100%,610px);gap:clamp(6px,1.8dvh,18px)
+}
+#hub[open][data-page=versus] #hubBody .duelScene{
+  flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;color:white;text-shadow:0 2px 5px #041124
+}
+#hub[open][data-page=versus] #roomPair{display:block;width:100%;height:auto;max-height:31dvh;object-fit:contain}
+#hub[open][data-page=versus] .duel-pair{
+  width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:start;gap:0
+}
+#hub[open][data-page=versus] .duel-pair i{align-self:center;font:italic 1000 clamp(24px,6vw,44px)/1 Arial;color:#ffdf72}
+#hub[open][data-page=versus] .duel-pair section{min-width:0;text-align:center;display:grid;gap:4px;color:#91eaff}
+#hub[open][data-page=versus] .duel-pair section:last-child{color:#ffb187}
+#hub[open][data-page=versus] .duel-pair strong{font-size:clamp(13px,3.5vw,19px);overflow-wrap:anywhere}
+#hub[open][data-page=versus] .duel-pair b{font-size:clamp(17px,5.4vw,31px);font-weight:1000;color:white;transform:skew(-7deg)}
+#hub[open][data-page=versus] .duel-pair em{margin:0;color:#bbcde2;font:700 13px/1.25 sans-serif;letter-spacing:.1em}
+#hub[open][data-page=versus] .duel-pair .ready em{color:#75ffd7}
+#hub[open][data-page=versus] .duel-pair small{color:#a7bad6;font-size:12px;line-height:1.35}
+#hub[open][data-page=versus] .duel-pair small:empty{display:none}
+#hub[open][data-page=versus] .duelTag{font-size:12px;line-height:1.35;color:#a6bfdd;user-select:text}
+#hub[open][data-page=versus] .core-grid{width:100%;display:grid}
+#hub[open][data-page=versus] .core-grid [data-core]{height:clamp(75px,12dvh,115px)}
+#hub[open][data-page=versus] #hubBody .link-choice{white-space:nowrap;font-size:14px;min-height:36px}
+#hub[open][data-page=versus] #commit{height:clamp(44px,7dvh,66px);font-size:clamp(18px,4vw,23px)}
+#hub[open][data-page=versus] #commit::before,#hub[open][data-page=versus] #commit::after{display:none}
+@media(max-height:640px) and (orientation:portrait) {
+  #hub[open][data-page=versus] #roomPair{max-height:26dvh}
+  #hub[open][data-page=versus] #hubBody{gap:4px}
+}
+@media(orientation:landscape) and (min-width:460px) {
+  #hub[open][data-page=versus] {padding-inline:max(3vw,env(safe-area-inset-left)) max(3vw,env(safe-area-inset-right));padding-top:max(6px,env(safe-area-inset-top))}
+  #hub[open][data-page=versus]::before{
+    background:linear-gradient(90deg,transparent 23%,#041329b8 52%,#061328f0 80%),
+      linear-gradient(180deg,#021332eb,transparent 28%,#06132888 56%,#061328 90%),
+      url(./posters/deck.webp) 95% 76%/cover
+  }
+  #hub[open][data-page=versus] #hubBody{
+    width:100%;display:grid;grid-template-columns:50% minmax(0,1fr);
+    gap:clamp(6px,2.6dvh,22px) 3vw;align-content:center;justify-items:center
+  }
+  #hub[open][data-page=versus] #hubBody > .duelScene:has(#roomPair){grid-area:1/1/5/2}
+  #hub[open][data-page=versus] #hubBody #roomPair{max-height:42dvh}
+  #hub[open][data-page=versus] #hubBody:not(:has(.core-grid)){display:flex;width:min(58vw,600px)}
+  #hub[open][data-page=versus]:not(:has(.core-grid))::before{background:linear-gradient(#041631db,transparent 30%,#061328 83%),url(./posters/deck.webp) center 75%/cover}
+  #hub[open][data-page=versus] #hubBody .duel-pair b{font-size:clamp(14px,2.6vw,32px)}
+  #hub[open][data-page=versus] #hubBody .duel-pair strong{font-size:clamp(12px,1.6vw,18px)}
+  #hub[open][data-page=versus] #hubBody .duel-pair i{font-size:clamp(18px,3vw,37px)}
+  #hub[open][data-page=versus] #hubBody .core-grid [data-core]{font-size:clamp(9px,1.4vw,15px);height:clamp(67px,22dvh,125px)}
+  #hub[open][data-page=versus] #hubBody > :not(.duelScene){grid-column:2}
+  #hub[open][data-page=versus] #hubBody:has(.core-grid) .core-grid{grid-row:1}
+}
+@media(orientation:landscape) and (max-height:440px) {
+  #hub[open][data-page=versus] #hubTitle{font-size:22px}
+  #hub[open][data-page=versus] #hubBody .link-choice{font-size:12px;min-height:32px}
+  #hub[open][data-page=versus] .duel-pair section{gap:2px}
+  #hub[open][data-page=versus] .duel-pair :is(em,small){font-size:11px}
+}
+
+@media(orientation:portrait){
+  #hub[open][data-page=versus]:not(:has(.core-grid))::before{
+    background:linear-gradient(#021332df,transparent 26%,#06132844 46%,#061328 73%),
+      url(./posters/deck.webp) center top/auto 74% no-repeat
+  }
+}
+@media(orientation:landscape) and (max-width:585px){
+  #hub[open][data-page=versus] #hubBody .link-choice{display:grid;grid-template-columns:auto 1fr;text-align:left;gap:2px 6px}
+  #hub[open][data-page=versus] .link-choice input{grid-row:span 2}
+}
