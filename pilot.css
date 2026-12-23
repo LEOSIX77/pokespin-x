@@ -3982,6 +3982,33 @@ body[data-state=ready][data-rack=solo]:not(:has(dialog[open])) #tools #menuFulls
   #profile.inFold #formCrest {display:none}
 }
 
+/* 轉速與零件共用一列，中央留給展品。 */
+#foldParts #speedDial {
+  gap:6px;color:#d4eaff;font-weight:800;min-width:84px;
+  background:linear-gradient(110deg,#103661e6,#0a1c36cb);clip-path:var(--cut)
+}
+#speedDial b {font:italic 900 17px/1 system-ui;color:#ffdf65;font-variant-numeric:tabular-nums;min-width:3ch}
+#foldParts #speedSlider {
+  display:flex;align-items:center;gap:8px;min-height:42px;color:#d9edff;
+  background:linear-gradient(90deg,#0b213edb,#061528cc);padding-inline:12px;
+  font-size:12px;pointer-events:auto
+}
+#spinRPM {width:min(29vw,205px);height:39px;touch-action:none;accent-color:#ffdc58;margin:0;cursor:pointer}
+#foldParts #speedSlider:not([hidden])~button {display:none}
+@media(max-width:500px),(max-height:480px) {
+  #foldTools #foldParts button {padding-inline:7px;font-size:13px}
+  #foldTools #foldParts #speedDial {min-width:70px;gap:2px}
+  #speedDial b {font-size:15px}
+  #foldTools #foldParts #separateTop {padding-inline:11px}
+}
+@media(max-width:345px),(min-width:541px) and (max-width:639px) and (max-height:480px) {
+  #foldTools #foldParts button {padding-inline:4px;font-size:12px}
+  #foldTools #foldParts button+button {margin-left:2px}
+  #foldTools #foldParts #separateTop {padding-inline:6px}
+  #foldParts #speedSlider {padding-inline:6px;gap:4px}
+  #spinRPM {width:110px}
+}
+
 #battle #helm {
   position: absolute;
   left: var(--left);

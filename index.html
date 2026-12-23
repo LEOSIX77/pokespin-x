@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#060e20" />
     <title>SPINNER 機獸旋鬥｜旋鬥群島</title>
     <link rel="icon" href="./art/icon.png" />
-    <link rel="stylesheet" href="./pilot.css?v=055c3135bcd6" />
+    <link rel="stylesheet" href="./pilot.css?v=7ea061caad22" />
   </head>
   <body data-boarding data-state="ready" data-rack="solo">
     <canvas id="arena" aria-label="機獸旋鬥競技場"></canvas>
@@ -185,6 +185,11 @@
             <div><button id="foldDefault">重置</button><button id="foldDone">完成</button></div>
           </div>
           <div id="foldParts" role="group" aria-label="拆裝展示">
+            <button id="speedDial" aria-expanded="false" aria-controls="speedSlider"><span>轉速</span><b>30</b></button>
+            <label id="speedSlider" hidden>
+              <input id="spinRPM" type="range" min="6" max="120" step="1" value="30" aria-label="展示轉速">
+              <span>轉／分</span>
+            </label>
             <button id="separateTop" aria-pressed="false">拆解</button>
             <button data-slice="2" aria-pressed="false">攻擊環</button>
             <button data-slice="1" aria-pressed="false">配重盤</button>
@@ -322,7 +327,7 @@
       </div>
     </section>
     <p id="fail" hidden>此裝置無法啟動 WebGL 2。<br />請用 Chrome 或 Safari 開啟本頁，並確認已開啟硬體加速。<br /><a href="./">重新載入</a></p>
-    <script defer src="./pilot.js?v=bb7f6597ef81"></script>
+    <script defer src="./pilot.js?v=52a61beece9d"></script>
   <dialog id="cinema" aria-label="SPINNER 機獸旋鬥・群島篇">
   <video playsinline muted preload="none" disablepictureinpicture aria-label="旋鬥群島與夥伴的冒險"></video>
   <button id="filmSound">開啟聲音</button>
