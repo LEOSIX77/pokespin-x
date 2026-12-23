@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#060e20" />
     <title>SPINNER 機獸旋鬥｜旋鬥群島</title>
     <link rel="icon" href="./art/icon.png" />
-    <link rel="stylesheet" href="./pilot.css?v=dbc64dfad32d" />
+    <link rel="stylesheet" href="./pilot.css?v=055c3135bcd6" />
   </head>
   <body data-boarding data-state="ready" data-rack="solo">
     <canvas id="arena" aria-label="機獸旋鬥競技場"></canvas>
@@ -56,6 +56,7 @@
           <path d="M2 2L22 22" class="mute" stroke="currentColor" stroke-width="2" />
         </svg>
       </button>
+      <button type="button" id="menuFullscreen" data-fullscreen hidden><span>全螢幕</span></button>
       <button id="pause" aria-label="暫停">
         <svg viewBox="0 0 24 24"><path d="M5 4H10V20H5ZM14 4H19V20H14Z" /></svg>
       </button>
@@ -70,6 +71,7 @@
 <button id="pilotBadge" aria-label="旋鬥者手冊" aria-haspopup="dialog" hidden></button>
 <dialog id="codex" aria-labelledby="codexTitle">
   <form method="dialog"><button aria-label="返回主選單">×</button></form>
+  <button type="button" id="codexFullscreen" data-fullscreen hidden><span>全螢幕</span></button>
   <h2 id="codexTitle">機獸圖鑑</h2>
   <nav id="cores" aria-label="查看機獸與招式"></nav>
 </dialog>
@@ -166,6 +168,7 @@
             <button id="hingeMode" aria-pressed="false">半摺</button>
             <button id="depthMode" aria-pressed="true">立體＋</button>
             <button id="tuneFold" aria-expanded="false" aria-controls="foldSettings">校準</button>
+            <button type="button" id="foldFullscreen" data-fullscreen hidden><span>全螢幕</span></button>
             <button id="hideFold">淨屏</button>
           </div>
           <div id="foldSight" hidden><span>尋找臉部</span><i></i></div>
@@ -190,7 +193,7 @@
           <div class="fold-tip" role="status"></div>
           <button id="showFold" hidden>顯示控制</button>
         </div>
-        <div id="heroSpace"><button id="rotorOpen" aria-haspopup="dialog" hidden>機體原畫</button><button id="seeLink" aria-haspopup="dialog" hidden>碰拳 〉</button></div>
+        <div id="heroSpace"><button type="button" id="profileFullscreen" data-fullscreen hidden><span>全螢幕</span></button><button id="rotorOpen" aria-haspopup="dialog" hidden>機體原畫</button><button id="seeLink" aria-haspopup="dialog" hidden>碰拳 〉</button></div>
         <div class="orbit-controls">
           <button id="spinTop" aria-pressed="true" aria-label="暫停自轉">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/><path d="M6 3v18l15-9Z"/></svg>
@@ -319,7 +322,7 @@
       </div>
     </section>
     <p id="fail" hidden>此裝置無法啟動 WebGL 2。<br />請用 Chrome 或 Safari 開啟本頁，並確認已開啟硬體加速。<br /><a href="./">重新載入</a></p>
-    <script defer src="./pilot.js?v=7e9059ce0138"></script>
+    <script defer src="./pilot.js?v=bb7f6597ef81"></script>
   <dialog id="cinema" aria-label="SPINNER 機獸旋鬥・群島篇">
   <video playsinline muted preload="none" disablepictureinpicture aria-label="旋鬥群島與夥伴的冒險"></video>
   <button id="filmSound">開啟聲音</button>

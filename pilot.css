@@ -3957,6 +3957,31 @@ body #modal #stats {position:absolute;z-index:3;right:max(2vw,env(safe-area-inse
   #profile.inFold #formCrest {display:none}
 }
 
+/* 全螢幕跟鑑賞、淨屏各自獨立。 */
+#tools #menuFullscreen {display:none}
+body[data-state=ready][data-rack=solo]:not(:has(dialog[open])) #tools #menuFullscreen:not([hidden]) {
+  display:flex;align-items:center;justify-content:center;font:900 11px/1 sans-serif;padding:0
+}
+#profile #heroSpace #profileFullscreen,#codex #codexFullscreen {
+  position:absolute;right:0;top:0;min-width:52px;min-height:44px;
+  padding-inline:6px;font-size:14px;color:#cbecff;text-shadow:0 1px 4px #031837;
+  pointer-events:auto;background:linear-gradient(110deg,#203754aa,#07193480);clip-path:var(--cut)
+}
+#profile.inFold #heroSpace #profileFullscreen {display:none}
+#tools #menuFullscreen[aria-pressed=true],#profile #heroSpace #profileFullscreen[aria-pressed=true],
+#codex #codexFullscreen[aria-pressed=true] {color:var(--yellow);border-color:currentColor}
+.screen-notice {
+  position:fixed;z-index:100;left:50%;top:24%;transform:translateX(-50%);
+  padding:10px 16px;background:#051225f2;color:white;pointer-events:none;
+  width:max-content;max-width:90vw;font:700 15px/1.5 sans-serif
+}
+@media(max-width:700px) {
+  #foldTools .fold-modes button {min-width:42px;padding-inline:5px}
+}
+@media(min-width:541px) and (max-width:660px) {
+  #profile.inFold #formCrest {display:none}
+}
+
 #battle #helm {
   position: absolute;
   left: var(--left);
@@ -5436,7 +5461,7 @@ body[data-state=ready][data-rack=solo]:not(:has(dialog[open])) #tools #watchOp{
   font:italic 900 12px/1 sans-serif;padding:0;border-color:#fed675a6
 }
 #tools #watchOp svg{width:9px;height:12px}
-@media(min-width:621px) and (max-aspect-ratio:1/1){
+@media(min-width:621px) and (max-aspect-ratio:1199/1000){
   [data-state=ready][data-rack=solo] #tools {flex-direction:column}
 }
 
@@ -6446,3 +6471,5 @@ body[data-state=ready][data-rack=pair] #tools{flex-direction:row}
   #hub[open][data-page=versus] #hubBody .link-choice{display:grid;grid-template-columns:auto 1fr;text-align:left;gap:2px 6px}
   #hub[open][data-page=versus] .link-choice input{grid-row:span 2}
 }
+#intro #codex[open] #codexFullscreen {right:max(3vw,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top))}
+#codex[open]:has(#codexFullscreen:not([hidden])) #codexTitle {padding-right:calc(max(3vw,env(safe-area-inset-right)) + 65px)}
