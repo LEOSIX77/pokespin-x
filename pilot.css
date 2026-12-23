@@ -3854,6 +3854,84 @@ body #modal #stats {position:absolute;z-index:3;right:max(2vw,env(safe-area-inse
   }
 }
 
+/* 圖鑑立體展櫃。折線附近只留給跨屏投影，操作靠近上下外緣。 */
+#profile #foldView {
+  margin-left:auto; flex:none; flex-direction:column; min-height:44px;
+  color:#ffe178; font-size:15px; padding-inline:8px; gap:2px;
+  background:linear-gradient(110deg,#31476c80,#112f4c55);clip-path:var(--cut)
+}
+#foldView small {font-size:11px; color:#bfdef2; font-weight:600}
+#profile #foldView+#fullView {margin-left:0}
+#profile.inFold #heroSpace button, #profile.inFold #fullView, #profile.inFold #foldView small, #profile.inFold #returnPick {display:none}
+#profile.inFold #foldView {margin:0;order:-1;background:none;padding:0 5px 0 0}
+#profile.inFold #foldView b:before {content:'‹';margin-right:5px;font-size:22px;vertical-align:-1px}
+#profile.inFold .profile-grid {background:linear-gradient(#020b20f2,transparent 17%, transparent 78%,#020c20fa)}
+#profile.inFold .orbit-controls {margin-bottom:0}
+#profile.inFold .orbit-controls::before {display:none}
+#profile.inFold #formName {font-size:clamp(17px,3.2vmin,26px)}
+#profile.inFold #formType {display:none}
+#profile.inFold #formCrest {width:clamp(24px,4.2vmin,34px)}
+#profile.inFold .profile-top {align-self:start}
+#foldTools {position:absolute;inset:0;pointer-events:none;z-index:5}
+#foldTools button {min-height:41px; padding-inline:clamp(9px,1.65vw,19px); font-size:clamp(13px,2vmin,17px);color:#bdd9f5}
+#foldTools button[aria-pressed=true],#foldTools button[aria-expanded=true]{color:var(--yellow);box-shadow:inset 0 -2px var(--yellow)}
+.fold-modes,#foldParts {position:absolute;display:flex;align-items:center;justify-content:center}
+.fold-modes {right:max(var(--inset),env(safe-area-inset-right));top:max(11px,env(safe-area-inset-top))}
+#foldParts {
+  left:50%;transform:translateX(-50%);bottom:calc(var(--tap) + max(14px,env(safe-area-inset-bottom)) + 6px);
+  white-space:nowrap; background:linear-gradient(90deg,#06162c33,#06162cde 12% 88%,#06162c33);
+}
+#foldParts #separateTop {color:#03142d;background:linear-gradient(112deg,#fff69c,#ffc52d);clip-path:var(--cut);font-weight:1000;padding-inline:21px}
+#foldParts button+button{margin-left:4px}
+#foldTools .fold-tip {position:absolute;top:max(62px,calc(env(safe-area-inset-top) + 48px));left:50%;transform:translateX(-50%);font-size:13px;white-space:nowrap;text-shadow:0 1px 3px black;color:#cde9ff}
+#foldSettings {
+  position:absolute;top:max(61px,calc(env(safe-area-inset-top) + 48px));right:max(14px,env(safe-area-inset-right));
+  max-height:calc(100% - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  width:min(calc(100% - 28px),300px);overflow:auto;overscroll-behavior:contain;
+  background:linear-gradient(115deg,#122f51f7,#04142bf9);border-top:2px solid #8ce4ff;
+  padding:15px 18px 10px;pointer-events:auto;touch-action:pan-y;z-index:3;box-shadow:0 10px 34px #0008
+}
+#foldSettings strong {font-size:18px}
+#foldSettings label {display:grid;grid-template-columns:36px minmax(0,1fr) 40px;align-items:center;gap:6px;font-size:14px;min-height:38px}
+#foldSettings input {width:100%;margin:0;accent-color:#ffe16a;touch-action:none;height:32px}
+#foldSettings output {text-align:right;color:#ffdf62;font-variant-numeric:tabular-nums}
+#foldSettings p {margin:6px 0 11px;font-weight:500;line-height:1.45;font-size:13px;color:#c1defa}
+#foldSettings div {display:flex;justify-content:space-between}
+#foldSettings #foldDone {color:#ffe075}
+#profile.bent.tuning #foldTools:before {content:'';position:absolute;left:0;right:0;top:var(--seam);border-top:2px dashed #ffe276}
+#profile.tuning :is(#foldParts,.fold-tip),#profile.clean :is(.profile-top,.orbit-controls,.fold-modes,#foldParts,.fold-tip){display:none}
+#profile.clean .profile-grid {background:none}
+#profile.clean #showFold {position:absolute;right:12px;bottom:var(--bottom);color:#b5d4ec;font-size:12px;opacity:.72}
+@media(max-width:720px),(orientation:landscape) and (max-width:930px) {
+  #profile:not(.inFold) .profile-top {gap:5px}
+  #profile:not(.inFold) #formName {font-size:clamp(16px,4.9vw,22px);white-space:nowrap}
+  #profile:not(.inFold) #formType {font-size:11px;letter-spacing:0;white-space:nowrap}
+  #profile:not(.inFold) #formCrest {width:26px}
+  #profile:not(.inFold) #foldView {font-size:13px;padding-inline:5px}
+  #profile:not(.inFold) #foldView small {font-size:10px}
+  #profile:not(.inFold) .profile-top #fullView {font-size:12px;padding:0;gap:2px;flex-direction:column}
+}
+@media(max-width:355px),(orientation:landscape) and (max-width:735px){
+  #profile:not(.inFold) #formCrest {display:none}
+  #profile:not(.inFold) #formName {font-size:16px}
+}
+@media(max-width:540px) {
+  #profile.inFold .profile-top {justify-content:space-between;gap:5px}
+  #profile.inFold #formCrest {margin-left:auto}
+  .fold-modes {top:max(54px,calc(env(safe-area-inset-top) + 45px));left:0;right:0}
+  #foldTools .fold-tip {top:max(100px,calc(env(safe-area-inset-top) + 88px));font-size:12px}
+  #foldSettings {top:max(98px,calc(env(safe-area-inset-top) + 87px));max-height:calc(100% - 118px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+}
+@media(max-height:480px) and (min-width:541px) {
+  #profile.inFold .profile-grid {padding-block:4px max(4px,env(safe-area-inset-bottom))}
+  #profile.inFold #formCrest {display:none}
+  #profile.inFold .orbit-controls {width:46%;margin-left:0;--tap:34px}
+  #foldTools #foldParts {left:auto;right:var(--inset);bottom:max(4px,env(safe-area-inset-bottom));transform:none}
+  #foldTools button {padding-inline:8px;min-height:36px}
+  .fold-modes {top:6px}
+  #foldTools .fold-tip {top:47px;left:var(--inset);transform:none}
+}
+
 #battle #helm {
   position: absolute;
   left: var(--left);

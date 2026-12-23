@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#060e20" />
     <title>SPINNER 機獸旋鬥｜旋鬥群島</title>
     <link rel="icon" href="./art/icon.png" />
-    <link rel="stylesheet" href="./pilot.css?v=ab9ebc59b592" />
+    <link rel="stylesheet" href="./pilot.css?v=151868d441c6" />
   </head>
   <body data-boarding data-state="ready" data-rack="solo">
     <canvas id="arena" aria-label="機獸旋鬥競技場"></canvas>
@@ -154,10 +154,38 @@
           </button>
           <svg id="formCrest" role="img"></svg>
           <div><small id="formType"></small><h2 id="formName"></h2></div>
+          <button id="foldView" aria-pressed="false"><b>立體展示</b><small>適合摺疊機</small></button>
           <button id="fullView" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h8v3H5v5H2zm20 0v8h-3V5h-5V2zM2 22v-8h3v5h5v3zm20 0h-8v-3h5v-5h3z"/></svg>
             <span>鑑賞</span>
           </button>
+        </div>
+        <div id="foldTools" hidden>
+          <div class="fold-modes" role="group" aria-label="展示方式">
+            <button id="planeMode" aria-pressed="true">平放</button>
+            <button id="hingeMode" aria-pressed="false">半摺</button>
+            <button id="tuneFold" aria-expanded="false" aria-controls="foldSettings">校準</button>
+            <button id="hideFold">淨屏</button>
+          </div>
+          <div id="foldSettings" hidden>
+            <strong>對準折線與視角</strong>
+            <p id="foldHint">折線橫放，半摺約 90°。將虛線對準手機折線。</p>
+            <label>摺角<input type="range" min="80" max="140" value="90" id="foldAngle"><output for="foldAngle"></output></label>
+            <label>折線<input type="range" min="35" max="65" step="0.1" value="50" id="foldSeam"><output for="foldSeam"></output></label>
+            <label>左右<input type="range" min="-100" max="100" value="0" id="eyeSide"><output for="eyeSide"></output></label>
+            <label>高度<input type="range" min="-100" max="100" value="0" id="eyeLevel"><output for="eyeLevel"></output></label>
+            <label>遠近<input type="range" min="-100" max="100" value="0" id="eyeNear"><output for="eyeNear"></output></label>
+            <p id="trackHint" role="status">可選用前鏡頭，影像只在裝置處理，不儲存或上傳。</p>
+            <div><button id="faceFollow" aria-pressed="false">跟隨視角</button><button id="foldDefault">重置</button><button id="foldDone">完成</button></div>
+          </div>
+          <div id="foldParts" role="group" aria-label="拆裝展示">
+            <button id="separateTop" aria-pressed="false">拆解</button>
+            <button data-slice="2" aria-pressed="false">攻擊環</button>
+            <button data-slice="1" aria-pressed="false">配重盤</button>
+            <button data-slice="0" aria-pressed="false">軸心</button>
+          </div>
+          <div class="fold-tip" role="status"></div>
+          <button id="showFold" hidden>顯示控制</button>
         </div>
         <div id="heroSpace"><button id="rotorOpen" aria-haspopup="dialog" hidden>機體原畫</button><button id="seeLink" aria-haspopup="dialog" hidden>碰拳 〉</button></div>
         <div class="orbit-controls">
@@ -288,7 +316,7 @@
       </div>
     </section>
     <p id="fail" hidden>此裝置無法啟動 WebGL 2。<br />請用 Chrome 或 Safari 開啟本頁，並確認已開啟硬體加速。<br /><a href="./">重新載入</a></p>
-    <script defer src="./pilot.js?v=5b9f4843fc97"></script>
+    <script defer src="./pilot.js?v=01e170c69765"></script>
   <dialog id="cinema" aria-label="SPINNER 機獸旋鬥・群島篇">
   <video playsinline muted preload="none" disablepictureinpicture aria-label="旋鬥群島與夥伴的冒險"></video>
   <button id="filmSound">開啟聲音</button>
