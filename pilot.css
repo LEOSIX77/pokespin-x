@@ -3931,6 +3931,31 @@ body #modal #stats {position:absolute;z-index:3;right:max(2vw,env(safe-area-inse
   .fold-modes {top:6px}
   #foldTools .fold-tip {top:47px;left:var(--inset);transform:none}
 }
+#foldSight {
+  position:absolute;top:max(62px,calc(env(safe-area-inset-top) + 54px));
+  left:max(16px,env(safe-area-inset-left));color:#ffdf7c;font-size:12px;
+  background:#061425ca;min-width:104px;text-align:center;padding:5px 8px;
+  font-weight:800;border-radius:8px
+}
+#foldSight.locked {color:#9effee}
+#foldSight i {height:2px;display:block;background:#7898b366;margin:13px 1px 10px}
+#foldSight.locked i:before {
+  content:'';display:block;width:8px;height:8px;background:currentColor;border-radius:50%;
+  margin:auto;box-shadow:0 0 9px currentColor;transform:translate(var(--x),calc(var(--y) - 3px));
+  transition:transform 90ms linear
+}
+#profile:has(#foldSight:not([hidden])) .fold-tip {display:none}
+#profile.tuning #foldSight {top:max(115px,calc(env(safe-area-inset-top) + 100px))}
+#foldSettings #faceFollow {color:#ffe67a}
+@media(max-width:540px) {
+  #foldSight {top:max(104px,calc(env(safe-area-inset-top) + 94px))}
+  #profile.tuning #foldSight {top:max(56px,calc(env(safe-area-inset-top) + 45px));left:12px}
+  #profile.tuning:has(#foldSight:not([hidden])) .fold-modes {visibility:hidden}
+}
+@media(min-width:541px) and (max-width:690px) {
+  #foldTools .fold-modes button {padding-inline:7px}
+  #profile.inFold #formCrest {display:none}
+}
 
 #battle #helm {
   position: absolute;
